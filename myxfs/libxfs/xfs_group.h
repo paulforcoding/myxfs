@@ -2,8 +2,8 @@
 /*
  * Copyright (c) 2018 Red Hat, Inc.
  */
-#ifndef __LIBXFS_GROUP_H
-#define __LIBXFS_GROUP_H 1
+#ifndef __LIBMYXFS_GROUP_H
+#define __LIBMYXFS_GROUP_H 1
 
 struct myxfs_group {
 	struct myxfs_mount	*xg_mount;
@@ -161,4 +161,4 @@ myxfs_verify_gbext(
 	return true;
 }
 
-#endif /* __LIBXFS_GROUP_H */
+#endif /* __LIBMYXFS_GROUP_H */

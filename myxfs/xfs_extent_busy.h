@@ -5,8 +5,8 @@
  * Copyright (c) 2011 Christoph Hellwig.
  * All Rights Reserved.
  */
-#ifndef __XFS_EXTENT_BUSY_H__
-#define	__XFS_EXTENT_BUSY_H__
+#ifndef __MYXFS_EXTENT_BUSY_H__
+#define	__MYXFS_EXTENT_BUSY_H__
 
 struct myxfs_group;
 struct myxfs_mount;
@@ -68,4 +68,4 @@ static inline void myxfs_extent_busy_sort(struct list_head *list)
 	list_sort(NULL, list, myxfs_extent_busy_ag_cmp);
 }
 
-#endif /* __XFS_EXTENT_BUSY_H__ */
+#endif /* __MYXFS_EXTENT_BUSY_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_STATS_H__
-#define __XFS_STATS_H__
+#ifndef __MYXFS_STATS_H__
+#define __MYXFS_STATS_H__
 
 
 #include <linux/percpu.h>
@@ -38,9 +38,9 @@ enum {
 };
 
 /*
- * XFS global statistics
+ * MYXFS global statistics
  */
-struct __xfsstats {
+struct __myxfsstats {
 	uint32_t		xs_allocx;
 	uint32_t		xs_allocb;
 	uint32_t		xs_freex;
@@ -142,12 +142,12 @@ struct __xfsstats {
 	uint64_t		defer_relog;
 };
 
-#define	xfsstats_offset(f)	(offsetof(struct __xfsstats, f)/sizeof(uint32_t))
+#define	myxfsstats_offset(f)	(offsetof(struct __myxfsstats, f)/sizeof(uint32_t))
 
-struct xfsstats {
+struct myxfsstats {
 	union {
-		struct __xfsstats	s;
-		uint32_t		a[xfsstats_offset(xs_qm_dquot)];
+		struct __myxfsstats	s;
+		uint32_t		a[myxfsstats_offset(xs_qm_dquot)];
 	};
 };
 
@@ -155,46 +155,46 @@ struct xfsstats {
  * simple wrapper for getting the array index of s struct member offset
  */
 #define MYXFS_STATS_CALC_INDEX(member)	\
-	(offsetof(struct __xfsstats, member) / (int)sizeof(uint32_t))
+	(offsetof(struct __myxfsstats, member) / (int)sizeof(uint32_t))
 
 
-int myxfs_stats_format(struct xfsstats __percpu *stats, char *buf);
-void myxfs_stats_clearall(struct xfsstats __percpu *stats);
-extern struct xstats xfsstats;
+int myxfs_stats_format(struct myxfsstats __percpu *stats, char *buf);
+void myxfs_stats_clearall(struct myxfsstats __percpu *stats);
+extern struct xstats myxfsstats;
 
 #define MYXFS_STATS_INC(mp, v)					\
 do {								\
-	per_cpu_ptr(xfsstats.xs_stats, current_cpu())->s.v++;	\
+	per_cpu_ptr(myxfsstats.xs_stats, current_cpu())->s.v++;	\
 	per_cpu_ptr(mp->m_stats.xs_stats, current_cpu())->s.v++;	\
 } while (0)
 
 #define MYXFS_STATS_DEC(mp, v)					\
 do {								\
-	per_cpu_ptr(xfsstats.xs_stats, current_cpu())->s.v--;	\
+	per_cpu_ptr(myxfsstats.xs_stats, current_cpu())->s.v--;	\
 	per_cpu_ptr(mp->m_stats.xs_stats, current_cpu())->s.v--;	\
 } while (0)
 
 #define MYXFS_STATS_ADD(mp, v, inc)					\
 do {									\
-	per_cpu_ptr(xfsstats.xs_stats, current_cpu())->s.v += (inc);	\
+	per_cpu_ptr(myxfsstats.xs_stats, current_cpu())->s.v += (inc);	\
 	per_cpu_ptr(mp->m_stats.xs_stats, current_cpu())->s.v += (inc);	\
 } while (0)
 
 #define MYXFS_STATS_INC_OFF(mp, off)				\
 do {								\
-	per_cpu_ptr(xfsstats.xs_stats, current_cpu())->a[off]++;	\
+	per_cpu_ptr(myxfsstats.xs_stats, current_cpu())->a[off]++;	\
 	per_cpu_ptr(mp->m_stats.xs_stats, current_cpu())->a[off]++;	\
 } while (0)
 
 #define MYXFS_STATS_DEC_OFF(mp, off)					\
 do {								\
-	per_cpu_ptr(xfsstats.xs_stats, current_cpu())->a[off];	\
+	per_cpu_ptr(myxfsstats.xs_stats, current_cpu())->a[off];	\
 	per_cpu_ptr(mp->m_stats.xs_stats, current_cpu())->a[off];	\
 } while (0)
 
 #define MYXFS_STATS_ADD_OFF(mp, off, inc)					\
 do {									\
-	per_cpu_ptr(xfsstats.xs_stats, current_cpu())->a[off] += (inc);	\
+	per_cpu_ptr(myxfsstats.xs_stats, current_cpu())->a[off] += (inc);	\
 	per_cpu_ptr(mp->m_stats.xs_stats, current_cpu())->a[off] += (inc);	\
 } while (0)
 
@@ -217,4 +217,4 @@ static inline void myxfs_cleanup_procfs(void)
 
 #endif	/* !CONFIG_PROC_FS */
 
-#endif /* __XFS_STATS_H__ */
+#endif /* __MYXFS_STATS_H__ */

@@ -725,7 +725,7 @@ myxfs_fileattr_set(
 	struct myxfs_dquot	*olddquot = NULL;
 	int			error;
 
-	trace_xfs_ioctl_setattr(ip);
+	trace_myxfs_ioctl_setattr(ip);
 
 	if (d_is_special(dentry))
 		return -ENOTTY;
@@ -958,8 +958,8 @@ myxfs_ioc_swapext(
 	}
 
 	/*
-	 * We need to ensure that the fds passed in point to XFS inodes
-	 * before we cast and access them as XFS structures as we have no
+	 * We need to ensure that the fds passed in point to MYXFS inodes
+	 * before we cast and access them as MYXFS structures as we have no
 	 * control over what the user passes us here.
 	 */
 	if (f.file->f_op != &myxfs_file_operations ||
@@ -1002,7 +1002,7 @@ myxfs_ioc_getlabel(
 	char			__user *user_label)
 {
 	struct myxfs_sb		*sbp = &mp->m_sb;
-	char			label[XFSLABEL_MAX + 1];
+	char			label[MYXFSLABEL_MAX + 1];
 
 	/* Paranoia */
 	BUILD_BUG_ON(sizeof(sbp->sb_fname) > FSLABEL_MAX);
@@ -1010,7 +1010,7 @@ myxfs_ioc_getlabel(
 	/* 1 larger than sb_fname, so this ensures a trailing NUL char */
 	memset(label, 0, sizeof(label));
 	spin_lock(&mp->m_sb_lock);
-	strncpy(label, sbp->sb_fname, XFSLABEL_MAX);
+	strncpy(label, sbp->sb_fname, MYXFSLABEL_MAX);
 	spin_unlock(&mp->m_sb_lock);
 
 	if (copy_to_user(user_label, label, sizeof(label)))
@@ -1025,21 +1025,21 @@ myxfs_ioc_setlabel(
 	char			__user *newlabel)
 {
 	struct myxfs_sb		*sbp = &mp->m_sb;
-	char			label[XFSLABEL_MAX + 1];
+	char			label[MYXFSLABEL_MAX + 1];
 	size_t			len;
 	int			error;
 
 	if (!capable(CAP_SYS_ADMIN))
 		return -EPERM;
 	/*
-	 * The generic ioctl allows up to FSLABEL_MAX chars, but XFS is much
+	 * The generic ioctl allows up to FSLABEL_MAX chars, but MYXFS is much
 	 * smaller, at 12 bytes.  We copy one more to be sure we find the
 	 * (required) NULL character to test the incoming label length.
 	 * NB: The on disk label doesn't need to be null terminated.
 	 */
-	if (copy_from_user(label, newlabel, XFSLABEL_MAX + 1))
+	if (copy_from_user(label, newlabel, MYXFSLABEL_MAX + 1))
 		return -EFAULT;
-	len = strnlen(label, XFSLABEL_MAX + 1);
+	len = strnlen(label, MYXFSLABEL_MAX + 1);
 	if (len > sizeof(sbp->sb_fname))
 		return -EINVAL;
 
@@ -1210,7 +1210,7 @@ myxfs_file_ioctl(
 	void			__user *arg = (void __user *)p;
 	int			error;
 
-	trace_xfs_file_ioctl(ip);
+	trace_myxfs_file_ioctl(ip);
 
 	switch (cmd) {
 	case FITRIM:
@@ -1422,7 +1422,7 @@ myxfs_file_ioctl(
 		if (error)
 			return error;
 
-		trace_xfs_ioc_free_eofblocks(mp, &icw, _RET_IP_);
+		trace_myxfs_ioc_free_eofblocks(mp, &icw, _RET_IP_);
 
 		sb_start_write(mp->m_super);
 		error = myxfs_blockgc_free_space(mp, &icw);

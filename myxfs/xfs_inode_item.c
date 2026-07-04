@@ -612,7 +612,7 @@ myxfs_inode_to_log_dinode(
 /*
  * Format the inode core. Current timestamp data is only in the VFS inode
  * fields, so we need to grab them from there. Hence rather than just copying
- * the XFS inode core structure, format the fields directly into the iovec.
+ * the MYXFS inode core structure, format the fields directly into the iovec.
  */
 static void
 myxfs_inode_item_format_core(
@@ -695,7 +695,7 @@ myxfs_inode_item_pin(
 	myxfs_assert_ilocked(ip, MYXFS_ILOCK_EXCL);
 	ASSERT(lip->li_buf);
 
-	trace_xfs_inode_pin(ip, _RET_IP_);
+	trace_myxfs_inode_pin(ip, _RET_IP_);
 	atomic_inc(&ip->i_pincount);
 }
 
@@ -720,7 +720,7 @@ myxfs_inode_item_unpin(
 	struct myxfs_inode_log_item *iip = INODE_ITEM(lip);
 	struct myxfs_inode	*ip = iip->ili_inode;
 
-	trace_xfs_inode_unpin(ip, _RET_IP_);
+	trace_myxfs_inode_unpin(ip, _RET_IP_);
 	ASSERT(lip->li_buf || myxfs_iflags_test(ip, MYXFS_ISTALE));
 	ASSERT(atomic_read(&ip->i_pincount) > 0);
 
@@ -733,7 +733,7 @@ myxfs_inode_item_unpin(
 		iip->ili_commit_seq = 0;
 		iip->ili_datasync_seq = 0;
 		spin_unlock(&iip->ili_lock);
-		wake_up_bit(&ip->i_flags, __XFS_IPINNED_BIT);
+		wake_up_bit(&ip->i_flags, __MYXFS_IPINNED_BIT);
 	}
 }
 
@@ -757,12 +757,12 @@ myxfs_inode_item_push(
 		 * completed and items removed from the AIL before the next push
 		 * attempt.
 		 */
-		trace_xfs_inode_push_stale(ip, _RET_IP_);
+		trace_myxfs_inode_push_stale(ip, _RET_IP_);
 		return MYXFS_ITEM_PINNED;
 	}
 
 	if (myxfs_ipincount(ip) > 0 || myxfs_buf_ispinned(bp)) {
-		trace_xfs_inode_push_pinned(ip, _RET_IP_);
+		trace_myxfs_inode_push_pinned(ip, _RET_IP_);
 		return MYXFS_ITEM_PINNED;
 	}
 

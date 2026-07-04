@@ -3,8 +3,8 @@
  * Copyright (C) 2018-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_REPAIR_H__
-#define __XFS_SCRUB_REPAIR_H__
+#ifndef __MYXFS_SCRUB_REPAIR_H__
+#define __MYXFS_SCRUB_REPAIR_H__
 
 #include "xfs_quota_defs.h"
 
@@ -50,7 +50,7 @@ xrep_trans_commit(
 
 struct xbitmap;
 struct xagb_bitmap;
-struct xfsb_bitmap;
+struct myxfsb_bitmap;
 
 int xrep_fix_freelist(struct myxfs_scrub *sc, int alloc_flags);
 
@@ -268,4 +268,4 @@ static inline int xrep_setup_symlink(struct myxfs_scrub *sc, unsigned int *x)
 
 #endif /* CONFIG_XFS_ONLINE_REPAIR */
 
-#endif	/* __XFS_SCRUB_REPAIR_H__ */
+#endif	/* __MYXFS_SCRUB_REPAIR_H__ */

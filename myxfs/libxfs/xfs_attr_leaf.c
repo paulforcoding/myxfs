@@ -544,7 +544,7 @@ myxfs_attr3_leaf_read(
 
 	fa = myxfs_attr3_leaf_header_check(*bpp, owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(*bpp, fa);
+		__myxfs_buf_mark_corrupt(*bpp, fa);
 		myxfs_trans_brelse(tp, *bpp);
 		*bpp = NULL;
 		myxfs_dirattr_mark_sick(dp, MYXFS_ATTR_FORK);
@@ -818,7 +818,7 @@ myxfs_attr_shortform_create(
 	struct myxfs_ifork	*ifp = &dp->i_af;
 	struct myxfs_attr_sf_hdr	*hdr;
 
-	trace_xfs_attr_sf_create(args);
+	trace_myxfs_attr_sf_create(args);
 
 	ASSERT(ifp->if_bytes == 0);
 	if (ifp->if_format == MYXFS_DINODE_FMT_EXTENTS)
@@ -868,7 +868,7 @@ myxfs_attr_shortform_add(
 	struct myxfs_attr_sf_entry	*sfe;
 	int				size;
 
-	trace_xfs_attr_sf_add(args);
+	trace_myxfs_attr_sf_add(args);
 
 	dp->i_forkoff = forkoff;
 
@@ -922,7 +922,7 @@ myxfs_attr_sf_removename(
 	void				*next, *end;
 	int				size = 0;
 
-	trace_xfs_attr_sf_remove(args);
+	trace_myxfs_attr_sf_remove(args);
 
 	sfe = myxfs_attr_sf_findname(args);
 	if (!sfe) {
@@ -988,7 +988,7 @@ myxfs_attr_shortform_getvalue(
 
 	ASSERT(args->dp->i_af.if_format == MYXFS_DINODE_FMT_LOCAL);
 
-	trace_xfs_attr_sf_lookup(args);
+	trace_myxfs_attr_sf_lookup(args);
 
 	sfe = myxfs_attr_sf_findname(args);
 	if (!sfe)
@@ -1013,7 +1013,7 @@ myxfs_attr_shortform_to_leaf(
 	myxfs_dablk_t			blkno;
 	struct myxfs_buf			*bp;
 
-	trace_xfs_attr_sf_to_leaf(args);
+	trace_myxfs_attr_sf_to_leaf(args);
 
 	tmpbuffer = kmalloc(size, GFP_KERNEL | __GFP_NOFAIL);
 	memcpy(tmpbuffer, ifp->if_data, size);
@@ -1195,7 +1195,7 @@ myxfs_attr3_leaf_to_shortform(
 	int			error;
 	int			i;
 
-	trace_xfs_attr_leaf_to_sf(args);
+	trace_myxfs_attr_leaf_to_sf(args);
 
 	tmpbuffer = kvmalloc(args->geo->blksize, GFP_KERNEL | __GFP_NOFAIL);
 	memcpy(tmpbuffer, bp->b_addr, args->geo->blksize);
@@ -1284,7 +1284,7 @@ myxfs_attr3_leaf_to_node(
 	myxfs_dablk_t		blkno;
 	int			error;
 
-	trace_xfs_attr_leaf_to_node(args);
+	trace_myxfs_attr_leaf_to_node(args);
 
 	if (MYXFS_TEST_ERROR(false, mp, MYXFS_ERRTAG_ATTR_LEAF_TO_NODE)) {
 		error = -EIO;
@@ -1353,7 +1353,7 @@ myxfs_attr3_leaf_create(
 	struct myxfs_buf		*bp;
 	int			error;
 
-	trace_xfs_attr_leaf_create(args);
+	trace_myxfs_attr_leaf_create(args);
 
 	error = myxfs_da_get_buf(args->trans, args->dp, blkno, &bp,
 					    MYXFS_ATTR_FORK);
@@ -1406,7 +1406,7 @@ myxfs_attr3_leaf_split(
 	myxfs_dablk_t		blkno;
 	int			error;
 
-	trace_xfs_attr_leaf_split(state->args);
+	trace_myxfs_attr_leaf_split(state->args);
 
 	/*
 	 * Allocate space for a new leaf node.
@@ -1438,10 +1438,10 @@ myxfs_attr3_leaf_split(
 	 * Insert the "new" entry in the correct block.
 	 */
 	if (state->inleaf) {
-		trace_xfs_attr_leaf_add_old(state->args);
+		trace_myxfs_attr_leaf_add_old(state->args);
 		added = myxfs_attr3_leaf_add(oldblk->bp, state->args);
 	} else {
-		trace_xfs_attr_leaf_add_new(state->args);
+		trace_myxfs_attr_leaf_add_new(state->args);
 		added = myxfs_attr3_leaf_add(newblk->bp, state->args);
 	}
 
@@ -1472,7 +1472,7 @@ myxfs_attr3_leaf_add(
 	int			tmp;
 	int			i;
 
-	trace_xfs_attr_leaf_add(args);
+	trace_myxfs_attr_leaf_add(args);
 
 	leaf = bp->b_addr;
 	myxfs_attr3_leaf_hdr_from_disk(args->geo, &ichdr, leaf);
@@ -1553,7 +1553,7 @@ myxfs_attr3_leaf_add_work(
 	int			tmp;
 	int			i;
 
-	trace_xfs_attr_leaf_add_work(args);
+	trace_myxfs_attr_leaf_add_work(args);
 
 	leaf = bp->b_addr;
 	ASSERT(mapindex >= 0 && mapindex < MYXFS_ATTR_LEAF_MAPSIZE);
@@ -1704,7 +1704,7 @@ myxfs_attr3_leaf_compact(
 	struct myxfs_trans	*trans = args->trans;
 	char			*tmpbuffer;
 
-	trace_xfs_attr_leaf_compact(args);
+	trace_myxfs_attr_leaf_compact(args);
 
 	tmpbuffer = kvmalloc(args->geo->blksize, GFP_KERNEL | __GFP_NOFAIL);
 	memcpy(tmpbuffer, bp->b_addr, args->geo->blksize);
@@ -1834,7 +1834,7 @@ myxfs_attr3_leaf_rebalance(
 	ASSERT(ichdr2.count == 0);
 	args = state->args;
 
-	trace_xfs_attr_leaf_rebalance(args);
+	trace_myxfs_attr_leaf_rebalance(args);
 
 	/*
 	 * Check ordering of blocks, reverse if it makes things simpler.
@@ -2109,7 +2109,7 @@ myxfs_attr3_leaf_toosmall(
 	int			retval;
 	int			i;
 
-	trace_xfs_attr_leaf_toosmall(state->args);
+	trace_myxfs_attr_leaf_toosmall(state->args);
 
 	/*
 	 * Check for the degenerate case of the block being over 50% full.
@@ -2233,7 +2233,7 @@ myxfs_attr3_leaf_remove(
 	int			tmp;
 	int			i;
 
-	trace_xfs_attr_leaf_remove(args);
+	trace_myxfs_attr_leaf_remove(args);
 
 	leaf = bp->b_addr;
 	myxfs_attr3_leaf_hdr_from_disk(args->geo, &ichdr, leaf);
@@ -2380,7 +2380,7 @@ myxfs_attr3_leaf_unbalance(
 	struct myxfs_attr3_icleaf_hdr savehdr;
 	struct myxfs_attr_leaf_entry *entry;
 
-	trace_xfs_attr_leaf_unbalance(state->args);
+	trace_myxfs_attr_leaf_unbalance(state->args);
 
 	myxfs_attr3_leaf_hdr_from_disk(state->args->geo, &drophdr, drop_leaf);
 	myxfs_attr3_leaf_hdr_from_disk(state->args->geo, &savehdr, save_leaf);
@@ -2508,7 +2508,7 @@ myxfs_attr3_leaf_lookup_int(
 	int			probe;
 	int			span;
 
-	trace_xfs_attr_leaf_lookup(args);
+	trace_myxfs_attr_leaf_lookup(args);
 
 	leaf = bp->b_addr;
 	myxfs_attr3_leaf_hdr_from_disk(args->geo, &ichdr, leaf);
@@ -2886,7 +2886,7 @@ myxfs_attr3_leaf_clearflag(
 	char *name;
 #endif /* DEBUG */
 
-	trace_xfs_attr_leaf_clearflag(args);
+	trace_myxfs_attr_leaf_clearflag(args);
 	/*
 	 * Set up the operation.
 	 */
@@ -2950,7 +2950,7 @@ myxfs_attr3_leaf_setflag(
 	struct myxfs_attr3_icleaf_hdr ichdr;
 #endif
 
-	trace_xfs_attr_leaf_setflag(args);
+	trace_myxfs_attr_leaf_setflag(args);
 
 	/*
 	 * Set up the operation.
@@ -3010,7 +3010,7 @@ myxfs_attr3_leaf_flipflags(
 	char *name1, *name2;
 #endif /* DEBUG */
 
-	trace_xfs_attr_leaf_flipflags(args);
+	trace_myxfs_attr_leaf_flipflags(args);
 
 	/*
 	 * Read the block containing the "old" attr

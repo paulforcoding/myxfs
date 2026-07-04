@@ -518,7 +518,7 @@ myxfs_readdir(
 	unsigned int		lock_mode;
 	int			error;
 
-	trace_xfs_readdir(dp);
+	trace_myxfs_readdir(dp);
 
 	if (myxfs_is_shutdown(dp->i_mount))
 		return -EIO;

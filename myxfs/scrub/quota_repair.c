@@ -414,7 +414,7 @@ xrep_quota_data_fork(
 	/* Check for data fork problems that apply only to quota files. */
 	max_dqid_off = MYXFS_DQ_ID_MAX / qi->qi_dqperchunk;
 	ifp = myxfs_ifork_ptr(sc->ip, MYXFS_DATA_FORK);
-	for_each_xfs_iext(ifp, &icur, &irec) {
+	for_each_myxfs_iext(ifp, &icur, &irec) {
 		if (isnullstartblock(irec.br_startblock)) {
 			error = -EFSCORRUPTED;
 			goto out;
@@ -478,7 +478,7 @@ xrep_quota_data_fork(
 	}
 
 	/* Now go fix anything that fails the verifiers. */
-	for_each_xfs_iext(ifp, &icur, &irec) {
+	for_each_myxfs_iext(ifp, &icur, &irec) {
 		for (fsbno = irec.br_startblock, off = irec.br_startoff;
 		     fsbno < irec.br_startblock + irec.br_blockcount;
 		     fsbno += MYXFS_DQUOT_CLUSTER_SIZE_FSB,

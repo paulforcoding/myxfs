@@ -3,8 +3,8 @@
  * Copyright (C) 2019 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_PWORK_H__
-#define __XFS_PWORK_H__
+#ifndef __MYXFS_PWORK_H__
+#define __MYXFS_PWORK_H__
 
 struct myxfs_pwork;
 struct myxfs_mount;
@@ -56,4 +56,4 @@ void myxfs_pwork_queue(struct myxfs_pwork_ctl *pctl, struct myxfs_pwork *pwork);
 int myxfs_pwork_destroy(struct myxfs_pwork_ctl *pctl);
 void myxfs_pwork_poll(struct myxfs_pwork_ctl *pctl);
 
-#endif /* __XFS_PWORK_H__ */
+#endif /* __MYXFS_PWORK_H__ */

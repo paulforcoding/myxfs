@@ -242,7 +242,7 @@ xchk_btree_ptr_ok(
 		return true;
 
 	/* Otherwise, check the pointers. */
-	if (__xfs_btree_check_ptr(bs->cur, ptr, 0, level)) {
+	if (__myxfs_btree_check_ptr(bs->cur, ptr, 0, level)) {
 		xchk_btree_set_corrupt(bs->sc, bs->cur, level);
 		return false;
 	}
@@ -595,7 +595,7 @@ xchk_btree_get_block(
 		return error;
 
 	myxfs_btree_get_block(bs->cur, level, pbp);
-	if (__xfs_btree_check_block(bs->cur, *pblock, level, *pbp)) {
+	if (__myxfs_btree_check_block(bs->cur, *pblock, level, *pbp)) {
 		xchk_btree_set_corrupt(bs->sc, bs->cur, level);
 		return 0;
 	}

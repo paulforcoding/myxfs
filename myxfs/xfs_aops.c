@@ -68,7 +68,7 @@ myxfs_setfilesize(
 		return 0;
 	}
 
-	trace_xfs_setfilesize(ip, offset, size);
+	trace_myxfs_setfilesize(ip, offset, size);
 
 	ip->i_disk_size = isize;
 	myxfs_trans_ijoin(tp, ip, MYXFS_ILOCK_EXCL);
@@ -221,13 +221,13 @@ myxfs_imap_valid(
 	 * overlapping blocks.
 	 */
 	if (MYXFS_WPC(wpc)->data_seq != READ_ONCE(ip->i_df.if_seq)) {
-		trace_xfs_wb_data_iomap_invalid(ip, &wpc->iomap,
+		trace_myxfs_wb_data_iomap_invalid(ip, &wpc->iomap,
 				MYXFS_WPC(wpc)->data_seq, MYXFS_DATA_FORK);
 		return false;
 	}
 	if (myxfs_inode_has_cow_data(ip) &&
 	    MYXFS_WPC(wpc)->cow_seq != READ_ONCE(ip->i_cowfp->if_seq)) {
-		trace_xfs_wb_cow_iomap_invalid(ip, &wpc->iomap,
+		trace_myxfs_wb_cow_iomap_invalid(ip, &wpc->iomap,
 				MYXFS_WPC(wpc)->cow_seq, MYXFS_COW_FORK);
 		return false;
 	}
@@ -346,7 +346,7 @@ retry:
 		goto allocate_blocks;
 
 	myxfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, 0, 0, MYXFS_WPC(wpc)->data_seq);
-	trace_xfs_map_blocks_found(ip, offset, count, whichfork, &imap);
+	trace_myxfs_map_blocks_found(ip, offset, count, whichfork, &imap);
 	return 0;
 allocate_blocks:
 	/*
@@ -390,7 +390,7 @@ allocate_blocks:
 
 	ASSERT(wpc->iomap.offset <= offset);
 	ASSERT(wpc->iomap.offset + wpc->iomap.length > offset);
-	trace_xfs_map_blocks_alloc(ip, offset, count, whichfork, &imap);
+	trace_myxfs_map_blocks_alloc(ip, offset, count, whichfork, &imap);
 	return 0;
 }
 
@@ -496,7 +496,7 @@ myxfs_vm_bmap(
 {
 	struct myxfs_inode	*ip = MYXFS_I(mapping->host);
 
-	trace_xfs_vm_bmap(ip);
+	trace_myxfs_vm_bmap(ip);
 
 	/*
 	 * The swap code (ab-)uses ->bmap to get a block mapping and then

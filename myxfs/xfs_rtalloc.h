@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_RTALLOC_H__
-#define	__XFS_RTALLOC_H__
+#ifndef __MYXFS_RTALLOC_H__
+#define	__MYXFS_RTALLOC_H__
 
 /* kernel only definitions and functions */
 
@@ -62,4 +62,4 @@ myxfs_rtmount_init(
 # define myxfs_rtunmount_inodes(m)
 #endif	/* CONFIG_XFS_RT */
 
-#endif	/* __XFS_RTALLOC_H__ */
+#endif	/* __MYXFS_RTALLOC_H__ */

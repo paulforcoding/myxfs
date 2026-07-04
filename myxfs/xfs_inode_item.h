@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_INODE_ITEM_H__
-#define	__XFS_INODE_ITEM_H__
+#ifndef	__MYXFS_INODE_ITEM_H__
+#define	__MYXFS_INODE_ITEM_H__
 
 /* kernel only definitions */
 
@@ -59,4 +59,4 @@ extern int myxfs_inode_item_format_convert(myxfs_log_iovec_t *,
 
 extern struct kmem_cache	*myxfs_ili_cache;
 
-#endif	/* __XFS_INODE_ITEM_H__ */
+#endif	/* __MYXFS_INODE_ITEM_H__ */

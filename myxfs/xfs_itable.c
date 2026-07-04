@@ -404,7 +404,7 @@ struct myxfs_inumbers_chunk {
 /*
  * INUMBERS
  * ========
- * This is how we export inode btree records to userspace, so that XFS tools
+ * This is how we export inode btree records to userspace, so that MYXFS tools
  * can figure out where inodes are allocated.
  */
 

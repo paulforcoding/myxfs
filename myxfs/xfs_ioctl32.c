@@ -33,13 +33,13 @@
 STATIC int
 myxfs_compat_ioc_fsgeometry_v1(
 	struct myxfs_mount	  *mp,
-	compat_xfs_fsop_geom_v1_t __user *arg32)
+	compat_myxfs_fsop_geom_v1_t __user *arg32)
 {
 	struct myxfs_fsop_geom	  fsgeo;
 
 	myxfs_fs_geometry(mp, &fsgeo, 3);
 	/* The 32-bit variant simply has some padding at the end */
-	if (copy_to_user(arg32, &fsgeo, sizeof(struct compat_xfs_fsop_geom_v1)))
+	if (copy_to_user(arg32, &fsgeo, sizeof(struct compat_myxfs_fsop_geom_v1)))
 		return -EFAULT;
 	return 0;
 }
@@ -47,7 +47,7 @@ myxfs_compat_ioc_fsgeometry_v1(
 STATIC int
 myxfs_compat_growfs_data_copyin(
 	struct myxfs_growfs_data	 *in,
-	compat_xfs_growfs_data_t __user *arg32)
+	compat_myxfs_growfs_data_t __user *arg32)
 {
 	if (get_user(in->newblocks, &arg32->newblocks) ||
 	    get_user(in->imaxpct,   &arg32->imaxpct))
@@ -58,7 +58,7 @@ myxfs_compat_growfs_data_copyin(
 STATIC int
 myxfs_compat_growfs_rt_copyin(
 	struct myxfs_growfs_rt	 *in,
-	compat_xfs_growfs_rt_t	__user *arg32)
+	compat_myxfs_growfs_rt_t	__user *arg32)
 {
 	if (get_user(in->newblocks, &arg32->newblocks) ||
 	    get_user(in->extsize,   &arg32->extsize))
@@ -71,7 +71,7 @@ myxfs_fsinumbers_fmt_compat(
 	struct myxfs_ibulk		*breq,
 	const struct myxfs_inumbers	*ig)
 {
-	struct compat_xfs_inogrp __user	*p32 = breq->ubuffer;
+	struct compat_myxfs_inogrp __user	*p32 = breq->ubuffer;
 	struct myxfs_inogrp		ig1;
 	struct myxfs_inogrp		*igrp = &ig1;
 
@@ -82,7 +82,7 @@ myxfs_fsinumbers_fmt_compat(
 	    put_user(igrp->xi_allocmask,  &p32->xi_allocmask))
 		return -EFAULT;
 
-	return myxfs_ibulk_advance(breq, sizeof(struct compat_xfs_inogrp));
+	return myxfs_ibulk_advance(breq, sizeof(struct compat_myxfs_inogrp));
 }
 
 #else
@@ -92,7 +92,7 @@ myxfs_fsinumbers_fmt_compat(
 STATIC int
 myxfs_ioctl32_bstime_copyin(
 	myxfs_bstime_t		*bstime,
-	compat_xfs_bstime_t	__user *bstime32)
+	compat_myxfs_bstime_t	__user *bstime32)
 {
 	old_time32_t		sec32;	/* tv_sec differs on 64 vs. 32 */
 
@@ -110,7 +110,7 @@ myxfs_ioctl32_bstime_copyin(
 STATIC int
 myxfs_ioctl32_bstat_copyin(
 	struct myxfs_bstat		*bstat,
-	struct compat_xfs_bstat	__user	*bstat32)
+	struct compat_myxfs_bstat	__user	*bstat32)
 {
 	if (get_user(bstat->bs_ino,	&bstat32->bs_ino)	||
 	    get_user(bstat->bs_mode,	&bstat32->bs_mode)	||
@@ -142,7 +142,7 @@ myxfs_ioctl32_bstat_copyin(
 
 STATIC int
 myxfs_bstime_store_compat(
-	compat_xfs_bstime_t	__user *p32,
+	compat_myxfs_bstime_t	__user *p32,
 	const myxfs_bstime_t	*p)
 {
 	__s32			sec32;
@@ -160,7 +160,7 @@ myxfs_fsbulkstat_one_fmt_compat(
 	struct myxfs_ibulk		*breq,
 	const struct myxfs_bulkstat	*bstat)
 {
-	struct compat_xfs_bstat	__user	*p32 = breq->ubuffer;
+	struct compat_myxfs_bstat	__user	*p32 = breq->ubuffer;
 	struct myxfs_bstat		bs1;
 	struct myxfs_bstat		*buffer = &bs1;
 
@@ -190,7 +190,7 @@ myxfs_fsbulkstat_one_fmt_compat(
 	    put_user(buffer->bs_aextents, &p32->bs_aextents))
 		return -EFAULT;
 
-	return myxfs_ibulk_advance(breq, sizeof(struct compat_xfs_bstat));
+	return myxfs_ibulk_advance(breq, sizeof(struct compat_myxfs_bstat));
 }
 
 /* copied from myxfs_ioctl.c */
@@ -198,7 +198,7 @@ STATIC int
 myxfs_compat_ioc_fsbulkstat(
 	struct file		*file,
 	unsigned int		  cmd,
-	struct compat_xfs_fsop_bulkreq __user *p32)
+	struct compat_myxfs_fsop_bulkreq __user *p32)
 {
 	struct myxfs_mount	*mp = MYXFS_I(file_inode(file))->i_mount;
 	u32			addr;
@@ -311,11 +311,11 @@ myxfs_compat_ioc_fsbulkstat(
 STATIC int
 myxfs_compat_handlereq_copyin(
 	myxfs_fsop_handlereq_t		*hreq,
-	compat_xfs_fsop_handlereq_t	__user *arg32)
+	compat_myxfs_fsop_handlereq_t	__user *arg32)
 {
-	compat_xfs_fsop_handlereq_t	hreq32;
+	compat_myxfs_fsop_handlereq_t	hreq32;
 
-	if (copy_from_user(&hreq32, arg32, sizeof(compat_xfs_fsop_handlereq_t)))
+	if (copy_from_user(&hreq32, arg32, sizeof(compat_myxfs_fsop_handlereq_t)))
 		return -EFAULT;
 
 	hreq->fd = hreq32.fd;
@@ -332,7 +332,7 @@ myxfs_compat_handlereq_copyin(
 STATIC struct dentry *
 myxfs_compat_handlereq_to_dentry(
 	struct file		*parfilp,
-	compat_xfs_fsop_handlereq_t *hreq)
+	compat_myxfs_fsop_handlereq_t *hreq)
 {
 	return myxfs_handle_to_dentry(parfilp,
 			compat_ptr(hreq->ihandle), hreq->ihandlen);
@@ -341,9 +341,9 @@ myxfs_compat_handlereq_to_dentry(
 STATIC int
 myxfs_compat_attrlist_by_handle(
 	struct file		*parfilp,
-	compat_xfs_fsop_attrlist_handlereq_t __user *p)
+	compat_myxfs_fsop_attrlist_handlereq_t __user *p)
 {
-	compat_xfs_fsop_attrlist_handlereq_t al_hreq;
+	compat_myxfs_fsop_attrlist_handlereq_t al_hreq;
 	struct dentry		*dentry;
 	int			error;
 
@@ -369,19 +369,19 @@ myxfs_compat_attrmulti_by_handle(
 	void					__user *arg)
 {
 	int					error;
-	compat_xfs_attr_multiop_t		*ops;
-	compat_xfs_fsop_attrmulti_handlereq_t	am_hreq;
+	compat_myxfs_attr_multiop_t		*ops;
+	compat_myxfs_fsop_attrmulti_handlereq_t	am_hreq;
 	struct dentry				*dentry;
 	unsigned int				i, size;
 
 	if (!capable(CAP_SYS_ADMIN))
 		return -EPERM;
 	if (copy_from_user(&am_hreq, arg,
-			   sizeof(compat_xfs_fsop_attrmulti_handlereq_t)))
+			   sizeof(compat_myxfs_fsop_attrmulti_handlereq_t)))
 		return -EFAULT;
 
 	/* overflow check */
-	if (am_hreq.opcount >= INT_MAX / sizeof(compat_xfs_attr_multiop_t))
+	if (am_hreq.opcount >= INT_MAX / sizeof(compat_myxfs_attr_multiop_t))
 		return -E2BIG;
 
 	dentry = myxfs_compat_handlereq_to_dentry(parfilp, &am_hreq.hreq);
@@ -389,7 +389,7 @@ myxfs_compat_attrmulti_by_handle(
 		return PTR_ERR(dentry);
 
 	error = -E2BIG;
-	size = am_hreq.opcount * sizeof(compat_xfs_attr_multiop_t);
+	size = am_hreq.opcount * sizeof(compat_myxfs_attr_multiop_t);
 	if (!size || size > 16 * PAGE_SIZE)
 		goto out_dput;
 
@@ -428,7 +428,7 @@ myxfs_file_compat_ioctl(
 	void			__user *arg = compat_ptr(p);
 	int			error;
 
-	trace_xfs_file_compat_ioctl(ip);
+	trace_myxfs_file_compat_ioctl(ip);
 
 	switch (cmd) {
 #if defined(BROKEN_X86_ALIGNMENT)
@@ -459,13 +459,13 @@ myxfs_file_compat_ioctl(
 		return error;
 	}
 #endif
-	/* long changes size, but xfs only copiese out 32 bits */
+	/* long changes size, but myxfs only copiese out 32 bits */
 	case MYXFS_IOC_GETVERSION_32:
 		cmd = _NATIVE_IOC(cmd, long);
 		return myxfs_file_ioctl(filp, cmd, p);
 	case MYXFS_IOC_SWAPEXT_32: {
 		struct myxfs_swapext	  sxp;
-		struct compat_xfs_swapext __user *sxu = arg;
+		struct compat_myxfs_swapext __user *sxu = arg;
 
 		/* Bulk copy in up to the sx_stat field, then copy bstat */
 		if (copy_from_user(&sxp, sxu,

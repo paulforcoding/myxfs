@@ -2,8 +2,8 @@
 /*
  * Copyright (c) 2012 Red Hat, Inc. All rights reserved.
  */
-#ifndef __XFS_SYMLINK_H
-#define __XFS_SYMLINK_H 1
+#ifndef __MYXFS_SYMLINK_H
+#define __MYXFS_SYMLINK_H 1
 
 /* Kernel only symlink definitions */
 
@@ -13,4 +13,4 @@ int myxfs_symlink(struct mnt_idmap *idmap, struct myxfs_inode *dp,
 int myxfs_readlink(struct myxfs_inode *ip, char *link);
 int myxfs_inactive_symlink(struct myxfs_inode *ip);
 
-#endif /* __XFS_SYMLINK_H */
+#endif /* __MYXFS_SYMLINK_H */

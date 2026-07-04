@@ -934,7 +934,7 @@ myxfs_attr_defer_add(
 	}
 
 	myxfs_defer_add(args->trans, &new->xattri_list, &myxfs_attr_defer_type);
-	trace_xfs_attr_defer_add(new->xattri_dela_state, args->dp);
+	trace_myxfs_attr_defer_add(new->xattri_dela_state, args->dp);
 }
 
 const struct myxfs_defer_op_type myxfs_attr_defer_type = {

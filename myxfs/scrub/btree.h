@@ -3,8 +3,8 @@
  * Copyright (C) 2017-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_BTREE_H__
-#define __XFS_SCRUB_BTREE_H__
+#ifndef __MYXFS_SCRUB_BTREE_H__
+#define __MYXFS_SCRUB_BTREE_H__
 
 /* btree scrub */
 
@@ -67,4 +67,4 @@ int xchk_btree(struct myxfs_scrub *sc, struct myxfs_btree_cur *cur,
 		xchk_btree_rec_fn scrub_fn, const struct myxfs_owner_info *oinfo,
 		void *private);
 
-#endif /* __XFS_SCRUB_BTREE_H__ */
+#endif /* __MYXFS_SCRUB_BTREE_H__ */

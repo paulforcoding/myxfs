@@ -3,8 +3,8 @@
  * Copyright (C) 2017-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_SCRUB_H__
-#define __XFS_SCRUB_SCRUB_H__
+#ifndef __MYXFS_SCRUB_SCRUB_H__
+#define __MYXFS_SCRUB_SCRUB_H__
 
 struct myxfs_scrub;
 
@@ -321,4 +321,4 @@ void xchk_xref_is_used_rt_space(struct myxfs_scrub *sc, myxfs_rtblock_t rtbno,
 # define xchk_xref_is_used_rt_space(sc, rtbno, len) do { } while (0)
 #endif
 
-#endif	/* __XFS_SCRUB_SCRUB_H__ */
+#endif	/* __MYXFS_SCRUB_SCRUB_H__ */

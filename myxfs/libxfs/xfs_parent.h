@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.
  * All Rights Reserved.
  */
-#ifndef	__XFS_PARENT_H__
-#define	__XFS_PARENT_H__
+#ifndef	__MYXFS_PARENT_H__
+#define	__MYXFS_PARENT_H__
 
 /* Metadata validators */
 bool myxfs_parent_namecheck(unsigned int attr_flags, const void *name,
@@ -107,4 +107,4 @@ int myxfs_parent_unset(struct myxfs_inode *ip, myxfs_ino_t owner,
 		const struct myxfs_name *name, struct myxfs_parent_rec *pptr,
 		struct myxfs_da_args *scratch);
 
-#endif /* __XFS_PARENT_H__ */
+#endif /* __MYXFS_PARENT_H__ */

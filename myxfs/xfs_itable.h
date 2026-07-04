@@ -2,8 +2,8 @@
 /*
  * Copyright (c) 2000-2001 Silicon Graphics, Inc.  All Rights Reserved.
  */
-#ifndef __XFS_ITABLE_H__
-#define	__XFS_ITABLE_H__
+#ifndef __MYXFS_ITABLE_H__
+#define	__MYXFS_ITABLE_H__
 
 /* In-memory representation of a userspace request for batch inode data. */
 struct myxfs_ibulk {
@@ -68,4 +68,4 @@ int myxfs_inumbers(struct myxfs_ibulk *breq, inumbers_fmt_pf formatter);
 void myxfs_inumbers_to_inogrp(struct myxfs_inogrp *ig1,
 		const struct myxfs_inumbers *ig);
 
-#endif	/* __XFS_ITABLE_H__ */
+#endif	/* __MYXFS_ITABLE_H__ */

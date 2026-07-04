@@ -57,7 +57,7 @@ myxfs_calc_buf_res(
 
 /*
  * Per-extent log reservation for the btree changes involved in freeing or
- * allocating an extent.  In classic XFS there were two trees that will be
+ * allocating an extent.  In classic MYXFS there were two trees that will be
  * modified (bnobt + cntbt).  With rmap enabled, there are three trees
  * (rmapbt).  The number of blocks reserved is based on the formula:
  *

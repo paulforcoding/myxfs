@@ -305,10 +305,10 @@ xlog_recover_inode_commit_pass2(
 	 */
 	if (xlog_is_buffer_cancelled(log, in_f->ilf_blkno, in_f->ilf_len)) {
 		error = 0;
-		trace_xfs_log_recover_inode_cancel(log, in_f);
+		trace_myxfs_log_recover_inode_cancel(log, in_f);
 		goto error;
 	}
-	trace_xfs_log_recover_inode_recover(log, in_f);
+	trace_myxfs_log_recover_inode_recover(log, in_f);
 
 	error = myxfs_buf_read(mp->m_ddev_targp, in_f->ilf_blkno, in_f->ilf_len,
 			0, &bp, &myxfs_inode_buf_ops);
@@ -357,7 +357,7 @@ xlog_recover_inode_commit_pass2(
 		myxfs_lsn_t	lsn = be64_to_cpu(dip->di_lsn);
 
 		if (lsn && lsn != -1 && MYXFS_LSN_CMP(lsn, current_lsn) > 0) {
-			trace_xfs_log_recover_inode_skip(log, in_f);
+			trace_myxfs_log_recover_inode_skip(log, in_f);
 			error = 0;
 			goto out_owner_change;
 		}
@@ -381,7 +381,7 @@ xlog_recover_inode_commit_pass2(
 			    ldip->di_flushiter < (DI_MAX_FLUSH >> 1)) {
 				/* do nothing */
 			} else {
-				trace_xfs_log_recover_inode_skip(log, in_f);
+				trace_myxfs_log_recover_inode_skip(log, in_f);
 				error = 0;
 				goto out_release;
 			}

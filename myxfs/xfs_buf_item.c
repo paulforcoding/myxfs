@@ -77,7 +77,7 @@ myxfs_buf_item_relse(
 {
 	struct myxfs_buf		*bp = bip->bli_buf;
 
-	trace_xfs_buf_item_relse(bp, _RET_IP_);
+	trace_myxfs_buf_item_relse(bp, _RET_IP_);
 
 	ASSERT(!test_bit(MYXFS_LI_IN_AIL, &bip->bli_item.li_flags));
 	ASSERT(atomic_read(&bip->bli_refcount) == 0);
@@ -269,7 +269,7 @@ myxfs_buf_item_size(
 		 * format structure with the cancel flag in it as we are never
 		 * going to replay the changes tracked in the log item.
 		 */
-		trace_xfs_buf_item_size_stale(bip);
+		trace_myxfs_buf_item_size_stale(bip);
 		ASSERT(bip->__bli_format.blf_flags & MYXFS_BLF_CANCEL);
 		*nvecs += bip->bli_format_count;
 		for (i = 0; i < bip->bli_format_count; i++) {
@@ -286,7 +286,7 @@ myxfs_buf_item_size(
 		 * included in the transaction commit, so no vectors are used at
 		 * all.
 		 */
-		trace_xfs_buf_item_size_ordered(bip);
+		trace_myxfs_buf_item_size_ordered(bip);
 		*nvecs = MYXFS_LOG_VEC_ORDERED;
 		return;
 	}
@@ -313,7 +313,7 @@ myxfs_buf_item_size(
 	 * repeated modifications.
 	 */
 	*nbytes = round_up(bytes, 512);
-	trace_xfs_buf_item_size(bip);
+	trace_myxfs_buf_item_size(bip);
 }
 
 static inline void
@@ -374,7 +374,7 @@ myxfs_buf_item_format_segment(
 		 * is the buf log format structure with the
 		 * cancel flag in it.
 		 */
-		trace_xfs_buf_item_format_stale(bip);
+		trace_myxfs_buf_item_format_stale(bip);
 		ASSERT(blfp->blf_flags & MYXFS_BLF_CANCEL);
 		return;
 	}
@@ -511,7 +511,7 @@ myxfs_buf_item_format(
 	/*
 	 * Check to make sure everything is consistent.
 	 */
-	trace_xfs_buf_item_format(bip);
+	trace_myxfs_buf_item_format(bip);
 }
 
 /*
@@ -542,7 +542,7 @@ myxfs_buf_item_pin(
 	       (bip->bli_flags & MYXFS_BLI_ORDERED) ||
 	       (bip->bli_flags & MYXFS_BLI_STALE));
 
-	trace_xfs_buf_item_pin(bip);
+	trace_myxfs_buf_item_pin(bip);
 
 	myxfs_buf_hold(bip->bli_buf);
 	atomic_inc(&bip->bli_refcount);
@@ -618,7 +618,7 @@ myxfs_buf_item_unpin(
 	ASSERT(bp->b_log_item == bip);
 	ASSERT(atomic_read(&bip->bli_refcount) > 0);
 
-	trace_xfs_buf_item_unpin(bip);
+	trace_myxfs_buf_item_unpin(bip);
 
 	freed = atomic_dec_and_test(&bip->bli_refcount);
 	if (atomic_dec_and_test(&bp->b_pin_count))
@@ -634,7 +634,7 @@ myxfs_buf_item_unpin(
 	}
 
 	if (stale) {
-		trace_xfs_buf_item_unpin_stale(bip);
+		trace_myxfs_buf_item_unpin_stale(bip);
 
 		/*
 		 * The buffer has been locked and referenced since it was marked
@@ -688,7 +688,7 @@ myxfs_buf_item_push(
 		 * If we have just raced with a buffer being pinned and it has
 		 * been marked stale, we could end up stalling until someone else
 		 * issues a log force to unpin the stale buffer. Check for the
-		 * race condition here so xfsaild recognizes the buffer is pinned
+		 * race condition here so myxfsaild recognizes the buffer is pinned
 		 * and queues a log force to move it along.
 		 */
 		if (myxfs_buf_ispinned(bp))
@@ -698,11 +698,11 @@ myxfs_buf_item_push(
 
 	ASSERT(!(bip->bli_flags & MYXFS_BLI_STALE));
 
-	trace_xfs_buf_item_push(bip);
+	trace_myxfs_buf_item_push(bip);
 
 	/* has a previous flush failed due to IO errors? */
 	if (bp->b_flags & XBF_WRITE_FAIL) {
-		myxfs_buf_alert_ratelimited(bp, "XFS: Failing async write",
+		myxfs_buf_alert_ratelimited(bp, "MYXFS: Failing async write",
 	    "Failing async write on buffer block 0x%llx. Retrying async write.",
 					  (long long)myxfs_buf_daddr(bp));
 	}
@@ -798,7 +798,7 @@ myxfs_buf_item_release(
 	bool			ordered = bip->bli_flags & MYXFS_BLI_ORDERED;
 #endif
 
-	trace_xfs_buf_item_release(bip);
+	trace_myxfs_buf_item_release(bip);
 
 	ASSERT(myxfs_buf_islocked(bp));
 
@@ -903,7 +903,7 @@ myxfs_buf_item_committed(
 {
 	struct myxfs_buf_log_item	*bip = BUF_ITEM(lip);
 
-	trace_xfs_buf_item_committed(bip);
+	trace_myxfs_buf_item_committed(bip);
 
 	if ((bip->bli_flags & MYXFS_BLI_INODE_ALLOC_BUF) && lip->li_lsn != 0)
 		return lip->li_lsn;

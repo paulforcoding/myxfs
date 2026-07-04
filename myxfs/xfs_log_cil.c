@@ -1239,7 +1239,7 @@ xlog_cil_build_lv_chain(
 
 		if (test_bit(MYXFS_LI_WHITEOUT, &item->li_flags)) {
 			list_move(&item->li_cil, whiteouts);
-			trace_xfs_cil_whiteout_skip(item);
+			trace_myxfs_cil_whiteout_skip(item);
 			continue;
 		}
 
@@ -1266,7 +1266,7 @@ xlog_cil_cleanup_whiteouts(
 		struct myxfs_log_item *item = list_first_entry(whiteouts,
 						struct myxfs_log_item, li_cil);
 		list_del_init(&item->li_cil);
-		trace_xfs_cil_whiteout_unpin(item);
+		trace_myxfs_cil_whiteout_unpin(item);
 		item->li_ops->iop_unpin(item, 1);
 	}
 }
@@ -1599,7 +1599,7 @@ xlog_cil_push_background(
 	 * calling xlog_cil_over_hard_limit() in this context.
 	 */
 	if (xlog_cil_over_hard_limit(log, space_used)) {
-		trace_xfs_log_cil_wait(log, cil->xc_ctx->ticket);
+		trace_myxfs_log_cil_wait(log, cil->xc_ctx->ticket);
 		ASSERT(space_used < log->l_logsize);
 		xlog_wait(&cil->xc_push_wait, &cil->xc_push_lock);
 		return;
@@ -1710,7 +1710,7 @@ xlog_cil_process_intents(
 		if (!ilip || !xlog_item_in_current_chkpt(cil, ilip))
 			continue;
 		set_bit(MYXFS_LI_WHITEOUT, &ilip->li_flags);
-		trace_xfs_cil_whiteout_mark(ilip);
+		trace_myxfs_cil_whiteout_mark(ilip);
 		len += ilip->li_lv->lv_bytes;
 		kvfree(ilip->li_lv);
 		ilip->li_lv = NULL;
@@ -1778,7 +1778,7 @@ xlog_cil_commit(
 	 * the log items. This affects (at least) processing of stale buffers,
 	 * inodes and EFIs.
 	 */
-	trace_xfs_trans_commit_items(tp, _RET_IP_);
+	trace_myxfs_trans_commit_items(tp, _RET_IP_);
 	list_for_each_entry_safe(lip, next, &tp->t_items, li_trans) {
 		myxfs_trans_del_item(lip);
 		if (lip->li_ops->iop_committing)
@@ -1802,7 +1802,7 @@ xlog_cil_flush(
 {
 	myxfs_csn_t	seq = log->l_cilp->xc_current_sequence;
 
-	trace_xfs_log_force(log->l_mp, seq, _RET_IP_);
+	trace_myxfs_log_force(log->l_mp, seq, _RET_IP_);
 	xlog_cil_push_now(log, seq, true);
 
 	/*
@@ -1836,7 +1836,7 @@ xlog_cil_force_seq(
 
 	if (!sequence)
 		sequence = cil->xc_current_sequence;
-	trace_xfs_log_force(log->l_mp, sequence, _RET_IP_);
+	trace_myxfs_log_force(log->l_mp, sequence, _RET_IP_);
 
 	/*
 	 * check to see if we need to force out the current context.

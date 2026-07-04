@@ -682,7 +682,7 @@ myxfs_iext_insert(
 	struct myxfs_ifork	*ifp = myxfs_iext_state_to_fork(ip, state);
 
 	myxfs_iext_insert_raw(ifp, cur, irec);
-	trace_xfs_iext_insert(ip, cur, state, _RET_IP_);
+	trace_myxfs_iext_insert(ip, cur, state, _RET_IP_);
 }
 
 static struct myxfs_iext_node *
@@ -886,7 +886,7 @@ myxfs_iext_remove(
 	myxfs_fileoff_t		offset = myxfs_iext_leaf_key(leaf, 0);
 	int			i, nr_entries;
 
-	trace_xfs_iext_remove(ip, cur, state, _RET_IP_);
+	trace_myxfs_iext_remove(ip, cur, state, _RET_IP_);
 
 	ASSERT(ifp->if_height > 0);
 	ASSERT(ifp->if_data != NULL);
@@ -1012,9 +1012,9 @@ myxfs_iext_update_extent(
 		}
 	}
 
-	trace_xfs_bmap_pre_update(ip, cur, state, _RET_IP_);
+	trace_myxfs_bmap_pre_update(ip, cur, state, _RET_IP_);
 	myxfs_iext_set(cur_rec(cur), new);
-	trace_xfs_bmap_post_update(ip, cur, state, _RET_IP_);
+	trace_myxfs_bmap_post_update(ip, cur, state, _RET_IP_);
 }
 
 /*

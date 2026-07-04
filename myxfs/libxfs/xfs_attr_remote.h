@@ -3,8 +3,8 @@
  * Copyright (c) 2013 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ATTR_REMOTE_H__
-#define	__XFS_ATTR_REMOTE_H__
+#ifndef __MYXFS_ATTR_REMOTE_H__
+#define	__MYXFS_ATTR_REMOTE_H__
 
 unsigned int myxfs_attr3_rmt_blocks(struct myxfs_mount *mp, unsigned int attrlen);
 
@@ -23,4 +23,4 @@ int myxfs_attr_rmt_find_hole(struct myxfs_da_args *args);
 int myxfs_attr_rmtval_set_value(struct myxfs_da_args *args);
 int myxfs_attr_rmtval_set_blk(struct myxfs_attr_intent *attr);
 int myxfs_attr_rmtval_find_space(struct myxfs_attr_intent *attr);
-#endif /* __XFS_ATTR_REMOTE_H__ */
+#endif /* __MYXFS_ATTR_REMOTE_H__ */

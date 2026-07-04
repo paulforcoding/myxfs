@@ -3,8 +3,8 @@
  * Copyright (c) 2020-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef	__XFS_EXCHMAPS_ITEM_H__
-#define	__XFS_EXCHMAPS_ITEM_H__
+#ifndef	__MYXFS_EXCHMAPS_ITEM_H__
+#define	__MYXFS_EXCHMAPS_ITEM_H__
 
 /*
  * The file mapping exchange intent item helps us exchange multiple file
@@ -61,4 +61,4 @@ struct myxfs_exchmaps_intent;
 void myxfs_exchmaps_defer_add(struct myxfs_trans *tp,
 		struct myxfs_exchmaps_intent *xmi);
 
-#endif	/* __XFS_EXCHMAPS_ITEM_H__ */
+#endif	/* __MYXFS_EXCHMAPS_ITEM_H__ */

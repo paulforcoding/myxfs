@@ -3,8 +3,8 @@
  * Copyright (C) 2019 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_HEALTH_H__
-#define __XFS_HEALTH_H__
+#ifndef __MYXFS_HEALTH_H__
+#define __MYXFS_HEALTH_H__
 
 struct myxfs_group;
 
@@ -174,7 +174,7 @@ struct myxfs_rtgroup;
 				 MYXFS_SICK_INO_ZAPPED)
 
 /*
- * These functions must be provided by the xfs implementation.  Function
+ * These functions must be provided by the myxfs implementation.  Function
  * behavior with respect to the first argument should be as follows:
  *
  * myxfs_*_mark_sick:        Set the sick flags and do not set checked flags.
@@ -285,4 +285,4 @@ void myxfs_bulkstat_health(struct myxfs_inode *ip, struct myxfs_bulkstat *bs);
 #define myxfs_metadata_is_sick(error) \
 	(unlikely((error) == -EFSCORRUPTED || (error) == -EFSBADCRC))
 
-#endif	/* __XFS_HEALTH_H__ */
+#endif	/* __MYXFS_HEALTH_H__ */

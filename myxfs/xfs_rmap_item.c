@@ -351,7 +351,7 @@ myxfs_rmap_defer_add(
 {
 	struct myxfs_mount	*mp = tp->t_mountp;
 
-	trace_xfs_rmap_defer(mp, ri);
+	trace_myxfs_rmap_defer(mp, ri);
 
 	ri->ri_group = myxfs_group_intent_get(mp, ri->ri_bmap.br_startblock,
 			XG_TYPE_AG);

@@ -50,7 +50,7 @@ myxfs_extent_busy_insert_list(
 	new->flags = flags;
 
 	/* trace before insert to be able to see failed inserts */
-	trace_xfs_extent_busy(xg, bno, len);
+	trace_myxfs_extent_busy(xg, bno, len);
 
 	spin_lock(&eb->eb_lock);
 	rbp = &eb->eb_tree.rb_node;
@@ -290,13 +290,13 @@ myxfs_extent_busy_update_extent(
 		ASSERT(0);
 	}
 
-	trace_xfs_extent_busy_reuse(xg, fbno, flen);
+	trace_myxfs_extent_busy_reuse(xg, fbno, flen);
 	return true;
 
 out_force_log:
 	spin_unlock(&eb->eb_lock);
 	myxfs_log_force(xg->xg_mount, MYXFS_LOG_SYNC);
-	trace_xfs_extent_busy_force(xg, fbno, flen);
+	trace_myxfs_extent_busy_force(xg, fbno, flen);
 	spin_lock(&eb->eb_lock);
 	return false;
 }
@@ -512,7 +512,7 @@ myxfs_extent_busy_trim(
 out:
 
 	if (fbno != *bno || flen != *len) {
-		trace_xfs_extent_busy_trim(xg, *bno, *len, fbno, flen);
+		trace_myxfs_extent_busy_trim(xg, *bno, *len, fbno, flen);
 		*bno = fbno;
 		*len = flen;
 		*busy_gen = eb->eb_gen;
@@ -542,7 +542,7 @@ myxfs_extent_busy_clear_one(
 			busyp->flags = MYXFS_EXTENT_BUSY_DISCARDED;
 			return false;
 		}
-		trace_xfs_extent_busy_clear(busyp->group, busyp->bno,
+		trace_myxfs_extent_busy_clear(busyp->group, busyp->bno,
 				busyp->length);
 		rb_erase(&busyp->rb_node, &eb->eb_tree);
 	}

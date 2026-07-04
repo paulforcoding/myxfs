@@ -269,7 +269,7 @@ myxfs_dir2_block_to_sf(
 	unsigned int		offset = args->geo->data_entry_offset;
 	unsigned int		end;
 
-	trace_xfs_dir2_block_to_sf(args);
+	trace_myxfs_dir2_block_to_sf(args);
 
 	/*
 	 * Allocate a temporary destination buffer the size of the inode to
@@ -374,7 +374,7 @@ myxfs_dir2_sf_addname(
 	int			pick;		/* which algorithm to use */
 	myxfs_dir2_sf_entry_t	*sfep = NULL;	/* shortform entry */
 
-	trace_xfs_dir2_sf_addname(args);
+	trace_myxfs_dir2_sf_addname(args);
 
 	ASSERT(myxfs_dir2_sf_lookup(args) == -ENOENT);
 	ASSERT(dp->i_df.if_format == MYXFS_DINODE_FMT_LOCAL);
@@ -798,7 +798,7 @@ myxfs_dir2_sf_create(
 	myxfs_dir2_sf_hdr_t *sfp;		/* shortform structure */
 	int		size;		/* directory size */
 
-	trace_xfs_dir2_sf_create(args);
+	trace_myxfs_dir2_sf_create(args);
 
 	dp = args->dp;
 
@@ -850,7 +850,7 @@ myxfs_dir2_sf_lookup(
 	enum myxfs_dacmp		cmp;		/* comparison result */
 	myxfs_dir2_sf_entry_t	*ci_sfep;	/* case-insens. entry */
 
-	trace_xfs_dir2_sf_lookup(args);
+	trace_myxfs_dir2_sf_lookup(args);
 
 	myxfs_dir2_sf_check(args);
 
@@ -927,7 +927,7 @@ myxfs_dir2_sf_removename(
 	int			oldsize;	/* old inode size */
 	myxfs_dir2_sf_entry_t	*sfep;		/* shortform directory entry */
 
-	trace_xfs_dir2_sf_removename(args);
+	trace_myxfs_dir2_sf_removename(args);
 
 	ASSERT(dp->i_df.if_format == MYXFS_DINODE_FMT_LOCAL);
 	oldsize = (int)dp->i_disk_size;
@@ -1025,7 +1025,7 @@ myxfs_dir2_sf_replace(
 	int			i8elevated;	/* sf_toino8 set i8count=1 */
 	myxfs_dir2_sf_entry_t	*sfep;		/* shortform directory entry */
 
-	trace_xfs_dir2_sf_replace(args);
+	trace_myxfs_dir2_sf_replace(args);
 
 	ASSERT(dp->i_df.if_format == MYXFS_DINODE_FMT_LOCAL);
 	ASSERT(dp->i_disk_size >= offsetof(struct myxfs_dir2_sf_hdr, parent));
@@ -1143,7 +1143,7 @@ myxfs_dir2_sf_toino4(
 	myxfs_dir2_sf_entry_t	*sfep;		/* new sf entry */
 	myxfs_dir2_sf_hdr_t	*sfp;		/* new sf directory */
 
-	trace_xfs_dir2_sf_toino4(args);
+	trace_myxfs_dir2_sf_toino4(args);
 
 	/*
 	 * Copy the old directory to the buffer.
@@ -1215,7 +1215,7 @@ myxfs_dir2_sf_toino8(
 	myxfs_dir2_sf_entry_t	*sfep;		/* new sf entry */
 	myxfs_dir2_sf_hdr_t	*sfp;		/* new sf directory */
 
-	trace_xfs_dir2_sf_toino8(args);
+	trace_myxfs_dir2_sf_toino8(args);
 
 	/*
 	 * Copy the old directory to the buffer.

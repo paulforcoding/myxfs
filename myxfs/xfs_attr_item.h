@@ -3,8 +3,8 @@
  * Copyright (C) 2022 Oracle.  All Rights Reserved.
  * Author: Allison Henderson <allison.henderson@oracle.com>
  */
-#ifndef	__XFS_ATTR_ITEM_H__
-#define	__XFS_ATTR_ITEM_H__
+#ifndef	__MYXFS_ATTR_ITEM_H__
+#define	__MYXFS_ATTR_ITEM_H__
 
 /* kernel only ATTRI/ATTRD definitions */
 
@@ -61,4 +61,4 @@ enum myxfs_attr_defer_op {
 
 void myxfs_attr_defer_add(struct myxfs_da_args *args, enum myxfs_attr_defer_op op);
 
-#endif	/* __XFS_ATTR_ITEM_H__ */
+#endif	/* __MYXFS_ATTR_ITEM_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_LOG_FORMAT_H__
-#define __XFS_LOG_FORMAT_H__
+#ifndef	__MYXFS_LOG_FORMAT_H__
+#define __MYXFS_LOG_FORMAT_H__
 
 struct myxfs_mount;
 struct myxfs_trans_res;
@@ -532,8 +532,8 @@ struct myxfs_log_dinode {
  * MYXFS_BLF_DATAMAP_SIZE must be an odd number to make the padding explicit and
  * keep the structure size consistent between 32-bit and 64-bit platforms.
  */
-#define __XFS_BLF_DATAMAP_SIZE	((MYXFS_MAX_BLOCKSIZE / MYXFS_BLF_CHUNK) / NBWORD)
-#define MYXFS_BLF_DATAMAP_SIZE	(__XFS_BLF_DATAMAP_SIZE + 1)
+#define __MYXFS_BLF_DATAMAP_SIZE	((MYXFS_MAX_BLOCKSIZE / MYXFS_BLF_CHUNK) / NBWORD)
+#define MYXFS_BLF_DATAMAP_SIZE	(__MYXFS_BLF_DATAMAP_SIZE + 1)
 
 typedef struct myxfs_buf_log_format {
 	unsigned short	blf_type;	/* buf log item type indicator */
@@ -1080,4 +1080,4 @@ struct myxfs_attrd_log_format {
 	uint64_t	alfd_alf_id;	/* id of corresponding attri */
 };
 
-#endif /* __XFS_LOG_FORMAT_H__ */
+#endif /* __MYXFS_LOG_FORMAT_H__ */

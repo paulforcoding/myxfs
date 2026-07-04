@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_LOG_H__
-#define __XFS_LOG_H__
+#ifndef	__MYXFS_LOG_H__
+#define __MYXFS_LOG_H__
 
 struct myxfs_cil_ctx;
 
@@ -158,4 +158,4 @@ bool	myxfs_log_check_lsn(struct myxfs_mount *, myxfs_lsn_t);
 
 bool	  xlog_force_shutdown(struct xlog *log, uint32_t shutdown_flags);
 
-#endif	/* __XFS_LOG_H__ */
+#endif	/* __MYXFS_LOG_H__ */

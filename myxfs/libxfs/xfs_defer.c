@@ -33,9 +33,9 @@
 static struct kmem_cache	*myxfs_defer_pending_cache;
 
 /*
- * Deferred Operations in XFS
+ * Deferred Operations in MYXFS
  *
- * Due to the way locking rules work in XFS, certain transactions (block
+ * Due to the way locking rules work in MYXFS, certain transactions (block
  * mapping and unmapping, typically) have permanent reservations so that
  * we can roll the transaction to adhere to AG locking order rules and
  * to unlock buffers between metadata updates.  Prior to rmap/reflink,
@@ -47,7 +47,7 @@ static struct kmem_cache	*myxfs_defer_pending_cache;
  * necessary to perform complex remapping multi-transactions to comply
  * with AG locking order rules, and to be able to spread a single
  * refcount update operation (an operation on an n-block extent can
- * update as many as n records!) among multiple transactions.  XFS can
+ * update as many as n records!) among multiple transactions.  MYXFS can
  * roll a transaction to facilitate this, but using this facility
  * requires us to log "intent" items in case log recovery needs to
  * redo the operation, and to log "done" items to indicate that redo
@@ -63,7 +63,7 @@ static struct kmem_cache	*myxfs_defer_pending_cache;
  * start, we define "rolling a deferred-op transaction" as follows:
  *
  * > For each myxfs_defer_pending item on the dop_intake list,
- *   - Sort the work items in AG order.  XFS locking
+ *   - Sort the work items in AG order.  MYXFS locking
  *     order rules require us to lock buffers in AG order.
  *   - Create a log intent item for that type.
  *   - Attach it to the pending item.
@@ -315,7 +315,7 @@ myxfs_defer_create_intents(
 	list_for_each_entry(dfp, &tp->t_dfops, dfp_list) {
 		int			ret2;
 
-		trace_xfs_defer_create_intent(tp->t_mountp, dfp);
+		trace_myxfs_defer_create_intent(tp->t_mountp, dfp);
 		ret2 = myxfs_defer_create_intent(tp, dfp, true);
 		if (ret2 < 0)
 			return ret2;
@@ -329,7 +329,7 @@ myxfs_defer_pending_abort(
 	struct myxfs_mount		*mp,
 	struct myxfs_defer_pending	*dfp)
 {
-	trace_xfs_defer_pending_abort(mp, dfp);
+	trace_myxfs_defer_pending_abort(mp, dfp);
 
 	if (dfp->dfp_intent && !dfp->dfp_done) {
 		dfp->dfp_ops->abort_intent(dfp->dfp_intent);
@@ -345,13 +345,13 @@ myxfs_defer_pending_cancel_work(
 	struct list_head		*pwi;
 	struct list_head		*n;
 
-	trace_xfs_defer_cancel_list(mp, dfp);
+	trace_myxfs_defer_cancel_list(mp, dfp);
 
 	list_del(&dfp->dfp_list);
 	list_for_each_safe(pwi, n, &dfp->dfp_work) {
 		list_del(pwi);
 		dfp->dfp_count--;
-		trace_xfs_defer_cancel_item(mp, dfp, pwi);
+		trace_myxfs_defer_cancel_item(mp, dfp, pwi);
 		dfp->dfp_ops->cancel_item(pwi);
 	}
 	ASSERT(dfp->dfp_count == 0);
@@ -376,7 +376,7 @@ myxfs_defer_trans_abort(
 	struct myxfs_trans		*tp,
 	struct list_head		*dop_pending)
 {
-	trace_xfs_defer_trans_abort(tp, _RET_IP_);
+	trace_myxfs_defer_trans_abort(tp, _RET_IP_);
 	myxfs_defer_pending_abort_list(tp->t_mountp, dop_pending);
 }
 
@@ -467,7 +467,7 @@ myxfs_defer_trans_roll(
 	if (error)
 		return error;
 
-	trace_xfs_defer_trans_roll(*tpp, _RET_IP_);
+	trace_myxfs_defer_trans_roll(*tpp, _RET_IP_);
 
 	/*
 	 * Roll the transaction.  Rolling always given a new transaction (even
@@ -481,7 +481,7 @@ myxfs_defer_trans_roll(
 	myxfs_defer_restore_resources(*tpp, &dres);
 
 	if (error)
-		trace_xfs_defer_trans_roll_error(*tpp, error);
+		trace_myxfs_defer_trans_roll_error(*tpp, error);
 	return error;
 }
 
@@ -564,7 +564,7 @@ myxfs_defer_relog(
 		if (MYXFS_LSN_CMP(dfp->dfp_intent->li_lsn, threshold_lsn) >= 0)
 			continue;
 
-		trace_xfs_defer_relog_intent((*tpp)->t_mountp, dfp);
+		trace_myxfs_defer_relog_intent((*tpp)->t_mountp, dfp);
 		MYXFS_STATS_INC((*tpp)->t_mountp, defer_relog);
 
 		myxfs_defer_relog_intent(*tpp, dfp);
@@ -585,13 +585,13 @@ myxfs_defer_finish_one(
 	struct list_head		*li, *n;
 	int				error;
 
-	trace_xfs_defer_pending_finish(tp->t_mountp, dfp);
+	trace_myxfs_defer_pending_finish(tp->t_mountp, dfp);
 
 	myxfs_defer_create_done(tp, dfp);
 	list_for_each_safe(li, n, &dfp->dfp_work) {
 		list_del(li);
 		dfp->dfp_count--;
-		trace_xfs_defer_finish_item(tp->t_mountp, dfp, li);
+		trace_myxfs_defer_finish_item(tp->t_mountp, dfp, li);
 		error = ops->finish_item(tp, dfp->dfp_done, li, &state);
 		if (error == -EAGAIN) {
 			int		ret;
@@ -638,7 +638,7 @@ myxfs_defer_isolate_paused(
 			continue;
 
 		list_move_tail(&dfp->dfp_list, paused_list);
-		trace_xfs_defer_isolate_paused(tp->t_mountp, dfp);
+		trace_myxfs_defer_isolate_paused(tp->t_mountp, dfp);
 	}
 }
 
@@ -661,7 +661,7 @@ myxfs_defer_finish_noroll(
 
 	ASSERT((*tp)->t_flags & MYXFS_TRANS_PERM_LOG_RES);
 
-	trace_xfs_defer_finish(*tp, _RET_IP_);
+	trace_myxfs_defer_finish(*tp, _RET_IP_);
 
 	/* Until we run out of pending work to finish... */
 	while (!list_empty(&dop_pending) || !list_empty(&(*tp)->t_dfops)) {
@@ -712,14 +712,14 @@ myxfs_defer_finish_noroll(
 	/* Requeue the paused items in the outgoing transaction. */
 	list_splice_tail_init(&dop_paused, &(*tp)->t_dfops);
 
-	trace_xfs_defer_finish_done(*tp, _RET_IP_);
+	trace_myxfs_defer_finish_done(*tp, _RET_IP_);
 	return 0;
 
 out_shutdown:
 	list_splice_tail_init(&dop_paused, &dop_pending);
 	myxfs_defer_trans_abort(*tp, &dop_pending);
 	myxfs_force_shutdown((*tp)->t_mountp, SHUTDOWN_CORRUPT_INCORE);
-	trace_xfs_defer_finish_error(*tp, error);
+	trace_myxfs_defer_finish_error(*tp, error);
 	myxfs_defer_cancel_list((*tp)->t_mountp, &dop_pending);
 	myxfs_defer_cancel(*tp);
 	return error;
@@ -765,7 +765,7 @@ myxfs_defer_cancel(
 {
 	struct myxfs_mount	*mp = tp->t_mountp;
 
-	trace_xfs_defer_cancel(tp, _RET_IP_);
+	trace_myxfs_defer_cancel(tp, _RET_IP_);
 	myxfs_defer_trans_abort(tp, &tp->t_dfops);
 	myxfs_defer_cancel_list(mp, &tp->t_dfops);
 }
@@ -857,7 +857,7 @@ myxfs_defer_add(
 		dfp = myxfs_defer_alloc(&tp->t_dfops, ops);
 
 	myxfs_defer_add_item(dfp, li);
-	trace_xfs_defer_add_item(tp->t_mountp, dfp, li);
+	trace_myxfs_defer_add_item(tp->t_mountp, dfp, li);
 	return dfp;
 }
 
@@ -880,7 +880,7 @@ myxfs_defer_add_barrier(
 
 	myxfs_defer_alloc(&tp->t_dfops, &myxfs_barrier_defer_type);
 
-	trace_xfs_defer_add_item(tp->t_mountp, dfp, NULL);
+	trace_myxfs_defer_add_item(tp->t_mountp, dfp, NULL);
 }
 
 /*
@@ -1225,7 +1225,7 @@ myxfs_defer_item_pause(
 
 	dfp->dfp_flags |= MYXFS_DEFER_PAUSED;
 
-	trace_xfs_defer_item_pause(tp->t_mountp, dfp);
+	trace_myxfs_defer_item_pause(tp->t_mountp, dfp);
 }
 
 /*
@@ -1241,5 +1241,5 @@ myxfs_defer_item_unpause(
 
 	dfp->dfp_flags &= ~MYXFS_DEFER_PAUSED;
 
-	trace_xfs_defer_item_unpause(tp->t_mountp, dfp);
+	trace_myxfs_defer_item_unpause(tp->t_mountp, dfp);
 }

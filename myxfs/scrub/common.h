@@ -3,8 +3,8 @@
  * Copyright (C) 2017-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_COMMON_H__
-#define __XFS_SCRUB_COMMON_H__
+#ifndef __MYXFS_SCRUB_COMMON_H__
+#define __MYXFS_SCRUB_COMMON_H__
 
 int xchk_trans_alloc(struct myxfs_scrub *sc, uint resblks);
 int xchk_trans_alloc_empty(struct myxfs_scrub *sc);
@@ -239,16 +239,16 @@ int xchk_metadata_inode_forks(struct myxfs_scrub *sc);
  * Callers must kfree the pointer returned.
  */
 #define xchk_xfile_descr(sc, fmt, ...) \
-	kasprintf(XCHK_GFP_FLAGS, "XFS (%s): " fmt, \
+	kasprintf(XCHK_GFP_FLAGS, "MYXFS (%s): " fmt, \
 			(sc)->mp->m_super->s_id, ##__VA_ARGS__)
 #define xchk_xfile_ag_descr(sc, fmt, ...) \
-	kasprintf(XCHK_GFP_FLAGS, "XFS (%s): AG 0x%x " fmt, \
+	kasprintf(XCHK_GFP_FLAGS, "MYXFS (%s): AG 0x%x " fmt, \
 			(sc)->mp->m_super->s_id, \
 			(sc)->sa.pag ? \
 				pag_agno((sc)->sa.pag) : (sc)->sm->sm_agno, \
 			##__VA_ARGS__)
 #define xchk_xfile_ino_descr(sc, fmt, ...) \
-	kasprintf(XCHK_GFP_FLAGS, "XFS (%s): inode 0x%llx " fmt, \
+	kasprintf(XCHK_GFP_FLAGS, "MYXFS (%s): inode 0x%llx " fmt, \
 			(sc)->mp->m_super->s_id, \
 			(sc)->ip ? (sc)->ip->i_ino : (sc)->sm->sm_ino, \
 			##__VA_ARGS__)
@@ -274,4 +274,4 @@ bool xchk_inode_is_dirtree_root(const struct myxfs_inode *ip);
 bool xchk_inode_is_sb_rooted(const struct myxfs_inode *ip);
 myxfs_ino_t xchk_inode_rootdir_inum(const struct myxfs_inode *ip);
 
-#endif	/* __XFS_SCRUB_COMMON_H__ */
+#endif	/* __MYXFS_SCRUB_COMMON_H__ */

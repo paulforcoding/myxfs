@@ -20,7 +20,7 @@
  *
  * Note: Patching the kernel code requires taking the cpu hotplug lock.  Other
  * parts of the kernel allocate memory with that lock held, which means that
- * XFS callers cannot hold any locks that might be used by memory reclaim or
+ * MYXFS callers cannot hold any locks that might be used by memory reclaim or
  * writeback when calling the static_branch_{inc,dec} functions.
  */
 static DEFINE_STATIC_KEY_FALSE(myxfs_drain_waiter_gate);
@@ -111,7 +111,7 @@ myxfs_group_intent_get(
 	xg = myxfs_group_get_by_fsb(mp, fsbno, type);
 	if (!xg)
 		return NULL;
-	trace_xfs_group_intent_hold(xg, __return_address);
+	trace_myxfs_group_intent_hold(xg, __return_address);
 	myxfs_defer_drain_grab(&xg->xg_intents_drain);
 	return xg;
 }
@@ -124,7 +124,7 @@ void
 myxfs_group_intent_put(
 	struct myxfs_group	*xg)
 {
-	trace_xfs_group_intent_rele(xg, __return_address);
+	trace_myxfs_group_intent_rele(xg, __return_address);
 	myxfs_defer_drain_rele(&xg->xg_intents_drain);
 	myxfs_group_put(xg);
 }
@@ -137,7 +137,7 @@ int
 myxfs_group_intent_drain(
 	struct myxfs_group	*xg)
 {
-	trace_xfs_group_wait_intents(xg, __return_address);
+	trace_myxfs_group_wait_intents(xg, __return_address);
 	return myxfs_defer_drain_wait(&xg->xg_intents_drain);
 }
 

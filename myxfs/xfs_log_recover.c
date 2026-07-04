@@ -49,7 +49,7 @@ xlog_do_recovery_pass(
 
 /*
  * Verify the log-relative block number and length in basic blocks are valid for
- * an operation involving the given XFS log buffer. Returns true if the fields
+ * an operation involving the given MYXFS log buffer. Returns true if the fields
  * are valid, false otherwise.
  */
 static inline bool
@@ -518,7 +518,7 @@ xlog_find_head(
 
 		/* Is the whole lot zeroed? */
 		if (!first_blk) {
-			/* Linux XFS shouldn't generate totally zeroed logs -
+			/* Linux MYXFS shouldn't generate totally zeroed logs -
 			 * mkfs etc write a dummy unmount record to a fresh
 			 * log so we can store the uuid in there
 			 */
@@ -1926,7 +1926,7 @@ xlog_recover_reorder_trans(
 			list_move_tail(&item->ri_list, &buffer_list);
 			break;
 		case XLOG_REORDER_CANCEL_LIST:
-			trace_xfs_log_recover_item_reorder_head(log,
+			trace_myxfs_log_recover_item_reorder_head(log,
 					trans, item, pass);
 			list_move(&item->ri_list, &cancel_list);
 			break;
@@ -1934,7 +1934,7 @@ xlog_recover_reorder_trans(
 			list_move(&item->ri_list, &inode_buffer_list);
 			break;
 		case XLOG_REORDER_ITEM_LIST:
-			trace_xfs_log_recover_item_reorder_tail(log,
+			trace_myxfs_log_recover_item_reorder_tail(log,
 							trans, item, pass);
 			list_move_tail(&item->ri_list, &item_list);
 			break;
@@ -1998,7 +1998,7 @@ xlog_recover_items_pass2(
 	int				error = 0;
 
 	list_for_each_entry(item, item_list, ri_list) {
-		trace_xfs_log_recover_item_recover(log, trans, item,
+		trace_myxfs_log_recover_item_recover(log, trans, item,
 				XLOG_RECOVER_PASS2);
 
 		if (item->ri_ops->commit_pass2)
@@ -2040,7 +2040,7 @@ xlog_recover_commit_trans(
 		return error;
 
 	list_for_each_entry_safe(item, next, &trans->r_itemq, ri_list) {
-		trace_xfs_log_recover_item_recover(log, trans, item, pass);
+		trace_myxfs_log_recover_item_recover(log, trans, item, pass);
 
 		switch (pass) {
 		case XLOG_RECOVER_PASS1:
@@ -2136,7 +2136,7 @@ xlog_recover_add_to_cont_trans(
 	memcpy(&ptr[old_len], dp, len);
 	item->ri_buf[item->ri_cnt-1].i_len += len;
 	item->ri_buf[item->ri_cnt-1].i_addr = ptr;
-	trace_xfs_log_recover_item_add_cont(log, trans, item, 0);
+	trace_myxfs_log_recover_item_add_cont(log, trans, item, 0);
 	return 0;
 }
 
@@ -2236,7 +2236,7 @@ xlog_recover_add_to_trans(
 	item->ri_buf[item->ri_cnt].i_addr = ptr;
 	item->ri_buf[item->ri_cnt].i_len  = len;
 	item->ri_cnt++;
-	trace_xfs_log_recover_item_add(log, trans, item, 0);
+	trace_myxfs_log_recover_item_add(log, trans, item, 0);
 	return 0;
 }
 
@@ -2482,7 +2482,7 @@ xlog_recover_process_data(
 	if (xlog_header_check_recover(log->l_mp, rhead))
 		return -EIO;
 
-	trace_xfs_log_recover_record(log, rhead, pass);
+	trace_myxfs_log_recover_record(log, rhead, pass);
 	while ((dp < end) && num_logops) {
 
 		ohead = (struct xlog_op_header *)dp;
@@ -3030,7 +3030,7 @@ xlog_do_recovery_pass(
 		rhead = (xlog_rec_header_t *)offset;
 
 		/*
-		 * xfsprogs has a bug where record length is based on lsunit but
+		 * myxfsprogs has a bug where record length is based on lsunit but
 		 * h_size (iclog size) is hardcoded to 32k. Now that we
 		 * unconditionally CRC verify the unmount record, this means the
 		 * log buffer can be too small for the record and cause an
@@ -3348,7 +3348,7 @@ xlog_do_recover(
 	struct myxfs_sb		*sbp = &mp->m_sb;
 	int			error;
 
-	trace_xfs_log_recover(log, head_blk, tail_blk);
+	trace_myxfs_log_recover(log, head_blk, tail_blk);
 
 	/*
 	 * First replay the images in the log.
@@ -3376,7 +3376,7 @@ xlog_do_recover(
 	 */
 	myxfs_buf_lock(bp);
 	myxfs_buf_hold(bp);
-	error = _xfs_buf_read(bp, XBF_READ);
+	error = _myxfs_buf_read(bp, XBF_READ);
 	if (error) {
 		if (!xlog_is_shutdown(log)) {
 			myxfs_buf_ioerror_alert(bp, __this_address);

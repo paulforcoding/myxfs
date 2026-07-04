@@ -34,7 +34,7 @@
 /*
  * Copy on Write of Shared Blocks
  *
- * XFS must preserve "the usual" file semantics even when two files share
+ * MYXFS must preserve "the usual" file semantics even when two files share
  * the same physical blocks.  This means that a write to one file must not
  * alter the blocks in a different file; the way that we'll do that is
  * through the use of a copy-on-write mechanism.  At a high level, that
@@ -42,7 +42,7 @@
  * block, write the data to the new block, and if that succeeds we map the
  * new block into the file.
  *
- * XFS provides a "delayed allocation" mechanism that defers the allocation
+ * MYXFS provides a "delayed allocation" mechanism that defers the allocation
  * of disk blocks to dirty-but-not-yet-mapped file blocks as long as
  * possible.  This reduces fragmentation by enabling the filesystem to ask
  * for bigger chunks less often, which is exactly what we want for CoW.
@@ -185,7 +185,7 @@ myxfs_reflink_trim_around_shared(
 		return 0;
 	}
 
-	trace_xfs_reflink_trim_around_shared(ip, irec);
+	trace_myxfs_reflink_trim_around_shared(ip, irec);
 
 	pag = myxfs_perag_get(mp, MYXFS_FSB_TO_AGNO(mp, irec->br_startblock));
 	agbno = MYXFS_FSB_TO_AGBNO(mp, irec->br_startblock);
@@ -368,7 +368,7 @@ myxfs_reflink_convert_unwritten(
 	if (!convert_now || cmap->br_state == MYXFS_EXT_NORM)
 		return 0;
 
-	trace_xfs_reflink_convert_cow(ip, cmap);
+	trace_myxfs_reflink_convert_cow(ip, cmap);
 
 	error = myxfs_reflink_convert_cow_locked(ip, offset_fsb, count_fsb);
 	if (!error)
@@ -589,7 +589,7 @@ myxfs_reflink_cancel_cow_blocks(
 			goto next_extent;
 		}
 
-		trace_xfs_reflink_cancel_cow(ip, &del);
+		trace_myxfs_reflink_cancel_cow(ip, &del);
 
 		if (isnullstartblock(del.br_startblock)) {
 			myxfs_bmap_del_extent_delay(ip, MYXFS_COW_FORK, &icur, &got,
@@ -650,7 +650,7 @@ myxfs_reflink_cancel_cow_range(
 	myxfs_fileoff_t		end_fsb;
 	int			error;
 
-	trace_xfs_reflink_cancel_cow_range(ip, offset, count);
+	trace_myxfs_reflink_cancel_cow_range(ip, offset, count);
 	ASSERT(ip->i_cowfp);
 
 	offset_fsb = MYXFS_B_TO_FSBT(ip->i_mount, offset);
@@ -683,7 +683,7 @@ out_cancel:
 	myxfs_trans_cancel(tp);
 	myxfs_iunlock(ip, MYXFS_ILOCK_EXCL);
 out:
-	trace_xfs_reflink_cancel_cow_range_error(ip, error, _RET_IP_);
+	trace_myxfs_reflink_cancel_cow_range_error(ip, error, _RET_IP_);
 	return error;
 }
 
@@ -770,8 +770,8 @@ myxfs_reflink_end_cow_extent(
 	data.br_blockcount = min(data.br_blockcount, del.br_blockcount);
 	del.br_blockcount = data.br_blockcount;
 
-	trace_xfs_reflink_cow_remap_from(ip, &del);
-	trace_xfs_reflink_cow_remap_to(ip, &data);
+	trace_myxfs_reflink_cow_remap_from(ip, &del);
+	trace_myxfs_reflink_cow_remap_to(ip, &data);
 
 	if (myxfs_bmap_is_real_extent(&data)) {
 		/*
@@ -839,7 +839,7 @@ myxfs_reflink_end_cow(
 	myxfs_fileoff_t			end_fsb;
 	int				error = 0;
 
-	trace_xfs_reflink_end_cow(ip, offset, count);
+	trace_myxfs_reflink_end_cow(ip, offset, count);
 
 	offset_fsb = MYXFS_B_TO_FSBT(ip->i_mount, offset);
 	end_fsb = MYXFS_B_TO_FSB(ip->i_mount, offset + count);
@@ -880,7 +880,7 @@ myxfs_reflink_end_cow(
 		error = myxfs_reflink_end_cow_extent(ip, &offset_fsb, end_fsb);
 
 	if (error)
-		trace_xfs_reflink_end_cow_error(ip, error, _RET_IP_);
+		trace_myxfs_reflink_end_cow_error(ip, error, _RET_IP_);
 	return error;
 }
 
@@ -1013,7 +1013,7 @@ myxfs_reflink_set_inode_flag(
 		myxfs_lock_two_inodes(src, MYXFS_ILOCK_EXCL, dest, MYXFS_ILOCK_EXCL);
 
 	if (!myxfs_is_reflink_inode(src)) {
-		trace_xfs_reflink_set_inode_flag(src);
+		trace_myxfs_reflink_set_inode_flag(src);
 		myxfs_trans_ijoin(tp, src, MYXFS_ILOCK_EXCL);
 		src->i_diflags2 |= MYXFS_DIFLAG2_REFLINK;
 		myxfs_trans_log_inode(tp, src, MYXFS_ILOG_CORE);
@@ -1025,7 +1025,7 @@ myxfs_reflink_set_inode_flag(
 		goto commit_flags;
 
 	if (!myxfs_is_reflink_inode(dest)) {
-		trace_xfs_reflink_set_inode_flag(dest);
+		trace_myxfs_reflink_set_inode_flag(dest);
 		myxfs_trans_ijoin(tp, dest, MYXFS_ILOCK_EXCL);
 		dest->i_diflags2 |= MYXFS_DIFLAG2_REFLINK;
 		myxfs_trans_log_inode(tp, dest, MYXFS_ILOG_CORE);
@@ -1040,7 +1040,7 @@ commit_flags:
 	return error;
 
 out_error:
-	trace_xfs_reflink_set_inode_flag_error(dest, error, _RET_IP_);
+	trace_myxfs_reflink_set_inode_flag_error(dest, error, _RET_IP_);
 	return error;
 }
 
@@ -1069,7 +1069,7 @@ myxfs_reflink_update_dest(
 	myxfs_trans_ijoin(tp, dest, MYXFS_ILOCK_EXCL);
 
 	if (newlen > i_size_read(VFS_I(dest))) {
-		trace_xfs_reflink_update_inode_size(dest, newlen);
+		trace_myxfs_reflink_update_inode_size(dest, newlen);
 		i_size_write(VFS_I(dest), newlen);
 		dest->i_disk_size = newlen;
 	}
@@ -1087,7 +1087,7 @@ myxfs_reflink_update_dest(
 	return error;
 
 out_error:
-	trace_xfs_reflink_update_inode_size_error(dest, error, _RET_IP_);
+	trace_myxfs_reflink_update_inode_size_error(dest, error, _RET_IP_);
 	return error;
 }
 
@@ -1191,7 +1191,7 @@ myxfs_reflink_remap_extent(
 	dmap->br_blockcount = min(dmap->br_blockcount, smap.br_blockcount);
 	ASSERT(dmap->br_blockcount == smap.br_blockcount);
 
-	trace_xfs_reflink_remap_extent_dest(ip, &smap);
+	trace_myxfs_reflink_remap_extent_dest(ip, &smap);
 
 	/*
 	 * Two extents mapped to the same physical block must not have
@@ -1298,7 +1298,7 @@ myxfs_reflink_remap_extent(
 	newlen = MYXFS_FSB_TO_B(mp, dmap->br_startoff + dmap->br_blockcount);
 	newlen = min_t(myxfs_off_t, newlen, new_isize);
 	if (newlen > i_size_read(VFS_I(ip))) {
-		trace_xfs_reflink_update_inode_size(ip, newlen);
+		trace_myxfs_reflink_update_inode_size(ip, newlen);
 		i_size_write(VFS_I(ip), newlen);
 		ip->i_disk_size = newlen;
 		myxfs_trans_log_inode(tp, ip, MYXFS_ILOG_CORE);
@@ -1314,7 +1314,7 @@ out_unlock:
 	myxfs_iunlock(ip, MYXFS_ILOCK_EXCL);
 out:
 	if (error)
-		trace_xfs_reflink_remap_extent_error(ip, error, _RET_IP_);
+		trace_myxfs_reflink_remap_extent_error(ip, error, _RET_IP_);
 	return error;
 }
 
@@ -1341,7 +1341,7 @@ myxfs_reflink_remap_blocks(
 	len = min_t(myxfs_filblks_t, MYXFS_B_TO_FSB(mp, remap_len),
 			MYXFS_MAX_FILEOFF);
 
-	trace_xfs_reflink_remap_blocks(src, srcoff, len, dest, destoff);
+	trace_myxfs_reflink_remap_blocks(src, srcoff, len, dest, destoff);
 
 	while (len > 0) {
 		unsigned int	lock_mode;
@@ -1368,7 +1368,7 @@ myxfs_reflink_remap_blocks(
 			break;
 		}
 
-		trace_xfs_reflink_remap_extent_src(src, &imap);
+		trace_myxfs_reflink_remap_extent_src(src, &imap);
 
 		/* Remap into the destination file at the given offset. */
 		imap.br_startoff = destoff;
@@ -1390,7 +1390,7 @@ myxfs_reflink_remap_blocks(
 	}
 
 	if (error)
-		trace_xfs_reflink_remap_blocks_error(dest, error, _RET_IP_);
+		trace_myxfs_reflink_remap_blocks_error(dest, error, _RET_IP_);
 	*remapped = min_t(loff_t, remap_len,
 			  MYXFS_FSB_TO_B(src->i_mount, remapped_len));
 	return error;
@@ -1411,7 +1411,7 @@ myxfs_reflink_zero_posteof(
 	if (pos <= isize)
 		return 0;
 
-	trace_xfs_zero_eof(ip, isize, pos - isize);
+	trace_myxfs_zero_eof(ip, isize, pos - isize);
 	return myxfs_zero_range(ip, isize, pos - isize, NULL);
 }
 
@@ -1432,7 +1432,7 @@ myxfs_reflink_zero_posteof(
  * of the destination file, then we can expose stale data from beyond the source
  * file EOF in the destination file.
  *
- * XFS doesn't support partial block sharing, so in both cases we have check
+ * MYXFS doesn't support partial block sharing, so in both cases we have check
  * these cases ourselves. For dedupe, we can simply round the length to dedupe
  * down to the previous whole block and ignore the partial EOF block. While this
  * means we can't dedupe the last block of a file, this is an acceptible
@@ -1611,7 +1611,7 @@ myxfs_reflink_clear_inode_flag(
 		return error;
 
 	/* Clear the inode flag. */
-	trace_xfs_reflink_unset_inode_flag(ip);
+	trace_myxfs_reflink_unset_inode_flag(ip);
 	ip->i_diflags2 &= ~MYXFS_DIFLAG2_REFLINK;
 	myxfs_inode_clear_cowblocks_tag(ip);
 	myxfs_trans_log_inode(*tpp, ip, MYXFS_ILOG_CORE);
@@ -1672,7 +1672,7 @@ myxfs_reflink_unshare(
 	if (!myxfs_is_reflink_inode(ip))
 		return 0;
 
-	trace_xfs_reflink_unshare(ip, offset, len);
+	trace_myxfs_reflink_unshare(ip, offset, len);
 
 	inode_dio_wait(inode);
 
@@ -1697,6 +1697,6 @@ myxfs_reflink_unshare(
 	return 0;
 
 out:
-	trace_xfs_reflink_unshare_error(ip, error, _RET_IP_);
+	trace_myxfs_reflink_unshare_error(ip, error, _RET_IP_);
 	return error;
 }

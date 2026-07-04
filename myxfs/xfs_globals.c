@@ -7,8 +7,8 @@
 #include "xfs_error.h"
 
 /*
- * Tunable XFS parameters.  myxfs_params is required even when CONFIG_SYSCTL=n,
- * other XFS code uses these values.  Times are measured in centisecs (i.e.
+ * Tunable MYXFS parameters.  myxfs_params is required even when CONFIG_SYSCTL=n,
+ * other MYXFS code uses these values.  Times are measured in centisecs (i.e.
  * 100ths of a second) with the exception of blockgc_timer, which is measured
  * in seconds.
  */

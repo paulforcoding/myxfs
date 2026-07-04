@@ -194,7 +194,7 @@ xrep_symlink_salvage_inline(
 	"has been replaced with this explanatory message.  To avoid " \
 	"accidentally pointing to an existing file path, this message is " \
 	"longer than the maximum supported file name length.  That is an " \
-	"acceptable length for a symlink target on XFS but will produce " \
+	"acceptable length for a symlink target on MYXFS but will produce " \
 	"File Name Too Long errors if resolved."
 
 /* Salvage whatever we can of the target. */

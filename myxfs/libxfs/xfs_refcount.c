@@ -36,9 +36,9 @@ enum myxfs_refc_adjust_op {
 	MYXFS_REFCOUNT_ADJUST_COW_FREE	= -1,
 };
 
-STATIC int __xfs_refcount_cow_alloc(struct myxfs_btree_cur *rcur,
+STATIC int __myxfs_refcount_cow_alloc(struct myxfs_btree_cur *rcur,
 		myxfs_agblock_t agbno, myxfs_extlen_t aglen);
-STATIC int __xfs_refcount_cow_free(struct myxfs_btree_cur *rcur,
+STATIC int __myxfs_refcount_cow_free(struct myxfs_btree_cur *rcur,
 		myxfs_agblock_t agbno, myxfs_extlen_t aglen);
 
 /*
@@ -52,7 +52,7 @@ myxfs_refcount_lookup_le(
 	myxfs_agblock_t		bno,
 	int			*stat)
 {
-	trace_xfs_refcount_lookup(cur,
+	trace_myxfs_refcount_lookup(cur,
 			myxfs_refcount_encode_startblock(bno, domain),
 			MYXFS_LOOKUP_LE);
 	cur->bc_rec.rc.rc_startblock = bno;
@@ -72,7 +72,7 @@ myxfs_refcount_lookup_ge(
 	myxfs_agblock_t		bno,
 	int			*stat)
 {
-	trace_xfs_refcount_lookup(cur,
+	trace_myxfs_refcount_lookup(cur,
 			myxfs_refcount_encode_startblock(bno, domain),
 			MYXFS_LOOKUP_GE);
 	cur->bc_rec.rc.rc_startblock = bno;
@@ -92,7 +92,7 @@ myxfs_refcount_lookup_eq(
 	myxfs_agblock_t		bno,
 	int			*stat)
 {
-	trace_xfs_refcount_lookup(cur,
+	trace_myxfs_refcount_lookup(cur,
 			myxfs_refcount_encode_startblock(bno, domain),
 			MYXFS_LOOKUP_LE);
 	cur->bc_rec.rc.rc_startblock = bno;
@@ -184,7 +184,7 @@ myxfs_refcount_get_rec(
 	if (fa)
 		return myxfs_refcount_complain_bad_rec(cur, fa, irec);
 
-	trace_xfs_refcount_get(cur, irec);
+	trace_myxfs_refcount_get(cur, irec);
 	return 0;
 }
 
@@ -202,7 +202,7 @@ myxfs_refcount_update(
 	uint32_t		start;
 	int			error;
 
-	trace_xfs_refcount_update(cur, irec);
+	trace_myxfs_refcount_update(cur, irec);
 
 	start = myxfs_refcount_encode_startblock(irec->rc_startblock,
 			irec->rc_domain);
@@ -212,7 +212,7 @@ myxfs_refcount_update(
 
 	error = myxfs_btree_update(cur, &rec);
 	if (error)
-		trace_xfs_refcount_update_error(cur, error, _RET_IP_);
+		trace_myxfs_refcount_update_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -229,7 +229,7 @@ myxfs_refcount_insert(
 {
 	int				error;
 
-	trace_xfs_refcount_insert(cur, irec);
+	trace_myxfs_refcount_insert(cur, irec);
 
 	cur->bc_rec.rc.rc_startblock = irec->rc_startblock;
 	cur->bc_rec.rc.rc_blockcount = irec->rc_blockcount;
@@ -247,7 +247,7 @@ myxfs_refcount_insert(
 
 out_error:
 	if (error)
-		trace_xfs_refcount_insert_error(cur, error, _RET_IP_);
+		trace_myxfs_refcount_insert_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -274,7 +274,7 @@ myxfs_refcount_delete(
 		error = -EFSCORRUPTED;
 		goto out_error;
 	}
-	trace_xfs_refcount_delete(cur, &irec);
+	trace_myxfs_refcount_delete(cur, &irec);
 	error = myxfs_btree_delete(cur, i);
 	if (MYXFS_IS_CORRUPT(cur->bc_mp, *i != 1)) {
 		myxfs_btree_mark_sick(cur);
@@ -287,7 +287,7 @@ myxfs_refcount_delete(
 			&found_rec);
 out_error:
 	if (error)
-		trace_xfs_refcount_delete_error(cur, error, _RET_IP_);
+		trace_myxfs_refcount_delete_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -411,7 +411,7 @@ myxfs_refcount_split_extent(
 		return 0;
 
 	*shape_changed = true;
-	trace_xfs_refcount_split_extent(cur, &rcext, agbno);
+	trace_myxfs_refcount_split_extent(cur, &rcext, agbno);
 
 	/* Establish the right extent. */
 	tmp = rcext;
@@ -435,7 +435,7 @@ myxfs_refcount_split_extent(
 	return error;
 
 out_error:
-	trace_xfs_refcount_split_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_split_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -454,7 +454,7 @@ myxfs_refcount_merge_center_extents(
 	int				error;
 	int				found_rec;
 
-	trace_xfs_refcount_merge_center_extents(cur, left, center, right);
+	trace_myxfs_refcount_merge_center_extents(cur, left, center, right);
 
 	ASSERT(left->rc_domain == center->rc_domain);
 	ASSERT(right->rc_domain == center->rc_domain);
@@ -517,7 +517,7 @@ myxfs_refcount_merge_center_extents(
 	return error;
 
 out_error:
-	trace_xfs_refcount_merge_center_extents_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_merge_center_extents_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -535,7 +535,7 @@ myxfs_refcount_merge_left_extent(
 	int				error;
 	int				found_rec;
 
-	trace_xfs_refcount_merge_left_extent(cur, left, cleft);
+	trace_myxfs_refcount_merge_left_extent(cur, left, cleft);
 
 	ASSERT(left->rc_domain == cleft->rc_domain);
 
@@ -582,7 +582,7 @@ myxfs_refcount_merge_left_extent(
 	return error;
 
 out_error:
-	trace_xfs_refcount_merge_left_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_merge_left_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -599,7 +599,7 @@ myxfs_refcount_merge_right_extent(
 	int				error;
 	int				found_rec;
 
-	trace_xfs_refcount_merge_right_extent(cur, cright, right);
+	trace_myxfs_refcount_merge_right_extent(cur, cright, right);
 
 	ASSERT(right->rc_domain == cright->rc_domain);
 
@@ -649,7 +649,7 @@ myxfs_refcount_merge_right_extent(
 	return error;
 
 out_error:
-	trace_xfs_refcount_merge_right_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_merge_right_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -738,11 +738,11 @@ not_found:
 		cleft->rc_refcount = 1;
 		cleft->rc_domain = domain;
 	}
-	trace_xfs_refcount_find_left_extent(cur, left, cleft, agbno);
+	trace_myxfs_refcount_find_left_extent(cur, left, cleft, agbno);
 	return error;
 
 out_error:
-	trace_xfs_refcount_find_left_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_find_left_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -831,12 +831,12 @@ not_found:
 		cright->rc_refcount = 1;
 		cright->rc_domain = domain;
 	}
-	trace_xfs_refcount_find_right_extent(cur, cright, right,
+	trace_myxfs_refcount_find_right_extent(cur, cright, right,
 			agbno + aglen);
 	return error;
 
 out_error:
-	trace_xfs_refcount_find_right_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_find_right_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -1135,7 +1135,7 @@ myxfs_refcount_adjust_extents(
 			tmp.rc_refcount = 1 + adj;
 			tmp.rc_domain = MYXFS_REFC_DOMAIN_SHARED;
 
-			trace_xfs_refcount_modify_extent(cur, &tmp);
+			trace_myxfs_refcount_modify_extent(cur, &tmp);
 
 			/*
 			 * Either cover the hole (increment) or
@@ -1199,7 +1199,7 @@ myxfs_refcount_adjust_extents(
 		if (ext.rc_refcount == MAXREFCOUNT)
 			goto skip;
 		ext.rc_refcount += adj;
-		trace_xfs_refcount_modify_extent(cur, &ext);
+		trace_myxfs_refcount_modify_extent(cur, &ext);
 		cur->bc_refc.nr_ops++;
 		if (ext.rc_refcount > 1) {
 			error = myxfs_refcount_update(cur, &ext);
@@ -1237,7 +1237,7 @@ advloop:
 
 	return error;
 out_error:
-	trace_xfs_refcount_modify_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_modify_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -1254,9 +1254,9 @@ myxfs_refcount_adjust(
 	int			error;
 
 	if (adj == MYXFS_REFCOUNT_ADJUST_INCREASE)
-		trace_xfs_refcount_increase(cur, *agbno, *aglen);
+		trace_myxfs_refcount_increase(cur, *agbno, *aglen);
 	else
-		trace_xfs_refcount_decrease(cur, *agbno, *aglen);
+		trace_myxfs_refcount_decrease(cur, *agbno, *aglen);
 
 	/*
 	 * Ensure that no rcextents cross the boundary of the adjustment range.
@@ -1295,7 +1295,7 @@ myxfs_refcount_adjust(
 	return 0;
 
 out_error:
-	trace_xfs_refcount_adjust_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_adjust_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -1349,7 +1349,7 @@ myxfs_refcount_finish_one(
 
 	bno = MYXFS_FSB_TO_AGBNO(mp, ri->ri_startblock);
 
-	trace_xfs_refcount_deferred(mp, ri);
+	trace_myxfs_refcount_deferred(mp, ri);
 
 	if (MYXFS_TEST_ERROR(false, mp, MYXFS_ERRTAG_REFCOUNT_FINISH_ONE))
 		return -EIO;
@@ -1396,13 +1396,13 @@ myxfs_refcount_finish_one(
 			error = myxfs_refcount_continue_op(rcur, ri, bno);
 		break;
 	case MYXFS_REFCOUNT_ALLOC_COW:
-		error = __xfs_refcount_cow_alloc(rcur, bno, ri->ri_blockcount);
+		error = __myxfs_refcount_cow_alloc(rcur, bno, ri->ri_blockcount);
 		if (error)
 			return error;
 		ri->ri_blockcount = 0;
 		break;
 	case MYXFS_REFCOUNT_FREE_COW:
-		error = __xfs_refcount_cow_free(rcur, bno, ri->ri_blockcount);
+		error = __myxfs_refcount_cow_free(rcur, bno, ri->ri_blockcount);
 		if (error)
 			return error;
 		ri->ri_blockcount = 0;
@@ -1412,7 +1412,7 @@ myxfs_refcount_finish_one(
 		return -EFSCORRUPTED;
 	}
 	if (!error && ri->ri_blockcount > 0)
-		trace_xfs_refcount_finish_one_leftover(mp, ri);
+		trace_myxfs_refcount_finish_one_leftover(mp, ri);
 	return error;
 }
 
@@ -1420,7 +1420,7 @@ myxfs_refcount_finish_one(
  * Record a refcount intent for later processing.
  */
 static void
-__xfs_refcount_add(
+__myxfs_refcount_add(
 	struct myxfs_trans		*tp,
 	enum myxfs_refcount_intent_type	type,
 	myxfs_fsblock_t			startblock,
@@ -1449,7 +1449,7 @@ myxfs_refcount_increase_extent(
 	if (!myxfs_has_reflink(tp->t_mountp))
 		return;
 
-	__xfs_refcount_add(tp, MYXFS_REFCOUNT_INCREASE, PREV->br_startblock,
+	__myxfs_refcount_add(tp, MYXFS_REFCOUNT_INCREASE, PREV->br_startblock,
 			PREV->br_blockcount);
 }
 
@@ -1464,7 +1464,7 @@ myxfs_refcount_decrease_extent(
 	if (!myxfs_has_reflink(tp->t_mountp))
 		return;
 
-	__xfs_refcount_add(tp, MYXFS_REFCOUNT_DECREASE, PREV->br_startblock,
+	__myxfs_refcount_add(tp, MYXFS_REFCOUNT_DECREASE, PREV->br_startblock,
 			PREV->br_blockcount);
 }
 
@@ -1490,7 +1490,7 @@ myxfs_refcount_find_shared(
 	int				have;
 	int				error;
 
-	trace_xfs_refcount_find_shared(cur, agbno, aglen);
+	trace_myxfs_refcount_find_shared(cur, agbno, aglen);
 
 	/* By default, skip the whole range */
 	*fbno = NULLAGBLOCK;
@@ -1577,11 +1577,11 @@ myxfs_refcount_find_shared(
 	}
 
 done:
-	trace_xfs_refcount_find_shared_result(cur, *fbno, *flen);
+	trace_myxfs_refcount_find_shared_result(cur, *fbno, *flen);
 
 out_error:
 	if (error)
-		trace_xfs_refcount_find_shared_error(cur, error, _RET_IP_);
+		trace_myxfs_refcount_find_shared_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -1687,7 +1687,7 @@ myxfs_refcount_adjust_cow_extents(
 		tmp.rc_refcount = 1;
 		tmp.rc_domain = MYXFS_REFC_DOMAIN_COW;
 
-		trace_xfs_refcount_modify_extent(cur, &tmp);
+		trace_myxfs_refcount_modify_extent(cur, &tmp);
 
 		error = myxfs_refcount_insert(cur, &tmp,
 				&found_tmp);
@@ -1718,7 +1718,7 @@ myxfs_refcount_adjust_cow_extents(
 		}
 
 		ext.rc_refcount = 0;
-		trace_xfs_refcount_modify_extent(cur, &ext);
+		trace_myxfs_refcount_modify_extent(cur, &ext);
 		error = myxfs_refcount_delete(cur, &found_rec);
 		if (error)
 			goto out_error;
@@ -1734,7 +1734,7 @@ myxfs_refcount_adjust_cow_extents(
 
 	return error;
 out_error:
-	trace_xfs_refcount_modify_extent_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_modify_extent_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -1780,7 +1780,7 @@ myxfs_refcount_adjust_cow(
 	return 0;
 
 out_error:
-	trace_xfs_refcount_adjust_cow_error(cur, error, _RET_IP_);
+	trace_myxfs_refcount_adjust_cow_error(cur, error, _RET_IP_);
 	return error;
 }
 
@@ -1788,12 +1788,12 @@ out_error:
  * Record a CoW allocation in the refcount btree.
  */
 STATIC int
-__xfs_refcount_cow_alloc(
+__myxfs_refcount_cow_alloc(
 	struct myxfs_btree_cur	*rcur,
 	myxfs_agblock_t		agbno,
 	myxfs_extlen_t		aglen)
 {
-	trace_xfs_refcount_cow_increase(rcur, agbno, aglen);
+	trace_myxfs_refcount_cow_increase(rcur, agbno, aglen);
 
 	/* Add refcount btree reservation */
 	return myxfs_refcount_adjust_cow(rcur, agbno, aglen,
@@ -1804,12 +1804,12 @@ __xfs_refcount_cow_alloc(
  * Remove a CoW allocation from the refcount btree.
  */
 STATIC int
-__xfs_refcount_cow_free(
+__myxfs_refcount_cow_free(
 	struct myxfs_btree_cur	*rcur,
 	myxfs_agblock_t		agbno,
 	myxfs_extlen_t		aglen)
 {
-	trace_xfs_refcount_cow_decrease(rcur, agbno, aglen);
+	trace_myxfs_refcount_cow_decrease(rcur, agbno, aglen);
 
 	/* Remove refcount btree reservation */
 	return myxfs_refcount_adjust_cow(rcur, agbno, aglen,
@@ -1828,7 +1828,7 @@ myxfs_refcount_alloc_cow_extent(
 	if (!myxfs_has_reflink(mp))
 		return;
 
-	__xfs_refcount_add(tp, MYXFS_REFCOUNT_ALLOC_COW, fsb, len);
+	__myxfs_refcount_add(tp, MYXFS_REFCOUNT_ALLOC_COW, fsb, len);
 
 	/* Add rmap entry */
 	myxfs_rmap_alloc_extent(tp, MYXFS_FSB_TO_AGNO(mp, fsb),
@@ -1850,7 +1850,7 @@ myxfs_refcount_free_cow_extent(
 	/* Remove rmap entry */
 	myxfs_rmap_free_extent(tp, MYXFS_FSB_TO_AGNO(mp, fsb),
 			MYXFS_FSB_TO_AGBNO(mp, fsb), len, MYXFS_RMAP_OWN_COW);
-	__xfs_refcount_add(tp, MYXFS_REFCOUNT_FREE_COW, fsb, len);
+	__myxfs_refcount_add(tp, MYXFS_REFCOUNT_FREE_COW, fsb, len);
 }
 
 struct myxfs_refcount_recovery {

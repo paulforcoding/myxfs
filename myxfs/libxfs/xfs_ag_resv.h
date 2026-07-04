@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_AG_RESV_H__
-#define	__XFS_AG_RESV_H__
+#ifndef __MYXFS_AG_RESV_H__
+#define	__MYXFS_AG_RESV_H__
 
 void myxfs_ag_resv_free(struct myxfs_perag *pag);
 int myxfs_ag_resv_init(struct myxfs_perag *pag, struct myxfs_trans *tp);
@@ -33,4 +33,4 @@ myxfs_perag_resv(
 	}
 }
 
-#endif	/* __XFS_AG_RESV_H__ */
+#endif	/* __MYXFS_AG_RESV_H__ */

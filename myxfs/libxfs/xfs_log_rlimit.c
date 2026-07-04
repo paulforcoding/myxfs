@@ -170,7 +170,7 @@ myxfs_log_get_max_trans_res(
 				      resp->tr_logres * resp->tr_logcount :
 				      resp->tr_logres;
 
-		trace_xfs_trans_resv_calc_minlogsize(mp, i, resp);
+		trace_myxfs_trans_resv_calc_minlogsize(mp, i, resp);
 		if (log_space < tmp) {
 			log_space = tmp;
 			*max_resp = *resp;		/* struct copy */
@@ -181,7 +181,7 @@ myxfs_log_get_max_trans_res(
 		*max_resp = resv.tr_attrsetm;	/* struct copy */
 		max_resp->tr_logres = attr_space;
 	}
-	trace_xfs_log_get_max_trans_res(mp, max_resp);
+	trace_myxfs_log_get_max_trans_res(mp, max_resp);
 }
 
 /*
@@ -214,7 +214,7 @@ myxfs_log_calc_minimum_size(
 	 * 1) The fundamental limitation is that no single transaction can be
 	 *    larger than half size of the log.
 	 *
-	 *    From mkfs.xfs, this is considered by the MYXFS_MIN_LOG_FACTOR
+	 *    From mkfs.myxfs, this is considered by the MYXFS_MIN_LOG_FACTOR
 	 *    define, which is set to 3. That means we can definitely fit
 	 *    maximally sized 2 transactions in the log. We'll use this same
 	 *    value here.

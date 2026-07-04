@@ -3,8 +3,8 @@
  * Copyright (C) 2018-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_QUOTA_H__
-#define __XFS_SCRUB_QUOTA_H__
+#ifndef __MYXFS_SCRUB_QUOTA_H__
+#define __MYXFS_SCRUB_QUOTA_H__
 
 myxfs_dqtype_t xchk_quota_to_dqtype(struct myxfs_scrub *sc);
 
@@ -33,4 +33,4 @@ void xchk_dqiter_init(struct xchk_dqiter *cursor, struct myxfs_scrub *sc,
 		myxfs_dqtype_t dqtype);
 int xchk_dquot_iter(struct xchk_dqiter *cursor, struct myxfs_dquot **dqpp);
 
-#endif /* __XFS_SCRUB_QUOTA_H__ */
+#endif /* __MYXFS_SCRUB_QUOTA_H__ */

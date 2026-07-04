@@ -4,8 +4,8 @@
  * All rights reserved.
  */
 
-#ifndef __LIBXFS_AG_H
-#define __LIBXFS_AG_H 1
+#ifndef __LIBMYXFS_AG_H
+#define __LIBMYXFS_AG_H 1
 
 #include "xfs_group.h"
 
@@ -121,17 +121,17 @@ static inline myxfs_agnumber_t pag_agno(const struct myxfs_perag *pag)
 #define MYXFS_AGSTATE_ALLOWS_INODES	3
 #define MYXFS_AGSTATE_AGFL_NEEDS_RESET	4
 
-#define __XFS_AG_OPSTATE(name, NAME) \
+#define __MYXFS_AG_OPSTATE(name, NAME) \
 static inline bool myxfs_perag_ ## name (struct myxfs_perag *pag) \
 { \
 	return test_bit(MYXFS_AGSTATE_ ## NAME, &pag->pag_opstate); \
 }
 
-__XFS_AG_OPSTATE(initialised_agf, AGF_INIT)
-__XFS_AG_OPSTATE(initialised_agi, AGI_INIT)
-__XFS_AG_OPSTATE(prefers_metadata, PREFERS_METADATA)
-__XFS_AG_OPSTATE(allows_inodes, ALLOWS_INODES)
-__XFS_AG_OPSTATE(agfl_needs_reset, AGFL_NEEDS_RESET)
+__MYXFS_AG_OPSTATE(initialised_agf, AGF_INIT)
+__MYXFS_AG_OPSTATE(initialised_agi, AGI_INIT)
+__MYXFS_AG_OPSTATE(prefers_metadata, PREFERS_METADATA)
+__MYXFS_AG_OPSTATE(allows_inodes, ALLOWS_INODES)
+__MYXFS_AG_OPSTATE(agfl_needs_reset, AGFL_NEEDS_RESET)
 
 int myxfs_initialize_perag(struct myxfs_mount *mp, myxfs_agnumber_t orig_agcount,
 		myxfs_agnumber_t new_agcount, myxfs_rfsblock_t dcount,
@@ -359,4 +359,4 @@ myxfs_agino_to_ino(
 	return MYXFS_AGINO_TO_INO(pag_mount(pag), pag_agno(pag), agino);
 }
 
-#endif /* __LIBXFS_AG_H */
+#endif /* __LIBMYXFS_AG_H */

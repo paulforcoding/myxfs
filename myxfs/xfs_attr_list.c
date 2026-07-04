@@ -66,7 +66,7 @@ myxfs_attr_shortform_list(
 	if (!sf->count)
 		return 0;
 
-	trace_xfs_attr_list_sf(context);
+	trace_myxfs_attr_list_sf(context);
 
 	/*
 	 * If the buffer is large enough and the cursor is at the start,
@@ -102,7 +102,7 @@ myxfs_attr_shortform_list(
 				break;
 			sfe = myxfs_attr_sf_nextentry(sfe);
 		}
-		trace_xfs_attr_list_sf_all(context);
+		trace_myxfs_attr_list_sf_all(context);
 		return 0;
 	}
 
@@ -270,7 +270,7 @@ myxfs_attr_node_list_lookup(
 		for (i = 0; i < nodehdr.count; btree++, i++) {
 			if (cursor->hashval <= be32_to_cpu(btree->hashval)) {
 				cursor->blkno = be32_to_cpu(btree->before);
-				trace_xfs_attr_list_node_descend(context,
+				trace_myxfs_attr_list_node_descend(context,
 						btree);
 				break;
 			}
@@ -289,7 +289,7 @@ myxfs_attr_node_list_lookup(
 
 	fa = myxfs_attr3_leaf_header_check(bp, dp->i_ino);
 	if (fa) {
-		__xfs_buf_mark_corrupt(bp, fa);
+		__myxfs_buf_mark_corrupt(bp, fa);
 		goto out_releasebuf;
 	}
 
@@ -321,7 +321,7 @@ myxfs_attr_node_list(
 	myxfs_failaddr_t			fa;
 	int				error = 0;
 
-	trace_xfs_attr_node_list(context);
+	trace_myxfs_attr_node_list(context);
 
 	cursor->initted = 1;
 
@@ -347,10 +347,10 @@ myxfs_attr_node_list(
 		switch (be16_to_cpu(node->hdr.info.magic)) {
 		case MYXFS_DA_NODE_MAGIC:
 		case MYXFS_DA3_NODE_MAGIC:
-			trace_xfs_attr_list_wrong_blk(context);
+			trace_myxfs_attr_list_wrong_blk(context);
 			fa = myxfs_da3_node_header_check(bp, dp->i_ino);
 			if (fa) {
-				__xfs_buf_mark_corrupt(bp, fa);
+				__myxfs_buf_mark_corrupt(bp, fa);
 				myxfs_dirattr_mark_sick(dp, MYXFS_ATTR_FORK);
 			}
 			myxfs_trans_brelse(context->tp, bp);
@@ -361,7 +361,7 @@ myxfs_attr_node_list(
 			leaf = bp->b_addr;
 			fa = myxfs_attr3_leaf_header_check(bp, dp->i_ino);
 			if (fa) {
-				__xfs_buf_mark_corrupt(bp, fa);
+				__myxfs_buf_mark_corrupt(bp, fa);
 				myxfs_trans_brelse(context->tp, bp);
 				myxfs_dirattr_mark_sick(dp, MYXFS_ATTR_FORK);
 				bp = NULL;
@@ -372,18 +372,18 @@ myxfs_attr_node_list(
 			entries = myxfs_attr3_leaf_entryp(leaf);
 			if (cursor->hashval > be32_to_cpu(
 					entries[leafhdr.count - 1].hashval)) {
-				trace_xfs_attr_list_wrong_blk(context);
+				trace_myxfs_attr_list_wrong_blk(context);
 				myxfs_trans_brelse(context->tp, bp);
 				bp = NULL;
 			} else if (cursor->hashval <= be32_to_cpu(
 					entries[0].hashval)) {
-				trace_xfs_attr_list_wrong_blk(context);
+				trace_myxfs_attr_list_wrong_blk(context);
 				myxfs_trans_brelse(context->tp, bp);
 				bp = NULL;
 			}
 			break;
 		default:
-			trace_xfs_attr_list_wrong_blk(context);
+			trace_myxfs_attr_list_wrong_blk(context);
 			myxfs_trans_brelse(context->tp, bp);
 			bp = NULL;
 		}
@@ -442,7 +442,7 @@ myxfs_attr3_leaf_list_int(
 	int				i;
 	struct myxfs_mount		*mp = context->dp->i_mount;
 
-	trace_xfs_attr_list_leaf(context);
+	trace_myxfs_attr_list_leaf(context);
 
 	leaf = bp->b_addr;
 	myxfs_attr3_leaf_hdr_from_disk(mp->m_attr_geo, &ichdr, leaf);
@@ -469,7 +469,7 @@ myxfs_attr3_leaf_list_int(
 			}
 		}
 		if (i == ichdr.count) {
-			trace_xfs_attr_list_notfound(context);
+			trace_myxfs_attr_list_notfound(context);
 			return 0;
 		}
 	} else {
@@ -525,7 +525,7 @@ myxfs_attr3_leaf_list_int(
 			break;
 		cursor->offset++;
 	}
-	trace_xfs_attr_list_leaf_end(context);
+	trace_myxfs_attr_list_leaf_end(context);
 	return 0;
 }
 
@@ -539,7 +539,7 @@ myxfs_attr_leaf_list(
 	struct myxfs_buf			*bp;
 	int				error;
 
-	trace_xfs_attr_leaf_list(context);
+	trace_myxfs_attr_leaf_list(context);
 
 	context->cursor.blkno = 0;
 	error = myxfs_attr3_leaf_read(context->tp, context->dp,

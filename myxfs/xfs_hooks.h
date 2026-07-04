@@ -16,14 +16,14 @@ struct myxfs_hooks {
  * code patching to eliminate the overhead of taking the rwsem in
  * blocking_notifier_call_chain when there are no hooks configured.  If not,
  * the static key per-call overhead is an atomic read.  Most arches that can
- * handle XFS also support jump labels.
+ * handle MYXFS also support jump labels.
  *
  * Note: Patching the kernel code requires taking the cpu hotplug lock.  Other
  * parts of the kernel allocate memory with that lock held, which means that
- * XFS callers cannot hold any locks that might be used by memory reclaim or
+ * MYXFS callers cannot hold any locks that might be used by memory reclaim or
  * writeback when calling the static_branch_{inc,dec} functions.
  */
-# define DEFINE_STATIC_XFS_HOOK_SWITCH(name) \
+# define DEFINE_STATIC_MYXFS_HOOK_SWITCH(name) \
 	static DEFINE_STATIC_KEY_FALSE(name)
 # define myxfs_hooks_switch_on(name)	static_branch_inc(name)
 # define myxfs_hooks_switch_off(name)	static_branch_dec(name)
@@ -53,7 +53,7 @@ static inline void myxfs_hook_setup(struct myxfs_hook *hook, notifier_fn_t fn)
 
 struct myxfs_hooks { /* empty */ };
 
-# define DEFINE_STATIC_XFS_HOOK_SWITCH(name)
+# define DEFINE_STATIC_MYXFS_HOOK_SWITCH(name)
 # define myxfs_hooks_switch_on(name)		((void)0)
 # define myxfs_hooks_switch_off(name)		((void)0)
 # define myxfs_hooks_switched_on(name)		(false)

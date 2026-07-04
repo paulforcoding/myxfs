@@ -35,7 +35,7 @@
 /*
  * Online Scrub and Repair
  *
- * Traditionally, XFS (the kernel driver) did not know how to check or
+ * Traditionally, MYXFS (the kernel driver) did not know how to check or
  * repair on-disk data structures.  That task was left to the myxfs_check
  * and myxfs_repair tools, both of which require taking the filesystem
  * offline for a thorough but time consuming examination.  Online
@@ -43,7 +43,7 @@
  * for obvious errors while carefully stepping around the filesystem's
  * ongoing operations, locking rules, etc.
  *
- * Given that most XFS metadata consist of records stored in a btree,
+ * Given that most MYXFS metadata consist of records stored in a btree,
  * most of the checking functions iterate the btree blocks themselves
  * looking for irregularities.  When a record block is encountered, each
  * record can be checked for obviously bad values.  Record values can
@@ -110,7 +110,7 @@
  * the metadata object by setting the REPAIR flag and re-calling the
  * scrub ioctl.  "Corruption" is defined by metadata violating the
  * on-disk specification; operations cannot continue if the violation is
- * left untreated.  It is possible for XFS to continue if an object is
+ * left untreated.  It is possible for MYXFS to continue if an object is
  * "suboptimal", however performance may be degraded.  Repairs are
  * usually performed by rebuilding the metadata entirely out of
  * redundant metadata.  Optimizing, on the other hand, can sometimes be
@@ -124,10 +124,10 @@
  * is reported to userspace.
  *
  * A quick note on symbol prefixes:
- * - "myxfs_" are general XFS symbols.
+ * - "myxfs_" are general MYXFS symbols.
  * - "xchk_" are symbols related to metadata checking.
  * - "xrep_" are symbols related to metadata repair.
- * - "myxfs_scrub_" are symbols that tie online fsck to the rest of XFS.
+ * - "myxfs_scrub_" are symbols that tie online fsck to the rest of MYXFS.
  */
 
 /*

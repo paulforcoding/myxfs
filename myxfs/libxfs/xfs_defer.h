@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_DEFER_H__
-#define	__XFS_DEFER_H__
+#ifndef __MYXFS_DEFER_H__
+#define	__MYXFS_DEFER_H__
 
 struct myxfs_btree_cur;
 struct myxfs_defer_op_type;
@@ -160,4 +160,4 @@ void myxfs_defer_destroy_item_caches(void);
 
 void myxfs_defer_add_barrier(struct myxfs_trans *tp);
 
-#endif /* __XFS_DEFER_H__ */
+#endif /* __MYXFS_DEFER_H__ */

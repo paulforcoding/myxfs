@@ -712,7 +712,7 @@ myxfs_bmap_extents_to_btree(
 	ablock = MYXFS_BUF_TO_BLOCK(abp);
 	myxfs_bmbt_init_block(ip, ablock, abp, 0, 0);
 
-	for_each_xfs_iext(ifp, &icur, &rec) {
+	for_each_myxfs_iext(ifp, &icur, &rec) {
 		if (isnullstartblock(rec.br_startblock))
 			continue;
 		arp = myxfs_bmbt_rec_addr(mp, ablock, 1 + cnt);
@@ -1181,7 +1181,7 @@ myxfs_iread_bmbt_block(
 		}
 		myxfs_iext_insert(ip, &ir->icur, &new,
 				myxfs_bmap_fork_to_state(whichfork));
-		trace_xfs_read_extent(ip, &ir->icur,
+		trace_myxfs_read_extent(ip, &ir->icur,
 				myxfs_bmap_fork_to_state(whichfork), _THIS_IP_);
 		myxfs_iext_next(ifp, &ir->icur);
 	}
@@ -1271,7 +1271,7 @@ myxfs_bmap_first_unused(
 		return error;
 
 	lowest = max = *first_unused;
-	for_each_xfs_iext(ifp, &icur, &got) {
+	for_each_myxfs_iext(ifp, &icur, &got) {
 		/*
 		 * See if the hole before this extent will work.
 		 */
@@ -4168,7 +4168,7 @@ out_unreserve_quota:
 		myxfs_quota_unreserve_blkres(ip, alen);
 out:
 	if (error == -ENOSPC || error == -EDQUOT) {
-		trace_xfs_delalloc_enospc(ip, off, len);
+		trace_myxfs_delalloc_enospc(ip, off, len);
 
 		if (prealloc || use_cowextszhint) {
 			/* retry without any preallocation */
@@ -5444,7 +5444,7 @@ myxfs_bmap_del_extent_real(
  * *done is set.
  */
 static int
-__xfs_bunmapi(
+__myxfs_bunmapi(
 	struct myxfs_trans	*tp,		/* transaction pointer */
 	struct myxfs_inode	*ip,		/* incore inode */
 	myxfs_fileoff_t		start,		/* first file offset deleted */
@@ -5470,7 +5470,7 @@ __xfs_bunmapi(
 	struct myxfs_iext_cursor	icur;
 	bool			done = false;
 
-	trace_xfs_bunmap(ip, start, len, flags, _RET_IP_);
+	trace_myxfs_bunmap(ip, start, len, flags, _RET_IP_);
 
 	whichfork = myxfs_bmapi_whichfork(flags);
 	ASSERT(whichfork != MYXFS_COW_FORK);
@@ -5752,7 +5752,7 @@ myxfs_bunmapi(
 {
 	int			error;
 
-	error = __xfs_bunmapi(tp, ip, bno, &len, flags, nexts);
+	error = __myxfs_bunmapi(tp, ip, bno, &len, flags, nexts);
 	*done = (len == 0);
 	return error;
 }
@@ -6265,7 +6265,7 @@ del_cursor:
 
 /* Record a bmap intent. */
 static inline void
-__xfs_bmap_add(
+__myxfs_bmap_add(
 	struct myxfs_trans		*tp,
 	enum myxfs_bmap_intent_type	type,
 	struct myxfs_inode		*ip,
@@ -6297,7 +6297,7 @@ myxfs_bmap_map_extent(
 	int			whichfork,
 	struct myxfs_bmbt_irec	*PREV)
 {
-	__xfs_bmap_add(tp, MYXFS_BMAP_MAP, ip, whichfork, PREV);
+	__myxfs_bmap_add(tp, MYXFS_BMAP_MAP, ip, whichfork, PREV);
 }
 
 /* Unmap an extent out of a file. */
@@ -6308,7 +6308,7 @@ myxfs_bmap_unmap_extent(
 	int			whichfork,
 	struct myxfs_bmbt_irec	*PREV)
 {
-	__xfs_bmap_add(tp, MYXFS_BMAP_UNMAP, ip, whichfork, PREV);
+	__myxfs_bmap_add(tp, MYXFS_BMAP_UNMAP, ip, whichfork, PREV);
 }
 
 /*
@@ -6329,7 +6329,7 @@ myxfs_bmap_finish_one(
 
 	ASSERT(tp->t_highest_agno == NULLAGNUMBER);
 
-	trace_xfs_bmap_deferred(bi);
+	trace_myxfs_bmap_deferred(bi);
 
 	if (MYXFS_TEST_ERROR(false, tp->t_mountp, MYXFS_ERRTAG_BMAP_FINISH_ONE))
 		return -EIO;
@@ -6344,7 +6344,7 @@ myxfs_bmap_finish_one(
 		bmap->br_blockcount = 0;
 		break;
 	case MYXFS_BMAP_UNMAP:
-		error = __xfs_bunmapi(tp, bi->bi_owner, bmap->br_startoff,
+		error = __myxfs_bunmapi(tp, bi->bi_owner, bmap->br_startoff,
 				&bmap->br_blockcount, flags | MYXFS_BMAPI_REMAP,
 				1);
 		break;
@@ -6435,7 +6435,7 @@ myxfs_bunmapi_range(
 
 	while (unmap_len > 0) {
 		ASSERT((*tpp)->t_highest_agno == NULLAGNUMBER);
-		error = __xfs_bunmapi(*tpp, ip, startoff, &unmap_len, flags,
+		error = __myxfs_bunmapi(*tpp, ip, startoff, &unmap_len, flags,
 				MYXFS_ITRUNC_MAX_EXTENTS);
 		if (error)
 			goto out;

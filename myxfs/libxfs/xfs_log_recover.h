@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_LOG_RECOVER_H__
-#define __XFS_LOG_RECOVER_H__
+#ifndef	__MYXFS_LOG_RECOVER_H__
+#define __MYXFS_LOG_RECOVER_H__
 
 /*
  * Each log item type (MYXFS_LI_*) gets its own xlog_recover_item_ops to
@@ -167,4 +167,4 @@ void xlog_recover_intent_item(struct xlog *log, struct myxfs_log_item *lip,
 int xlog_recover_finish_intent(struct myxfs_trans *tp,
 		struct myxfs_defer_pending *dfp);
 
-#endif	/* __XFS_LOG_RECOVER_H__ */
+#endif	/* __MYXFS_LOG_RECOVER_H__ */

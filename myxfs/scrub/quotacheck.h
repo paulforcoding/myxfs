@@ -3,8 +3,8 @@
  * Copyright (c) 2020-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_QUOTACHECK_H__
-#define __XFS_SCRUB_QUOTACHECK_H__
+#ifndef __MYXFS_SCRUB_QUOTACHECK_H__
+#define __MYXFS_SCRUB_QUOTACHECK_H__
 
 /* Quota counters for live quotacheck. */
 struct xqcheck_dquot {
@@ -73,4 +73,4 @@ xqcheck_counters_for(
 	return NULL;
 }
 
-#endif /* __XFS_SCRUB_QUOTACHECK_H__ */
+#endif /* __MYXFS_SCRUB_QUOTACHECK_H__ */

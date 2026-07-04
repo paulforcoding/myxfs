@@ -98,7 +98,7 @@ myxfs_inobt_mod_blockcount(
 }
 
 STATIC int
-__xfs_inobt_alloc_block(
+__myxfs_inobt_alloc_block(
 	struct myxfs_btree_cur		*cur,
 	const union myxfs_btree_ptr	*start,
 	union myxfs_btree_ptr		*new,
@@ -143,7 +143,7 @@ myxfs_inobt_alloc_block(
 	union myxfs_btree_ptr		*new,
 	int				*stat)
 {
-	return __xfs_inobt_alloc_block(cur, start, new, stat, MYXFS_AG_RESV_NONE);
+	return __myxfs_inobt_alloc_block(cur, start, new, stat, MYXFS_AG_RESV_NONE);
 }
 
 STATIC int
@@ -155,12 +155,12 @@ myxfs_finobt_alloc_block(
 {
 	if (cur->bc_mp->m_finobt_nores)
 		return myxfs_inobt_alloc_block(cur, start, new, stat);
-	return __xfs_inobt_alloc_block(cur, start, new, stat,
+	return __myxfs_inobt_alloc_block(cur, start, new, stat,
 			MYXFS_AG_RESV_METADATA);
 }
 
 STATIC int
-__xfs_inobt_free_block(
+__myxfs_inobt_free_block(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_buf		*bp,
 	enum myxfs_ag_resv_type	resv)
@@ -178,7 +178,7 @@ myxfs_inobt_free_block(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_buf		*bp)
 {
-	return __xfs_inobt_free_block(cur, bp, MYXFS_AG_RESV_NONE);
+	return __myxfs_inobt_free_block(cur, bp, MYXFS_AG_RESV_NONE);
 }
 
 STATIC int
@@ -188,7 +188,7 @@ myxfs_finobt_free_block(
 {
 	if (cur->bc_mp->m_finobt_nores)
 		return myxfs_inobt_free_block(cur, bp);
-	return __xfs_inobt_free_block(cur, bp, MYXFS_AG_RESV_METADATA);
+	return __myxfs_inobt_free_block(cur, bp, MYXFS_AG_RESV_METADATA);
 }
 
 STATIC int
@@ -339,7 +339,7 @@ myxfs_inobt_read_verify(
 	}
 
 	if (bp->b_error)
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 }
 
 static void
@@ -350,7 +350,7 @@ myxfs_inobt_write_verify(
 
 	fa = myxfs_inobt_verify(bp);
 	if (fa) {
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 		myxfs_verifier_error(bp, -EFSCORRUPTED, fa);
 		return;
 	}

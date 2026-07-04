@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_TRANS_RESV_H__
-#define	__XFS_TRANS_RESV_H__
+#ifndef	__MYXFS_TRANS_RESV_H__
+#define	__MYXFS_TRANS_RESV_H__
 
 struct myxfs_mount;
 
@@ -102,4 +102,4 @@ unsigned int myxfs_calc_itruncate_reservation_minlogsize(struct myxfs_mount *mp)
 unsigned int myxfs_calc_write_reservation_minlogsize(struct myxfs_mount *mp);
 unsigned int myxfs_calc_qm_dqalloc_reservation_minlogsize(struct myxfs_mount *mp);
 
-#endif	/* __XFS_TRANS_RESV_H__ */
+#endif	/* __MYXFS_TRANS_RESV_H__ */

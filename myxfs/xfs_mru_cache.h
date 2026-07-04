@@ -3,8 +3,8 @@
  * Copyright (c) 2006-2007 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_MRU_CACHE_H__
-#define __XFS_MRU_CACHE_H__
+#ifndef __MYXFS_MRU_CACHE_H__
+#define __MYXFS_MRU_CACHE_H__
 
 struct myxfs_mru_cache;
 
@@ -31,4 +31,4 @@ struct myxfs_mru_cache_elem *
 myxfs_mru_cache_lookup(struct myxfs_mru_cache *mru, unsigned long key);
 void myxfs_mru_cache_done(struct myxfs_mru_cache *mru);
 
-#endif /* __XFS_MRU_CACHE_H__ */
+#endif /* __MYXFS_MRU_CACHE_H__ */

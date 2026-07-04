@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_TRANS_SPACE_H__
-#define __XFS_TRANS_SPACE_H__
+#ifndef __MYXFS_TRANS_SPACE_H__
+#define __MYXFS_TRANS_SPACE_H__
 
 /*
  * Components of space reservations.
@@ -108,4 +108,4 @@ unsigned int myxfs_rename_space_res(struct myxfs_mount *mp,
 		unsigned int src_namelen, bool target_exists,
 		unsigned int target_namelen, bool has_whiteout);
 
-#endif	/* __XFS_TRANS_SPACE_H__ */
+#endif	/* __MYXFS_TRANS_SPACE_H__ */

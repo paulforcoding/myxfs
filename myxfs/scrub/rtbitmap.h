@@ -3,8 +3,8 @@
  * Copyright (C) 2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_RTBITMAP_H__
-#define __XFS_SCRUB_RTBITMAP_H__
+#ifndef __MYXFS_SCRUB_RTBITMAP_H__
+#define __MYXFS_SCRUB_RTBITMAP_H__
 
 struct xchk_rtbitmap {
 	uint64_t		rextents;
@@ -19,4 +19,4 @@ int xrep_setup_rtbitmap(struct myxfs_scrub *sc, struct xchk_rtbitmap *rtb);
 # define xrep_setup_rtbitmap(sc, rtb)	(0)
 #endif /* CONFIG_XFS_ONLINE_REPAIR */
 
-#endif /* __XFS_SCRUB_RTBITMAP_H__ */
+#endif /* __MYXFS_SCRUB_RTBITMAP_H__ */

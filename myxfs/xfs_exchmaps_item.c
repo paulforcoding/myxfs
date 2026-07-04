@@ -268,7 +268,7 @@ myxfs_exchmaps_defer_add(
 	struct myxfs_trans		*tp,
 	struct myxfs_exchmaps_intent	*xmi)
 {
-	trace_xfs_exchmaps_defer(tp->t_mountp, xmi);
+	trace_myxfs_exchmaps_defer(tp->t_mountp, xmi);
 
 	myxfs_defer_add(tp, &xmi->xmi_list, &myxfs_exchmaps_defer_type);
 }
@@ -445,7 +445,7 @@ myxfs_exchmaps_recover_work(
 	if (IS_ERR(xmi))
 		return PTR_ERR(xmi);
 
-	trace_xfs_exchmaps_recover(mp, xmi);
+	trace_myxfs_exchmaps_recover(mp, xmi);
 
 	resv = xlog_recover_resv(&M_RES(mp)->tr_write);
 	error = myxfs_trans_alloc(mp, &resv, req.resblks, 0, 0, &tp);

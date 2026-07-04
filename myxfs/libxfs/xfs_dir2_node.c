@@ -211,7 +211,7 @@ myxfs_dir3_free_header_check(
 }
 
 static int
-__xfs_dir3_free_read(
+__myxfs_dir3_free_read(
 	struct myxfs_trans	*tp,
 	struct myxfs_inode	*dp,
 	myxfs_ino_t		owner,
@@ -230,7 +230,7 @@ __xfs_dir3_free_read(
 	/* Check things that we can't do in the verifier. */
 	fa = myxfs_dir3_free_header_check(*bpp, owner, fbno);
 	if (fa) {
-		__xfs_buf_mark_corrupt(*bpp, fa);
+		__myxfs_buf_mark_corrupt(*bpp, fa);
 		myxfs_trans_brelse(tp, *bpp);
 		*bpp = NULL;
 		myxfs_dirattr_mark_sick(dp, MYXFS_DATA_FORK);
@@ -304,7 +304,7 @@ myxfs_dir2_free_read(
 	myxfs_dablk_t		fbno,
 	struct myxfs_buf		**bpp)
 {
-	return __xfs_dir3_free_read(tp, dp, owner, fbno, 0, bpp);
+	return __myxfs_dir3_free_read(tp, dp, owner, fbno, 0, bpp);
 }
 
 static int
@@ -315,7 +315,7 @@ myxfs_dir2_free_try_read(
 	myxfs_dablk_t		fbno,
 	struct myxfs_buf		**bpp)
 {
-	return __xfs_dir3_free_read(tp, dp, owner, fbno, MYXFS_DABUF_MAP_HOLE_OK,
+	return __myxfs_dir3_free_read(tp, dp, owner, fbno, MYXFS_DABUF_MAP_HOLE_OK,
 			bpp);
 }
 
@@ -425,7 +425,7 @@ myxfs_dir2_leaf_to_node(
 	myxfs_trans_t		*tp;		/* transaction pointer */
 	struct myxfs_dir3_icfree_hdr freehdr;
 
-	trace_xfs_dir2_leaf_to_node(args);
+	trace_myxfs_dir2_leaf_to_node(args);
 
 	dp = args->dp;
 	tp = args->trans;
@@ -513,7 +513,7 @@ myxfs_dir2_leafn_add(
 	int			lfloglow;	/* low leaf entry logging */
 	int			lowstale = 0;	/* previous stale entry */
 
-	trace_xfs_dir2_leafn_add(args, index);
+	trace_myxfs_dir2_leafn_add(args, index);
 
 	myxfs_dir2_leaf_hdr_from_disk(dp->i_mount, &leafhdr, leaf);
 	ents = leafhdr.ents;
@@ -970,7 +970,7 @@ myxfs_dir3_leafn_moveents(
 {
 	int				stale;	/* count stale leaves copied */
 
-	trace_xfs_dir2_leafn_moveents(args, start_s, start_d, count);
+	trace_myxfs_dir2_leafn_moveents(args, start_s, start_d, count);
 
 	/*
 	 * Silently return if nothing to do.
@@ -1291,7 +1291,7 @@ myxfs_dir2_leafn_remove(
 	struct myxfs_dir2_data_free *bf;		/* bestfree table */
 	struct myxfs_dir3_icleaf_hdr leafhdr;
 
-	trace_xfs_dir2_leafn_remove(args, index);
+	trace_myxfs_dir2_leafn_remove(args, index);
 
 	dp = args->dp;
 	tp = args->trans;
@@ -2021,7 +2021,7 @@ myxfs_dir2_node_addname(
 	int			rval;		/* sub-return value */
 	myxfs_da_state_t		*state;		/* btree cursor */
 
-	trace_xfs_dir2_node_addname(args);
+	trace_myxfs_dir2_node_addname(args);
 
 	/*
 	 * Allocate and initialize the state (btree cursor).
@@ -2090,7 +2090,7 @@ myxfs_dir2_node_lookup(
 	int		rval;			/* operation return value */
 	myxfs_da_state_t	*state;			/* btree cursor */
 
-	trace_xfs_dir2_node_lookup(args);
+	trace_myxfs_dir2_node_lookup(args);
 
 	/*
 	 * Allocate and initialize the btree cursor.
@@ -2142,7 +2142,7 @@ myxfs_dir2_node_removename(
 	int			rval;		/* operation return value */
 	struct myxfs_da_state	*state;		/* btree cursor */
 
-	trace_xfs_dir2_node_removename(args);
+	trace_myxfs_dir2_node_removename(args);
 
 	/*
 	 * Allocate and initialize the btree cursor.
@@ -2207,7 +2207,7 @@ myxfs_dir2_node_replace(
 	int			rval;		/* internal return value */
 	myxfs_da_state_t		*state;		/* btree cursor */
 
-	trace_xfs_dir2_node_replace(args);
+	trace_myxfs_dir2_node_replace(args);
 
 	/*
 	 * Allocate and initialize the btree cursor.

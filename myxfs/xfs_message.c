@@ -12,19 +12,19 @@
 #include "xfs_mount.h"
 
 /*
- * XFS logging functions
+ * MYXFS logging functions
  */
 static void
-__xfs_printk(
+__myxfs_printk(
 	const char		*level,
 	const struct myxfs_mount	*mp,
 	struct va_format	*vaf)
 {
 	if (mp && mp->m_super) {
-		printk("%sXFS (%s): %pV\n", level, mp->m_super->s_id, vaf);
+		printk("%sMYXFS (%s): %pV\n", level, mp->m_super->s_id, vaf);
 		return;
 	}
-	printk("%sXFS: %pV\n", level, vaf);
+	printk("%sMYXFS: %pV\n", level, vaf);
 }
 
 void
@@ -41,7 +41,7 @@ myxfs_printk_level(
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
-	__xfs_printk(kern_level, mp, &vaf);
+	__myxfs_printk(kern_level, mp, &vaf);
 
 	va_end(args);
 
@@ -52,7 +52,7 @@ myxfs_printk_level(
 }
 
 void
-_xfs_alert_tag(
+_myxfs_alert_tag(
 	const struct myxfs_mount	*mp,
 	uint32_t		panic_tag,
 	const char		*fmt, ...)
@@ -71,7 +71,7 @@ _xfs_alert_tag(
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
-	__xfs_printk(KERN_ALERT, mp, &vaf);
+	__myxfs_printk(KERN_ALERT, mp, &vaf);
 	va_end(args);
 
 	BUG_ON(do_panic);
@@ -128,7 +128,7 @@ myxfs_buf_alert_ratelimited(
 	va_start(args, fmt);
 	vaf.fmt = fmt;
 	vaf.va = &args;
-	__xfs_printk(KERN_ALERT, mp, &vaf);
+	__myxfs_printk(KERN_ALERT, mp, &vaf);
 	va_end(args);
 }
 

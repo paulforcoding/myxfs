@@ -3,8 +3,8 @@
  * Copyright (c) 2018-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_METADIR_H__
-#define __XFS_METADIR_H__
+#ifndef __MYXFS_METADIR_H__
+#define __MYXFS_METADIR_H__
 
 /* Cleanup widget for metadata inode creation and deletion. */
 struct myxfs_metadir_update {
@@ -44,4 +44,4 @@ void myxfs_metadir_cancel(struct myxfs_metadir_update *upd, int error);
 int myxfs_metadir_mkdir(struct myxfs_inode *dp, const char *path,
 		struct myxfs_inode **ipp);
 
-#endif /* __XFS_METADIR_H__ */
+#endif /* __MYXFS_METADIR_H__ */

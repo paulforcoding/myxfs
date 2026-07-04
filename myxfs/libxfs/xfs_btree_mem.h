@@ -3,8 +3,8 @@
  * Copyright (c) 2021-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_BTREE_MEM_H__
-#define __XFS_BTREE_MEM_H__
+#ifndef __MYXFS_BTREE_MEM_H__
+#define __MYXFS_BTREE_MEM_H__
 
 typedef uint64_t xfbno_t;
 
@@ -72,4 +72,4 @@ void xfbtree_trans_cancel(struct xfbtree *xfbt, struct myxfs_trans *tp);
 # define xfbtree_verify_bno(...)	(false)
 #endif /* CONFIG_XFS_BTREE_IN_MEM */
 
-#endif /* __XFS_BTREE_MEM_H__ */
+#endif /* __MYXFS_BTREE_MEM_H__ */

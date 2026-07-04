@@ -30,7 +30,7 @@ myxfs_health_unmount_group(
 
 	myxfs_group_measure_sickness(xg, &sick, &checked);
 	if (sick) {
-		trace_xfs_group_unfixed_corruption(xg, sick);
+		trace_myxfs_group_unfixed_corruption(xg, sick);
 		*warn = true;
 	}
 }
@@ -67,7 +67,7 @@ myxfs_health_unmount(
 	 */
 	myxfs_fs_measure_sickness(mp, &sick, &checked);
 	if (sick & ~MYXFS_SICK_FS_COUNTERS) {
-		trace_xfs_fs_unfixed_corruption(mp, sick);
+		trace_myxfs_fs_unfixed_corruption(mp, sick);
 		warn = true;
 	}
 
@@ -106,7 +106,7 @@ myxfs_fs_mark_sick(
 	unsigned int		mask)
 {
 	ASSERT(!(mask & ~MYXFS_SICK_FS_ALL));
-	trace_xfs_fs_mark_sick(mp, mask);
+	trace_myxfs_fs_mark_sick(mp, mask);
 
 	spin_lock(&mp->m_sb_lock);
 	mp->m_fs_sick |= mask;
@@ -120,7 +120,7 @@ myxfs_fs_mark_corrupt(
 	unsigned int		mask)
 {
 	ASSERT(!(mask & ~MYXFS_SICK_FS_ALL));
-	trace_xfs_fs_mark_corrupt(mp, mask);
+	trace_myxfs_fs_mark_corrupt(mp, mask);
 
 	spin_lock(&mp->m_sb_lock);
 	mp->m_fs_sick |= mask;
@@ -135,7 +135,7 @@ myxfs_fs_mark_healthy(
 	unsigned int		mask)
 {
 	ASSERT(!(mask & ~MYXFS_SICK_FS_ALL));
-	trace_xfs_fs_mark_healthy(mp, mask);
+	trace_myxfs_fs_mark_healthy(mp, mask);
 
 	spin_lock(&mp->m_sb_lock);
 	mp->m_fs_sick &= ~mask;
@@ -193,7 +193,7 @@ myxfs_group_mark_sick(
 	unsigned int		mask)
 {
 	myxfs_group_check_mask(xg, mask);
-	trace_xfs_group_mark_sick(xg, mask);
+	trace_myxfs_group_mark_sick(xg, mask);
 
 	spin_lock(&xg->xg_state_lock);
 	xg->xg_sick |= mask;
@@ -209,7 +209,7 @@ myxfs_group_mark_corrupt(
 	unsigned int		mask)
 {
 	myxfs_group_check_mask(xg, mask);
-	trace_xfs_group_mark_corrupt(xg, mask);
+	trace_myxfs_group_mark_corrupt(xg, mask);
 
 	spin_lock(&xg->xg_state_lock);
 	xg->xg_sick |= mask;
@@ -226,7 +226,7 @@ myxfs_group_mark_healthy(
 	unsigned int		mask)
 {
 	myxfs_group_check_mask(xg, mask);
-	trace_xfs_group_mark_healthy(xg, mask);
+	trace_myxfs_group_mark_healthy(xg, mask);
 
 	spin_lock(&xg->xg_state_lock);
 	xg->xg_sick &= ~mask;
@@ -273,7 +273,7 @@ myxfs_inode_mark_sick(
 	unsigned int		mask)
 {
 	ASSERT(!(mask & ~MYXFS_SICK_INO_ALL));
-	trace_xfs_inode_mark_sick(ip, mask);
+	trace_myxfs_inode_mark_sick(ip, mask);
 
 	spin_lock(&ip->i_flags_lock);
 	ip->i_sick |= mask;
@@ -296,7 +296,7 @@ myxfs_inode_mark_corrupt(
 	unsigned int		mask)
 {
 	ASSERT(!(mask & ~MYXFS_SICK_INO_ALL));
-	trace_xfs_inode_mark_corrupt(ip, mask);
+	trace_myxfs_inode_mark_corrupt(ip, mask);
 
 	spin_lock(&ip->i_flags_lock);
 	ip->i_sick |= mask;
@@ -320,7 +320,7 @@ myxfs_inode_mark_healthy(
 	unsigned int		mask)
 {
 	ASSERT(!(mask & ~MYXFS_SICK_INO_ALL));
-	trace_xfs_inode_mark_healthy(ip, mask);
+	trace_myxfs_inode_mark_healthy(ip, mask);
 
 	spin_lock(&ip->i_flags_lock);
 	ip->i_sick &= ~mask;

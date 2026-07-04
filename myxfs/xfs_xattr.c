@@ -76,7 +76,7 @@ myxfs_attr_want_log_assist(
 
 /*
  * Set or remove an xattr, having grabbed the appropriate logging resources
- * prior to calling libxfs.  Callers of this function are only required to
+ * prior to calling libmyxfs.  Callers of this function are only required to
  * initialize the inode, attr_filter, name, namelen, value, and valuelen fields
  * of @args.
  */
@@ -228,7 +228,7 @@ const struct xattr_handler * const myxfs_xattr_handlers[] = {
 };
 
 static void
-__xfs_xattr_put_listent(
+__myxfs_xattr_put_listent(
 	struct myxfs_attr_list_context *context,
 	char *prefix,
 	int prefix_len,
@@ -285,7 +285,7 @@ myxfs_xattr_put_listent(
 		if (namelen == SGI_ACL_FILE_SIZE &&
 		    strncmp(name, SGI_ACL_FILE,
 			    SGI_ACL_FILE_SIZE) == 0) {
-			__xfs_xattr_put_listent(
+			__myxfs_xattr_put_listent(
 					context, XATTR_SYSTEM_PREFIX,
 					XATTR_SYSTEM_PREFIX_LEN,
 					XATTR_POSIX_ACL_ACCESS,
@@ -293,7 +293,7 @@ myxfs_xattr_put_listent(
 		} else if (namelen == SGI_ACL_DEFAULT_SIZE &&
 			 strncmp(name, SGI_ACL_DEFAULT,
 				 SGI_ACL_DEFAULT_SIZE) == 0) {
-			__xfs_xattr_put_listent(
+			__myxfs_xattr_put_listent(
 					context, XATTR_SYSTEM_PREFIX,
 					XATTR_SYSTEM_PREFIX_LEN,
 					XATTR_POSIX_ACL_DEFAULT,
@@ -318,7 +318,7 @@ myxfs_xattr_put_listent(
 		prefix_len = XATTR_USER_PREFIX_LEN;
 	}
 
-	__xfs_xattr_put_listent(context, prefix, prefix_len, name,
+	__myxfs_xattr_put_listent(context, prefix, prefix_len, name,
 				namelen);
 	return;
 }

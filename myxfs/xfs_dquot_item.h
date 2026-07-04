@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_DQUOT_ITEM_H__
-#define __XFS_DQUOT_ITEM_H__
+#ifndef __MYXFS_DQUOT_ITEM_H__
+#define __MYXFS_DQUOT_ITEM_H__
 
 struct myxfs_dquot;
 struct myxfs_trans;
@@ -25,4 +25,4 @@ struct myxfs_dq_logitem {
 
 void myxfs_qm_dquot_logitem_init(struct myxfs_dquot *dqp);
 
-#endif	/* __XFS_DQUOT_ITEM_H__ */
+#endif	/* __MYXFS_DQUOT_ITEM_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_MOUNT_H__
-#define	__XFS_MOUNT_H__
+#ifndef __MYXFS_MOUNT_H__
+#define	__MYXFS_MOUNT_H__
 
 struct xlog;
 struct myxfs_inode;
@@ -106,7 +106,7 @@ struct myxfs_groups {
 };
 
 /*
- * The struct xfsmount layout is optimised to separate read-mostly variables
+ * The struct myxfsmount layout is optimised to separate read-mostly variables
  * from variables that are frequently modified. We put the read-mostly variables
  * first, then place all the other variables at the end.
  *
@@ -349,15 +349,15 @@ typedef struct myxfs_mount {
 #define MYXFS_FEAT_NORECOVERY	(1ULL << 62)	/* no recovery - dirty fs */
 #define MYXFS_FEAT_NOUUID		(1ULL << 63)	/* ignore uuid during mount */
 
-#define __XFS_HAS_FEAT(name, NAME) \
+#define __MYXFS_HAS_FEAT(name, NAME) \
 static inline bool myxfs_has_ ## name (struct myxfs_mount *mp) \
 { \
 	return mp->m_features & MYXFS_FEAT_ ## NAME; \
 }
 
 /* Some features can be added dynamically so they need a set wrapper, too. */
-#define __XFS_ADD_FEAT(name, NAME) \
-	__XFS_HAS_FEAT(name, NAME); \
+#define __MYXFS_ADD_FEAT(name, NAME) \
+	__MYXFS_HAS_FEAT(name, NAME); \
 static inline void myxfs_add_ ## name (struct myxfs_mount *mp) \
 { \
 	mp->m_features |= MYXFS_FEAT_ ## NAME; \
@@ -365,26 +365,26 @@ static inline void myxfs_add_ ## name (struct myxfs_mount *mp) \
 }
 
 /* Superblock features */
-__XFS_ADD_FEAT(attr, ATTR)
-__XFS_HAS_FEAT(nlink, NLINK)
-__XFS_ADD_FEAT(quota, QUOTA)
-__XFS_HAS_FEAT(dalign, DALIGN)
-__XFS_HAS_FEAT(sector, SECTOR)
-__XFS_HAS_FEAT(asciici, ASCIICI)
-__XFS_HAS_FEAT(parent, PARENT)
-__XFS_HAS_FEAT(ftype, FTYPE)
-__XFS_HAS_FEAT(finobt, FINOBT)
-__XFS_HAS_FEAT(rmapbt, RMAPBT)
-__XFS_HAS_FEAT(reflink, REFLINK)
-__XFS_HAS_FEAT(sparseinodes, SPINODES)
-__XFS_HAS_FEAT(metauuid, META_UUID)
-__XFS_HAS_FEAT(realtime, REALTIME)
-__XFS_HAS_FEAT(inobtcounts, INOBTCNT)
-__XFS_HAS_FEAT(bigtime, BIGTIME)
-__XFS_HAS_FEAT(needsrepair, NEEDSREPAIR)
-__XFS_HAS_FEAT(large_extent_counts, NREXT64)
-__XFS_HAS_FEAT(exchange_range, EXCHANGE_RANGE)
-__XFS_HAS_FEAT(metadir, METADIR)
+__MYXFS_ADD_FEAT(attr, ATTR)
+__MYXFS_HAS_FEAT(nlink, NLINK)
+__MYXFS_ADD_FEAT(quota, QUOTA)
+__MYXFS_HAS_FEAT(dalign, DALIGN)
+__MYXFS_HAS_FEAT(sector, SECTOR)
+__MYXFS_HAS_FEAT(asciici, ASCIICI)
+__MYXFS_HAS_FEAT(parent, PARENT)
+__MYXFS_HAS_FEAT(ftype, FTYPE)
+__MYXFS_HAS_FEAT(finobt, FINOBT)
+__MYXFS_HAS_FEAT(rmapbt, RMAPBT)
+__MYXFS_HAS_FEAT(reflink, REFLINK)
+__MYXFS_HAS_FEAT(sparseinodes, SPINODES)
+__MYXFS_HAS_FEAT(metauuid, META_UUID)
+__MYXFS_HAS_FEAT(realtime, REALTIME)
+__MYXFS_HAS_FEAT(inobtcounts, INOBTCNT)
+__MYXFS_HAS_FEAT(bigtime, BIGTIME)
+__MYXFS_HAS_FEAT(needsrepair, NEEDSREPAIR)
+__MYXFS_HAS_FEAT(large_extent_counts, NREXT64)
+__MYXFS_HAS_FEAT(exchange_range, EXCHANGE_RANGE)
+__MYXFS_HAS_FEAT(metadir, METADIR)
 
 static inline bool myxfs_has_rtgroups(struct myxfs_mount *mp)
 {
@@ -402,15 +402,15 @@ static inline bool myxfs_has_rtsb(struct myxfs_mount *mp)
  * Some features are always on for v5 file systems, allow the compiler to
  * eliminiate dead code when building without v4 support.
  */
-#define __XFS_HAS_V4_FEAT(name, NAME) \
+#define __MYXFS_HAS_V4_FEAT(name, NAME) \
 static inline bool myxfs_has_ ## name (struct myxfs_mount *mp) \
 { \
 	return !IS_ENABLED(CONFIG_XFS_SUPPORT_V4) || \
 		(mp->m_features & MYXFS_FEAT_ ## NAME); \
 }
 
-#define __XFS_ADD_V4_FEAT(name, NAME) \
-	__XFS_HAS_V4_FEAT(name, NAME); \
+#define __MYXFS_ADD_V4_FEAT(name, NAME) \
+	__MYXFS_HAS_V4_FEAT(name, NAME); \
 static inline void myxfs_add_ ## name (struct myxfs_mount *mp) \
 { \
 	if (IS_ENABLED(CONFIG_XFS_SUPPORT_V4)) { \
@@ -419,15 +419,15 @@ static inline void myxfs_add_ ## name (struct myxfs_mount *mp) \
 	} \
 }
 
-__XFS_HAS_V4_FEAT(align, ALIGN)
-__XFS_HAS_V4_FEAT(logv2, LOGV2)
-__XFS_HAS_V4_FEAT(extflg, EXTFLG)
-__XFS_HAS_V4_FEAT(lazysbcount, LAZYSBCOUNT)
-__XFS_ADD_V4_FEAT(attr2, ATTR2)
-__XFS_ADD_V4_FEAT(projid32, PROJID32)
-__XFS_HAS_V4_FEAT(v3inodes, V3INODES)
-__XFS_HAS_V4_FEAT(crc, CRC)
-__XFS_HAS_V4_FEAT(pquotino, PQUOTINO)
+__MYXFS_HAS_V4_FEAT(align, ALIGN)
+__MYXFS_HAS_V4_FEAT(logv2, LOGV2)
+__MYXFS_HAS_V4_FEAT(extflg, EXTFLG)
+__MYXFS_HAS_V4_FEAT(lazysbcount, LAZYSBCOUNT)
+__MYXFS_ADD_V4_FEAT(attr2, ATTR2)
+__MYXFS_ADD_V4_FEAT(projid32, PROJID32)
+__MYXFS_HAS_V4_FEAT(v3inodes, V3INODES)
+__MYXFS_HAS_V4_FEAT(crc, CRC)
+__MYXFS_HAS_V4_FEAT(pquotino, PQUOTINO)
 
 /*
  * Mount features
@@ -436,22 +436,22 @@ __XFS_HAS_V4_FEAT(pquotino, PQUOTINO)
  * bit inodes and read-only state, are kept as operational state rather than
  * features.
  */
-__XFS_HAS_FEAT(noattr2, NOATTR2)
-__XFS_HAS_FEAT(noalign, NOALIGN)
-__XFS_HAS_FEAT(allocsize, ALLOCSIZE)
-__XFS_HAS_FEAT(large_iosize, LARGE_IOSIZE)
-__XFS_HAS_FEAT(wsync, WSYNC)
-__XFS_HAS_FEAT(dirsync, DIRSYNC)
-__XFS_HAS_FEAT(discard, DISCARD)
-__XFS_HAS_FEAT(grpid, GRPID)
-__XFS_HAS_FEAT(small_inums, SMALL_INUMS)
-__XFS_HAS_FEAT(ikeep, IKEEP)
-__XFS_HAS_FEAT(swalloc, SWALLOC)
-__XFS_HAS_FEAT(filestreams, FILESTREAMS)
-__XFS_HAS_FEAT(dax_always, DAX_ALWAYS)
-__XFS_HAS_FEAT(dax_never, DAX_NEVER)
-__XFS_HAS_FEAT(norecovery, NORECOVERY)
-__XFS_HAS_FEAT(nouuid, NOUUID)
+__MYXFS_HAS_FEAT(noattr2, NOATTR2)
+__MYXFS_HAS_FEAT(noalign, NOALIGN)
+__MYXFS_HAS_FEAT(allocsize, ALLOCSIZE)
+__MYXFS_HAS_FEAT(large_iosize, LARGE_IOSIZE)
+__MYXFS_HAS_FEAT(wsync, WSYNC)
+__MYXFS_HAS_FEAT(dirsync, DIRSYNC)
+__MYXFS_HAS_FEAT(discard, DISCARD)
+__MYXFS_HAS_FEAT(grpid, GRPID)
+__MYXFS_HAS_FEAT(small_inums, SMALL_INUMS)
+__MYXFS_HAS_FEAT(ikeep, IKEEP)
+__MYXFS_HAS_FEAT(swalloc, SWALLOC)
+__MYXFS_HAS_FEAT(filestreams, FILESTREAMS)
+__MYXFS_HAS_FEAT(dax_always, DAX_ALWAYS)
+__MYXFS_HAS_FEAT(dax_never, DAX_NEVER)
+__MYXFS_HAS_FEAT(norecovery, NORECOVERY)
+__MYXFS_HAS_FEAT(nouuid, NOUUID)
 
 /*
  * Operational mount state flags
@@ -500,7 +500,7 @@ __XFS_HAS_FEAT(nouuid, NOUUID)
 /* Filesystem should use qflags to determine quotaon status */
 #define MYXFS_OPSTATE_RESUMING_QUOTAON	18
 
-#define __XFS_IS_OPSTATE(name, NAME) \
+#define __MYXFS_IS_OPSTATE(name, NAME) \
 static inline bool myxfs_is_ ## name (struct myxfs_mount *mp) \
 { \
 	return test_bit(MYXFS_OPSTATE_ ## NAME, &mp->m_opstate); \
@@ -514,16 +514,16 @@ static inline bool myxfs_set_ ## name (struct myxfs_mount *mp) \
 	return test_and_set_bit(MYXFS_OPSTATE_ ## NAME, &mp->m_opstate); \
 }
 
-__XFS_IS_OPSTATE(unmounting, UNMOUNTING)
-__XFS_IS_OPSTATE(clean, CLEAN)
-__XFS_IS_OPSTATE(shutdown, SHUTDOWN)
-__XFS_IS_OPSTATE(inode32, INODE32)
-__XFS_IS_OPSTATE(readonly, READONLY)
-__XFS_IS_OPSTATE(inodegc_enabled, INODEGC_ENABLED)
-__XFS_IS_OPSTATE(blockgc_enabled, BLOCKGC_ENABLED)
+__MYXFS_IS_OPSTATE(unmounting, UNMOUNTING)
+__MYXFS_IS_OPSTATE(clean, CLEAN)
+__MYXFS_IS_OPSTATE(shutdown, SHUTDOWN)
+__MYXFS_IS_OPSTATE(inode32, INODE32)
+__MYXFS_IS_OPSTATE(readonly, READONLY)
+__MYXFS_IS_OPSTATE(inodegc_enabled, INODEGC_ENABLED)
+__MYXFS_IS_OPSTATE(blockgc_enabled, BLOCKGC_ENABLED)
 #ifdef CONFIG_XFS_QUOTA
-__XFS_IS_OPSTATE(quotacheck_running, QUOTACHECK_RUNNING)
-__XFS_IS_OPSTATE(resuming_quotaon, RESUMING_QUOTAON)
+__MYXFS_IS_OPSTATE(quotacheck_running, QUOTACHECK_RUNNING)
+__MYXFS_IS_OPSTATE(resuming_quotaon, RESUMING_QUOTAON)
 #else
 static inline bool myxfs_is_quotacheck_running(struct myxfs_mount *mp)
 {
@@ -541,8 +541,8 @@ static inline bool myxfs_clear_resuming_quotaon(struct myxfs_mount *mp)
 	return false;
 }
 #endif /* CONFIG_XFS_QUOTA */
-__XFS_IS_OPSTATE(done_with_log_incompat, UNSET_LOG_INCOMPAT)
-__XFS_IS_OPSTATE(using_logged_xattrs, USE_LARP)
+__MYXFS_IS_OPSTATE(done_with_log_incompat, UNSET_LOG_INCOMPAT)
+__MYXFS_IS_OPSTATE(using_logged_xattrs, USE_LARP)
 
 static inline bool
 myxfs_should_warn(struct myxfs_mount *mp, long nr)
@@ -686,4 +686,4 @@ bool myxfs_clear_incompat_log_features(struct myxfs_mount *mp);
 void myxfs_mod_delalloc(struct myxfs_inode *ip, int64_t data_delta,
 		int64_t ind_delta);
 
-#endif	/* __XFS_MOUNT_H__ */
+#endif	/* __MYXFS_MOUNT_H__ */

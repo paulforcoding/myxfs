@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_LISTXATTR_H__
-#define __XFS_SCRUB_LISTXATTR_H__
+#ifndef __MYXFS_SCRUB_LISTXATTR_H__
+#define __MYXFS_SCRUB_LISTXATTR_H__
 
 typedef int (*xchk_xattr_fn)(struct myxfs_scrub *sc, struct myxfs_inode *ip,
 		unsigned int attr_flags, const unsigned char *name,
@@ -16,4 +16,4 @@ typedef int (*xchk_xattrleaf_fn)(struct myxfs_scrub *sc, void *priv);
 int xchk_xattr_walk(struct myxfs_scrub *sc, struct myxfs_inode *ip,
 		xchk_xattr_fn attr_fn, xchk_xattrleaf_fn leaf_fn, void *priv);
 
-#endif /* __XFS_SCRUB_LISTXATTR_H__ */
+#endif /* __MYXFS_SCRUB_LISTXATTR_H__ */

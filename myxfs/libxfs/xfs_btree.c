@@ -116,7 +116,7 @@ myxfs_btree_check_agblock_siblings(
 }
 
 static myxfs_failaddr_t
-__xfs_btree_check_lblock_hdr(
+__myxfs_btree_check_lblock_hdr(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_btree_block	*block,
 	int			level,
@@ -150,7 +150,7 @@ __xfs_btree_check_lblock_hdr(
  * or NULL if everything is ok.
  */
 static myxfs_failaddr_t
-__xfs_btree_check_fsblock(
+__myxfs_btree_check_fsblock(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_btree_block	*block,
 	int			level,
@@ -160,7 +160,7 @@ __xfs_btree_check_fsblock(
 	myxfs_failaddr_t		fa;
 	myxfs_fsblock_t		fsb;
 
-	fa = __xfs_btree_check_lblock_hdr(cur, block, level, bp);
+	fa = __myxfs_btree_check_lblock_hdr(cur, block, level, bp);
 	if (fa)
 		return fa;
 
@@ -190,7 +190,7 @@ __xfs_btree_check_fsblock(
  * check, or NULL if everything is ok.
  */
 static myxfs_failaddr_t
-__xfs_btree_check_memblock(
+__myxfs_btree_check_memblock(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_btree_block	*block,
 	int			level,
@@ -200,7 +200,7 @@ __xfs_btree_check_memblock(
 	myxfs_failaddr_t		fa;
 	xfbno_t			bno;
 
-	fa = __xfs_btree_check_lblock_hdr(cur, block, level, bp);
+	fa = __myxfs_btree_check_lblock_hdr(cur, block, level, bp);
 	if (fa)
 		return fa;
 
@@ -218,7 +218,7 @@ __xfs_btree_check_memblock(
  * or NULL if everything is ok.
  */
 static myxfs_failaddr_t
-__xfs_btree_check_agblock(
+__myxfs_btree_check_agblock(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_btree_block	*block,
 	int			level,
@@ -259,7 +259,7 @@ __xfs_btree_check_agblock(
  * Return NULL if the block is ok or the address of the failed check otherwise.
  */
 myxfs_failaddr_t
-__xfs_btree_check_block(
+__myxfs_btree_check_block(
 	struct myxfs_btree_cur	*cur,
 	struct myxfs_btree_block	*block,
 	int			level,
@@ -267,11 +267,11 @@ __xfs_btree_check_block(
 {
 	switch (cur->bc_ops->type) {
 	case MYXFS_BTREE_TYPE_MEM:
-		return __xfs_btree_check_memblock(cur, block, level, bp);
+		return __myxfs_btree_check_memblock(cur, block, level, bp);
 	case MYXFS_BTREE_TYPE_AG:
-		return __xfs_btree_check_agblock(cur, block, level, bp);
+		return __myxfs_btree_check_agblock(cur, block, level, bp);
 	case MYXFS_BTREE_TYPE_INODE:
-		return __xfs_btree_check_fsblock(cur, block, level, bp);
+		return __myxfs_btree_check_fsblock(cur, block, level, bp);
 	default:
 		ASSERT(0);
 		return __this_address;
@@ -298,11 +298,11 @@ myxfs_btree_check_block(
 	struct myxfs_mount	*mp = cur->bc_mp;
 	myxfs_failaddr_t		fa;
 
-	fa = __xfs_btree_check_block(cur, block, level, bp);
+	fa = __myxfs_btree_check_block(cur, block, level, bp);
 	if (MYXFS_IS_CORRUPT(mp, fa != NULL) ||
 	    MYXFS_TEST_ERROR(false, mp, myxfs_btree_block_errtag(cur))) {
 		if (bp)
-			trace_xfs_btree_corrupt(bp, _RET_IP_);
+			trace_myxfs_btree_corrupt(bp, _RET_IP_);
 		myxfs_btree_mark_sick(cur);
 		return -EFSCORRUPTED;
 	}
@@ -310,7 +310,7 @@ myxfs_btree_check_block(
 }
 
 int
-__xfs_btree_check_ptr(
+__myxfs_btree_check_ptr(
 	struct myxfs_btree_cur		*cur,
 	const union myxfs_btree_ptr	*ptr,
 	int				index,
@@ -353,7 +353,7 @@ myxfs_btree_check_ptr(
 {
 	int				error;
 
-	error = __xfs_btree_check_ptr(cur, ptr, index, level);
+	error = __myxfs_btree_check_ptr(cur, ptr, index, level);
 	if (error) {
 		switch (cur->bc_ops->type) {
 		case MYXFS_BTREE_TYPE_MEM:
@@ -471,7 +471,7 @@ myxfs_btree_free_block(
 {
 	int			error;
 
-	trace_xfs_btree_free_block(cur, bp);
+	trace_myxfs_btree_free_block(cur, bp);
 
 	/*
 	 * Don't allow block freeing for a staging cursor, because staging
@@ -611,7 +611,7 @@ myxfs_btree_dup_cursor(
 }
 
 /*
- * XFS btree block layout and addressing:
+ * MYXFS btree block layout and addressing:
  *
  * There are two types of blocks in the btree: leaf and non-leaf blocks.
  *
@@ -1225,7 +1225,7 @@ myxfs_btree_set_sibling(
 }
 
 static void
-__xfs_btree_init_block(
+__myxfs_btree_init_block(
 	struct myxfs_mount	*mp,
 	struct myxfs_btree_block	*buf,
 	const struct myxfs_btree_ops *ops,
@@ -1273,7 +1273,7 @@ myxfs_btree_init_block(
 	__u16			numrecs,
 	__u64			owner)
 {
-	__xfs_btree_init_block(mp, block, ops, MYXFS_BUF_DADDR_NULL, level,
+	__myxfs_btree_init_block(mp, block, ops, MYXFS_BUF_DADDR_NULL, level,
 			numrecs, owner);
 }
 
@@ -1286,7 +1286,7 @@ myxfs_btree_init_buf(
 	__u16				numrecs,
 	__u64				owner)
 {
-	__xfs_btree_init_block(mp, MYXFS_BUF_TO_BLOCK(bp), ops,
+	__myxfs_btree_init_block(mp, MYXFS_BUF_TO_BLOCK(bp), ops,
 			myxfs_buf_daddr(bp), level, numrecs, owner);
 	bp->b_ops = ops->buf_ops;
 }
@@ -2239,7 +2239,7 @@ myxfs_btree_needs_key_update(
  * level do not need updating.
  */
 STATIC int
-__xfs_btree_updkeys(
+__myxfs_btree_updkeys(
 	struct myxfs_btree_cur	*cur,
 	int			level,
 	struct myxfs_btree_block	*block,
@@ -2260,7 +2260,7 @@ __xfs_btree_updkeys(
 	if (level + 1 >= cur->bc_nlevels)
 		return 0;
 
-	trace_xfs_btree_updkeys(cur, level, bp0);
+	trace_myxfs_btree_updkeys(cur, level, bp0);
 
 	lkey = &key;
 	hkey = myxfs_btree_high_key_from_key(cur, lkey);
@@ -2270,7 +2270,7 @@ __xfs_btree_updkeys(
 		int		error;
 #endif
 		block = myxfs_btree_get_block(cur, level, &bp);
-		trace_xfs_btree_updkeys(cur, level, bp);
+		trace_myxfs_btree_updkeys(cur, level, bp);
 #ifdef DEBUG
 		error = myxfs_btree_check_block(cur, block, level, bp);
 		if (error)
@@ -2303,7 +2303,7 @@ myxfs_btree_updkeys_force(
 	struct myxfs_btree_block	*block;
 
 	block = myxfs_btree_get_block(cur, level, &bp);
-	return __xfs_btree_updkeys(cur, level, block, bp, true);
+	return __myxfs_btree_updkeys(cur, level, block, bp, true);
 }
 
 /*
@@ -2324,7 +2324,7 @@ myxfs_btree_update_keys(
 
 	block = myxfs_btree_get_block(cur, level, &bp);
 	if (cur->bc_ops->geom_flags & MYXFS_BTGEO_OVERLAPPING)
-		return __xfs_btree_updkeys(cur, level, block, bp, false);
+		return __myxfs_btree_updkeys(cur, level, block, bp, false);
 
 	/*
 	 * Go up the tree from this level toward the root.
@@ -2784,7 +2784,7 @@ myxfs_btree_alloc_block(
 	}
 
 	error = cur->bc_ops->alloc_block(cur, hint_block, new_block, stat);
-	trace_xfs_btree_alloc_block(cur, new_block, *stat, error);
+	trace_myxfs_btree_alloc_block(cur, new_block, *stat, error);
 	return error;
 }
 
@@ -2794,7 +2794,7 @@ myxfs_btree_alloc_block(
  * record (to be inserted into parent).
  */
 STATIC int					/* error */
-__xfs_btree_split(
+__myxfs_btree_split(
 	struct myxfs_btree_cur	*cur,
 	int			level,
 	union myxfs_btree_ptr	*ptrp,
@@ -3012,7 +3012,7 @@ myxfs_btree_split_worker(
 	current_set_flags_nested(&pflags, new_pflags);
 	myxfs_trans_set_context(args->cur->bc_tp);
 
-	args->result = __xfs_btree_split(args->cur, args->level, args->ptrp,
+	args->result = __myxfs_btree_split(args->cur, args->level, args->ptrp,
 					 args->key, args->curp, args->stat);
 
 	myxfs_trans_clear_context(args->cur->bc_tp);
@@ -3058,7 +3058,7 @@ myxfs_btree_split(
 
 	if (!myxfs_btree_is_bmap(cur->bc_ops) ||
 	    cur->bc_tp->t_highest_agno == NULLAGNUMBER)
-		return __xfs_btree_split(cur, level, ptrp, key, curp, stat);
+		return __myxfs_btree_split(cur, level, ptrp, key, curp, stat);
 
 	args.cur = cur;
 	args.level = level;
@@ -3075,7 +3075,7 @@ myxfs_btree_split(
 	return args.result;
 }
 #else
-#define myxfs_btree_split	__xfs_btree_split
+#define myxfs_btree_split	__myxfs_btree_split
 #endif /* __KERNEL__ */
 
 /*
@@ -4985,7 +4985,7 @@ myxfs_btree_overlapped_query_range(
 	if (error)
 		return error;
 	myxfs_btree_get_block(cur, level, &bp);
-	trace_xfs_btree_overlapped_query_range(cur, level, bp);
+	trace_myxfs_btree_overlapped_query_range(cur, level, bp);
 #ifdef DEBUG
 	error = myxfs_btree_check_block(cur, block, level, bp);
 	if (error)
@@ -5058,7 +5058,7 @@ pop_up:
 			if (error)
 				goto out;
 			myxfs_btree_get_block(cur, level, &bp);
-			trace_xfs_btree_overlapped_query_range(cur, level, bp);
+			trace_myxfs_btree_overlapped_query_range(cur, level, bp);
 #ifdef DEBUG
 			error = myxfs_btree_check_block(cur, block, level, bp);
 			if (error)

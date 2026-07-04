@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_DQUOT_H__
-#define __XFS_DQUOT_H__
+#ifndef __MYXFS_DQUOT_H__
+#define __MYXFS_DQUOT_H__
 
 /*
  * Dquots are structures that hold quota information about a user or a group,
@@ -12,7 +12,7 @@
  * with inodes. However, dquots can also be a centralized resource, relative
  * to a collection of inodes. In this respect, dquots share some characteristics
  * of the superblock.
- * XFS dquots exploit both those in its algorithms. They make every attempt
+ * MYXFS dquots exploit both those in its algorithms. They make every attempt
  * to not be a bottleneck when quotas are on and have minimal impact, if any,
  * when quotas are off.
  */
@@ -255,4 +255,4 @@ time64_t myxfs_dquot_set_grace_period(time64_t grace);
 void myxfs_qm_init_dquot_blk(struct myxfs_trans *tp, myxfs_dqid_t id, myxfs_dqtype_t
 		type, struct myxfs_buf *bp);
 
-#endif /* __XFS_DQUOT_H__ */
+#endif /* __MYXFS_DQUOT_H__ */

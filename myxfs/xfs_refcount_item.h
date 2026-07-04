@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef	__XFS_REFCOUNT_ITEM_H__
-#define	__XFS_REFCOUNT_ITEM_H__
+#ifndef	__MYXFS_REFCOUNT_ITEM_H__
+#define	__MYXFS_REFCOUNT_ITEM_H__
 
 /*
  * There are (currently) two pairs of refcount btree redo item types:
@@ -76,4 +76,4 @@ struct myxfs_refcount_intent;
 void myxfs_refcount_defer_add(struct myxfs_trans *tp,
 		struct myxfs_refcount_intent *ri);
 
-#endif	/* __XFS_REFCOUNT_ITEM_H__ */
+#endif	/* __MYXFS_REFCOUNT_ITEM_H__ */

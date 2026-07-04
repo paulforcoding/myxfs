@@ -4,8 +4,8 @@
  * Copyright (c) 2013 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_DA_FORMAT_H__
-#define __XFS_DA_FORMAT_H__
+#ifndef __MYXFS_DA_FORMAT_H__
+#define __MYXFS_DA_FORMAT_H__
 
 /*
  * This structure is common to both leaf nodes and non-leaf nodes in the Btree.
@@ -126,7 +126,7 @@ struct myxfs_da3_intnode {
  *
  * Where it is possible, the code decides what to do based on the magic numbers
  * in the blocks rather than feature bits in the superblock. This means the code
- * is as independent of the external XFS code as possible as doesn't require
+ * is as independent of the external MYXFS code as possible as doesn't require
  * passing struct myxfs_mount pointers into places where it isn't really
  * necessary.
  *
@@ -904,4 +904,4 @@ struct myxfs_parent_rec {
 	__be32	p_gen;
 } __packed;
 
-#endif /* __XFS_DA_FORMAT_H__ */
+#endif /* __MYXFS_DA_FORMAT_H__ */

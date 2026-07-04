@@ -290,7 +290,7 @@ myxfs_check_agi_freecount(
  * Initialise a new set of inodes. When called without a transaction context
  * (e.g. from recovery) we initiate a delayed write of the inode buffers rather
  * than logging them (which in a transaction context puts them into the AIL
- * for writeback rather than the xfsbufd queue).
+ * for writeback rather than the myxfsbufd queue).
  */
 int
 myxfs_ialloc_inode_init(
@@ -477,7 +477,7 @@ myxfs_align_sparse_ino(
  * allocation overlap between the records.
  */
 STATIC bool
-__xfs_inobt_can_merge(
+__myxfs_inobt_can_merge(
 	struct myxfs_inobt_rec_incore	*trec,	/* tgt record */
 	struct myxfs_inobt_rec_incore	*srec)	/* src record */
 {
@@ -512,10 +512,10 @@ __xfs_inobt_can_merge(
 
 /*
  * Merge the source inode record into the target. The caller must call
- * __xfs_inobt_can_merge() to ensure the merge is valid.
+ * __myxfs_inobt_can_merge() to ensure the merge is valid.
  */
 STATIC void
-__xfs_inobt_rec_merge(
+__myxfs_inobt_rec_merge(
 	struct myxfs_inobt_rec_incore	*trec,	/* target */
 	struct myxfs_inobt_rec_incore	*srec)	/* src */
 {
@@ -602,18 +602,18 @@ myxfs_inobt_insert_sprec(
 	 * This should never fail. If we have coexisting records that
 	 * cannot merge, something is seriously wrong.
 	 */
-	if (MYXFS_IS_CORRUPT(mp, !__xfs_inobt_can_merge(nrec, &rec))) {
+	if (MYXFS_IS_CORRUPT(mp, !__myxfs_inobt_can_merge(nrec, &rec))) {
 		myxfs_btree_mark_sick(cur);
 		error = -EFSCORRUPTED;
 		goto error;
 	}
 
-	trace_xfs_irec_merge_pre(pag, &rec, nrec);
+	trace_myxfs_irec_merge_pre(pag, &rec, nrec);
 
 	/* merge to nrec to output the updated record */
-	__xfs_inobt_rec_merge(nrec, &rec);
+	__myxfs_inobt_rec_merge(nrec, &rec);
 
-	trace_xfs_irec_merge_post(pag, nrec);
+	trace_myxfs_irec_merge_post(pag, nrec);
 
 	error = myxfs_inobt_rec_check_count(mp, nrec);
 	if (error)
@@ -2756,7 +2756,7 @@ myxfs_read_agi(
 	struct myxfs_mount	*mp = pag_mount(pag);
 	int			error;
 
-	trace_xfs_read_agi(pag);
+	trace_myxfs_read_agi(pag);
 
 	error = myxfs_trans_read_buf(mp, tp, mp->m_ddev_targp,
 			MYXFS_AG_DADDR(mp, pag_agno(pag), MYXFS_AGI_DADDR(mp)),
@@ -2787,7 +2787,7 @@ myxfs_ialloc_read_agi(
 	struct myxfs_agi		*agi;
 	int			error;
 
-	trace_xfs_ialloc_read_agi(pag);
+	trace_myxfs_ialloc_read_agi(pag);
 
 	error = myxfs_read_agi(pag, tp,
 			(flags & MYXFS_IALLOC_FLAG_TRYLOCK) ? XBF_TRYLOCK : 0,
@@ -3090,7 +3090,7 @@ myxfs_ialloc_calc_rootino(
 
 	/*
 	 * Pre-calculate the geometry of AG 0.  We know what it looks like
-	 * because libxfs knows how to create allocation groups now.
+	 * because libmyxfs knows how to create allocation groups now.
 	 *
 	 * first_bno is the first block in which mkfs could possibly have
 	 * allocated the root directory inode, once we factor in the metadata

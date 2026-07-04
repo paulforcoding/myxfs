@@ -55,8 +55,8 @@
 
 static const struct super_operations myxfs_super_operations;
 
-static struct dentry *myxfs_debugfs;	/* top-level xfs debugfs dir */
-static struct kset *myxfs_kset;		/* top-level xfs sysfs dir */
+static struct dentry *myxfs_debugfs;	/* top-level myxfs debugfs dir */
+static struct kset *myxfs_kset;		/* top-level myxfs sysfs dir */
 #ifdef DEBUG
 static struct myxfs_kobj myxfs_dbg_kobj;	/* global debug sysfs attrs */
 #endif
@@ -157,7 +157,7 @@ static const struct fs_parameter_spec myxfs_fs_parameters[] = {
 	{}
 };
 
-struct proc_xfs_info {
+struct proc_myxfs_info {
 	uint64_t	flag;
 	char		*str;
 };
@@ -167,7 +167,7 @@ myxfs_fs_show_options(
 	struct seq_file		*m,
 	struct dentry		*root)
 {
-	static struct proc_xfs_info myxfs_info_set[] = {
+	static struct proc_myxfs_info myxfs_info_set[] = {
 		/* the few simple ones we can get from the mount struct */
 		{ MYXFS_FEAT_IKEEP,		",ikeep" },
 		{ MYXFS_FEAT_WSYNC,		",wsync" },
@@ -185,7 +185,7 @@ myxfs_fs_show_options(
 		{ 0, NULL }
 	};
 	struct myxfs_mount	*mp = MYXFS_M(root->d_sb);
-	struct proc_xfs_info	*myxfs_infop;
+	struct proc_myxfs_info	*myxfs_infop;
 
 	for (myxfs_infop = myxfs_info_set; myxfs_infop->flag; myxfs_infop++) {
 		if (mp->m_features & myxfs_infop->flag)
@@ -406,7 +406,7 @@ myxfs_shutdown_devices(
 	 * enough that it is still running when myxfs_db starts up, they'll both
 	 * read from the same page in the pagecache.
 	 *
-	 * The unmount writes updated inode metadata to disk directly.  The XFS
+	 * The unmount writes updated inode metadata to disk directly.  The MYXFS
 	 * buffer cache does not use the bdev pagecache, so it needs to
 	 * invalidate that pagecache on unmount.  If the above scenario occurs,
 	 * the pagecache no longer reflects what's on disk, myxfs_db reads the
@@ -654,7 +654,7 @@ myxfs_flush_inodes(
 	flush_work(&mp->m_flush_inodes_work);
 }
 
-/* Catch misguided souls that try to use this interface on XFS */
+/* Catch misguided souls that try to use this interface on MYXFS */
 STATIC struct inode *
 myxfs_fs_alloc_inode(
 	struct super_block	*sb)
@@ -673,7 +673,7 @@ myxfs_fs_destroy_inode(
 {
 	struct myxfs_inode	*ip = MYXFS_I(inode);
 
-	trace_xfs_destroy_inode(ip);
+	trace_myxfs_destroy_inode(ip);
 
 	ASSERT(!rwsem_is_locked(&inode->i_rwsem));
 	MYXFS_STATS_INC(ip->i_mount, vn_rele);
@@ -710,11 +710,11 @@ myxfs_fs_dirty_inode(
 }
 
 /*
- * Slab object creation initialisation for the XFS inode.
- * This covers only the idempotent fields in the XFS inode;
+ * Slab object creation initialisation for the MYXFS inode.
+ * This covers only the idempotent fields in the MYXFS inode;
  * all other fields need to be initialised on allocation
  * from the slab. This avoids the need to repeatedly initialise
- * fields in the xfs inode that left in the initialise state
+ * fields in the myxfs inode that left in the initialise state
  * when freeing the inode.
  */
 STATIC void
@@ -728,7 +728,7 @@ myxfs_fs_inode_init_once(
 	/* vfs inode */
 	inode_init_once(VFS_I(ip));
 
-	/* xfs inode */
+	/* myxfs inode */
 	atomic_set(&ip->i_pincount, 0);
 	spin_lock_init(&ip->i_flags_lock);
 	init_rwsem(&ip->i_lock);
@@ -790,7 +790,7 @@ myxfs_fs_sync_fs(
 	struct myxfs_mount	*mp = MYXFS_M(sb);
 	int			error;
 
-	trace_xfs_fs_sync_fs(mp, __return_address);
+	trace_myxfs_fs_sync_fs(mp, __return_address);
 
 	/*
 	 * Doing anything during the async pass would be counterproductive.
@@ -1564,7 +1564,7 @@ myxfs_fs_fill_super(
 
 	/*
 	 * Delay mount work if the debug hook is set. This is debug
-	 * instrumention to coordinate simulation of xfs mount failures with
+	 * instrumention to coordinate simulation of myxfs mount failures with
 	 * VFS superblock operations
 	 */
 	if (myxfs_globals.mount_delay) {
@@ -1600,7 +1600,7 @@ myxfs_fs_fill_super(
 		goto out_destroy_counters;
 
 	/* Allocate stats memory before we do operations that might use it */
-	mp->m_stats.xs_stats = alloc_percpu(struct xfsstats);
+	mp->m_stats.xs_stats = alloc_percpu(struct myxfsstats);
 	if (!mp->m_stats.xs_stats) {
 		error = -ENOMEM;
 		goto out_destroy_inodegc;
@@ -1696,10 +1696,10 @@ myxfs_fs_fill_super(
 	}
 
 	/*
-	 * XFS block mappings use 54 bits to store the logical block offset.
+	 * MYXFS block mappings use 54 bits to store the logical block offset.
 	 * This should suffice to handle the maximum file size that the VFS
 	 * supports (currently 2^63 bytes on 64-bit and ULONG_MAX << PAGE_SHIFT
-	 * bytes on 32-bit), but as XFS and VFS have gotten the s_maxbytes
+	 * bytes on 32-bit), but as MYXFS and VFS have gotten the s_maxbytes
 	 * calculation wrong on 32-bit kernels in the past, we'll add a WARN_ON
 	 * to check this assertion.
 	 *
@@ -1740,7 +1740,7 @@ myxfs_fs_fill_super(
 		sb->s_time_min = MYXFS_LEGACY_TIME_MIN;
 		sb->s_time_max = MYXFS_LEGACY_TIME_MAX;
 	}
-	trace_xfs_inode_timestamp_range(mp, sb->s_time_min, sb->s_time_max);
+	trace_myxfs_inode_timestamp_range(mp, sb->s_time_min, sb->s_time_max);
 	sb->s_iflags |= SB_I_CGROUPWB;
 
 	set_posix_acl_flag(sb);
@@ -2163,7 +2163,7 @@ myxfs_init_caches(void)
 
 	/*
 	 * The size of the cache-allocated buf log item is the maximum
-	 * size possible under XFS.  This wastes a little bit of memory,
+	 * size possible under MYXFS.  This wastes a little bit of memory,
 	 * but it is much faster.
 	 */
 	myxfs_buf_item_cache = kmem_cache_create("myxfs_buf_item",
@@ -2446,15 +2446,15 @@ init_myxfs_fs(void)
 		goto out_debugfs_unregister;
 	}
 
-	xfsstats.xs_kobj.kobject.kset = myxfs_kset;
+	myxfsstats.xs_kobj.kobject.kset = myxfs_kset;
 
-	xfsstats.xs_stats = alloc_percpu(struct xfsstats);
-	if (!xfsstats.xs_stats) {
+	myxfsstats.xs_stats = alloc_percpu(struct myxfsstats);
+	if (!myxfsstats.xs_stats) {
 		error = -ENOMEM;
 		goto out_kset_unregister;
 	}
 
-	error = myxfs_sysfs_init(&xfsstats.xs_kobj, &myxfs_stats_ktype, NULL,
+	error = myxfs_sysfs_init(&myxfsstats.xs_kobj, &myxfs_stats_ktype, NULL,
 			       "stats");
 	if (error)
 		goto out_free_stats;
@@ -2488,9 +2488,9 @@ init_myxfs_fs(void)
 #endif
 	xchk_global_stats_teardown();
  out_remove_stats_kobj:
-	myxfs_sysfs_del(&xfsstats.xs_kobj);
+	myxfs_sysfs_del(&myxfsstats.xs_kobj);
  out_free_stats:
-	free_percpu(xfsstats.xs_stats);
+	free_percpu(myxfsstats.xs_stats);
  out_kset_unregister:
 	kset_unregister(myxfs_kset);
  out_debugfs_unregister:
@@ -2517,8 +2517,8 @@ exit_myxfs_fs(void)
 	myxfs_sysfs_del(&myxfs_dbg_kobj);
 #endif
 	xchk_global_stats_teardown();
-	myxfs_sysfs_del(&xfsstats.xs_kobj);
-	free_percpu(xfsstats.xs_stats);
+	myxfs_sysfs_del(&myxfsstats.xs_kobj);
+	free_percpu(myxfsstats.xs_stats);
 	kset_unregister(myxfs_kset);
 	debugfs_remove(myxfs_debugfs);
 	myxfs_sysctl_unregister();

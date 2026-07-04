@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2001,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_BUF_ITEM_H__
-#define	__XFS_BUF_ITEM_H__
+#ifndef	__MYXFS_BUF_ITEM_H__
+#define	__MYXFS_BUF_ITEM_H__
 
 /* kernel only definitions */
 
@@ -70,4 +70,4 @@ bool	myxfs_buf_log_check_iovec(struct myxfs_log_iovec *iovec);
 
 extern struct kmem_cache	*myxfs_buf_item_cache;
 
-#endif	/* __XFS_BUF_ITEM_H__ */
+#endif	/* __MYXFS_BUF_ITEM_H__ */

@@ -18,10 +18,9 @@ ccflags-y += -DCONFIG_XFS_MEMORY_BUFS
 ccflags-y += -DCONFIG_XFS_ONLINE_SCRUB
 ccflags-y += -DCONFIG_XFS_SUPPORT_V4
 ccflags-y += -DCONFIG_XFS_SUPPORT_ASCII_CI
-# Kernel-wide configs the VM already has (needed for conditional compilation)
-ccflags-y += -DCONFIG_SYSCTL
-ccflags-y += -DCONFIG_COMPAT
-ccflags-y += -DCONFIG_EXPORTFS_BLOCK_OPS
+# Kernel-wide configs (SYSCTL, EXPORTFS_BLOCK_OPS, MEMORY_FAILURE, FS_DAX, etc.)
+# are provided by the kernel build system's autoconf.h — do NOT redefine here.
+# CONFIG_COMPAT=n on this VM: xfs_ioctl32.o is excluded.
 
 # Trace objects (compile first — tracing macros blow up easily)
 myxfs-y := xfs_trace.o
@@ -80,8 +79,9 @@ myxfs-y += xfs_dquot.o xfs_dquot_item.o xfs_trans_dquot.o \
 # POSIX ACL (CONFIG_XFS_POSIX_ACL=y)
 myxfs-y += xfs_acl.o
 
-# compatibility (CONFIG_SYSCTL=y, CONFIG_COMPAT=y, CONFIG_EXPORTFS_BLOCK_OPS=y)
-myxfs-y += xfs_sysctl.o xfs_ioctl32.o xfs_pnfs.o
+# compatibility (CONFIG_SYSCTL=y, CONFIG_EXPORTFS_BLOCK_OPS=y)
+# CONFIG_COMPAT=n: xfs_ioctl32.o excluded; MEMORY_FAILURE=y + FS_DAX=y: notify_failure included
+myxfs-y += xfs_sysctl.o xfs_pnfs.o xfs_notify_failure.o
 
 # Drain intents / live hooks / memory bufs
 myxfs-y += xfs_drain.o xfs_hooks.o xfs_buf_mem.o

@@ -59,7 +59,7 @@ enum reflink_scan_state {
 
 struct xrep_bmap {
 	/* Old bmbt blocks */
-	struct xfsb_bitmap	old_bmbt_blocks;
+	struct myxfsb_bitmap	old_bmbt_blocks;
 
 	/* New fork. */
 	struct xrep_newbt	new_bmapbt;
@@ -272,7 +272,7 @@ xrep_bmap_walk_rmap(
 
 	if (rec->rm_flags & MYXFS_RMAP_BMBT_BLOCK) {
 		rb->old_bmbt_block_count += rec->rm_blockcount;
-		return xfsb_bitmap_set(&rb->old_bmbt_blocks, fsbno,
+		return myxfsb_bitmap_set(&rb->old_bmbt_blocks, fsbno,
 				rec->rm_blockcount);
 	}
 
@@ -378,7 +378,7 @@ xrep_bmap_find_delalloc(
 	if (rb->whichfork == MYXFS_ATTR_FORK || ip->i_delayed_blks == 0)
 		return 0;
 
-	for_each_xfs_iext(ifp, &icur, &irec) {
+	for_each_myxfs_iext(ifp, &icur, &irec) {
 		if (!isnullstartblock(irec.br_startblock))
 			continue;
 
@@ -828,7 +828,7 @@ xrep_bmap(
 		goto out_rb;
 
 	/* Collect all reverse mappings for this fork's extents. */
-	xfsb_bitmap_init(&rb->old_bmbt_blocks);
+	myxfsb_bitmap_init(&rb->old_bmbt_blocks);
 	error = xrep_bmap_find_mappings(rb);
 	if (error)
 		goto out_bitmap;
@@ -846,7 +846,7 @@ xrep_bmap(
 		goto out_bitmap;
 
 out_bitmap:
-	xfsb_bitmap_destroy(&rb->old_bmbt_blocks);
+	myxfsb_bitmap_destroy(&rb->old_bmbt_blocks);
 	xfarray_destroy(rb->bmap_records);
 out_rb:
 	kfree(rb);

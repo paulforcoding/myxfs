@@ -383,7 +383,7 @@ parent_iolock:
  * is not a racing thread trying to take the locks in opposite order.  First
  * take IOLOCK_EXCL of the scrub target, and then try to take IOLOCK_SHARED
  * of @ip to synchronize with the VFS.  Next, take ILOCK_EXCL of the scrub
- * target and @ip to synchronize with XFS.
+ * target and @ip to synchronize with MYXFS.
  *
  * If the trylocks succeed, *lockmode will be set to the locks held for @ip;
  * @sc->ilock_flags will be set for the locks held for @sc->ip; and zero will

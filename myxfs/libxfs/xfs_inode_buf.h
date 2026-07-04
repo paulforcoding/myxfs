@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_INODE_BUF_H__
-#define	__XFS_INODE_BUF_H__
+#ifndef	__MYXFS_INODE_BUF_H__
+#define	__MYXFS_INODE_BUF_H__
 
 struct myxfs_inode;
 struct myxfs_dinode;
@@ -54,4 +54,4 @@ myxfs_dinode_good_version(struct myxfs_mount *mp, uint8_t version)
 }
 
 
-#endif	/* __XFS_INODE_BUF_H__ */
+#endif	/* __MYXFS_INODE_BUF_H__ */

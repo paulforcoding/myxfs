@@ -4,8 +4,8 @@
  * Copyright (c) 2013 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_DA_BTREE_H__
-#define	__XFS_DA_BTREE_H__
+#ifndef __MYXFS_DA_BTREE_H__
+#define	__MYXFS_DA_BTREE_H__
 
 struct myxfs_inode;
 struct myxfs_trans;
@@ -242,4 +242,4 @@ myxfs_failaddr_t myxfs_da3_node_header_check(struct myxfs_buf *bp, myxfs_ino_t o
 
 extern struct kmem_cache	*myxfs_da_state_cache;
 
-#endif	/* __XFS_DA_BTREE_H__ */
+#endif	/* __MYXFS_DA_BTREE_H__ */

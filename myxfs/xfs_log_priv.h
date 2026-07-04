@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_LOG_PRIV_H__
-#define __XFS_LOG_PRIV_H__
+#ifndef	__MYXFS_LOG_PRIV_H__
+#define __MYXFS_LOG_PRIV_H__
 
 #include "xfs_extent_busy.h"	/* for struct xfs_busy_extents */
 
@@ -698,4 +698,4 @@ xlog_kvmalloc(
 	return p;
 }
 
-#endif	/* __XFS_LOG_PRIV_H__ */
+#endif	/* __MYXFS_LOG_PRIV_H__ */

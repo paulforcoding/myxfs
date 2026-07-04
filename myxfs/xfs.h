@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_H__
-#define __XFS_H__
+#ifndef __MYXFS_H__
+#define __MYXFS_H__
 
 #ifdef CONFIG_XFS_DEBUG
 #define DEBUG 1
@@ -25,4 +25,4 @@
 
 #include "xfs_linux.h"
 
-#endif	/* __XFS_H__ */
+#endif	/* __MYXFS_H__ */

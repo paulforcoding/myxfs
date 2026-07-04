@@ -19,7 +19,7 @@
 
 /*
  * Note that we only accept fileids which are long enough rather than allow
- * the parent generation number to default to zero.  XFS considers zero a
+ * the parent generation number to default to zero.  MYXFS considers zero a
  * valid generation number not an invalid/wildcard value.
  */
 static int myxfs_fileid_length(int fileid_type)

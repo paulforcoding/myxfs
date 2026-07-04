@@ -505,7 +505,7 @@ xchk_perag_drain_and_lock(
 
 		/*
 		 * Decide if this AG is quiet enough for all metadata to be
-		 * consistent with each other.  XFS allows the AG header buffer
+		 * consistent with each other.  MYXFS allows the AG header buffer
 		 * locks to cycle across transaction rolls while processing
 		 * chains of deferred ops, which means that there could be
 		 * other threads in the middle of processing a chain of

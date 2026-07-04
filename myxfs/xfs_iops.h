@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_IOPS_H__
-#define __XFS_IOPS_H__
+#ifndef __MYXFS_IOPS_H__
+#define __MYXFS_IOPS_H__
 
 struct myxfs_inode;
 
@@ -20,4 +20,4 @@ extern void myxfs_setup_inode(struct myxfs_inode *ip);
 extern void myxfs_setup_iops(struct myxfs_inode *ip);
 extern void myxfs_diflags_to_iflags(struct myxfs_inode *ip, bool init);
 
-#endif /* __XFS_IOPS_H__ */
+#endif /* __MYXFS_IOPS_H__ */

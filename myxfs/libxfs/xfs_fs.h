@@ -3,11 +3,11 @@
  * Copyright (c) 1995-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_FS_H__
-#define __XFS_FS_H__
+#ifndef __MYXFS_FS_H__
+#define __MYXFS_FS_H__
 
 /*
- * SGI's XFS filesystem's major stuff (constants, structures)
+ * SGI's MYXFS filesystem's major stuff (constants, structures)
  * NOTE: This file must be compile-able with C++ compilers.
  */
 
@@ -1062,4 +1062,4 @@ struct myxfs_rtgroup_geometry {
 #define BBTOB(bbs)	((bbs) << BBSHIFT)
 #endif
 
-#endif	/* __XFS_FS_H__ */
+#endif	/* __MYXFS_FS_H__ */

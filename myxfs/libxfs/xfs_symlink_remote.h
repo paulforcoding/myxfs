@@ -4,8 +4,8 @@
  * Copyright (c) 2013 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_SYMLINK_REMOTE_H
-#define __XFS_SYMLINK_REMOTE_H
+#ifndef __MYXFS_SYMLINK_REMOTE_H
+#define __MYXFS_SYMLINK_REMOTE_H
 
 /*
  * Symlink decoding/encoding functions
@@ -25,4 +25,4 @@ int myxfs_symlink_write_target(struct myxfs_trans *tp, struct myxfs_inode *ip,
 		myxfs_fsblock_t fs_blocks, uint resblks);
 int myxfs_symlink_remote_truncate(struct myxfs_trans *tp, struct myxfs_inode *ip);
 
-#endif /* __XFS_SYMLINK_REMOTE_H */
+#endif /* __MYXFS_SYMLINK_REMOTE_H */

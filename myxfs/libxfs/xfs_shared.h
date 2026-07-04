@@ -4,8 +4,8 @@
  * Copyright (c) 2013 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_SHARED_H__
-#define __XFS_SHARED_H__
+#ifndef __MYXFS_SHARED_H__
+#define __MYXFS_SHARED_H__
 
 /*
  * Definitions shared between kernel and userspace that don't fit into any other
@@ -163,7 +163,7 @@ void	myxfs_log_get_max_trans_res(struct myxfs_mount *mp,
 #define MYXFS_TRANS_SB_RGCOUNT		0x00004000
 
 /*
- * Here we centralize the specification of XFS meta-data buffer reference count
+ * Here we centralize the specification of MYXFS meta-data buffer reference count
  * values.  This determines how hard the buffer cache tries to hold onto the
  * buffer.
  */
@@ -230,4 +230,4 @@ struct myxfs_ino_geometry {
 
 };
 
-#endif /* __XFS_SHARED_H__ */
+#endif /* __MYXFS_SHARED_H__ */

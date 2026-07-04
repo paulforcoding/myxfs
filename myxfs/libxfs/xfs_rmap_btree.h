@@ -3,8 +3,8 @@
  * Copyright (c) 2014 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_RMAP_BTREE_H__
-#define __XFS_RMAP_BTREE_H__
+#ifndef __MYXFS_RMAP_BTREE_H__
+#define __MYXFS_RMAP_BTREE_H__
 
 struct myxfs_buf;
 struct myxfs_btree_cur;
@@ -69,4 +69,4 @@ struct myxfs_btree_cur *myxfs_rmapbt_mem_cursor(struct myxfs_perag *pag,
 int myxfs_rmapbt_mem_init(struct myxfs_mount *mp, struct xfbtree *xfbtree,
 		struct myxfs_buftarg *btp, myxfs_agnumber_t agno);
 
-#endif /* __XFS_RMAP_BTREE_H__ */
+#endif /* __MYXFS_RMAP_BTREE_H__ */

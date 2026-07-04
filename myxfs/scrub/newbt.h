@@ -3,8 +3,8 @@
  * Copyright (C) 2022-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_NEWBT_H__
-#define __XFS_SCRUB_NEWBT_H__
+#ifndef __MYXFS_SCRUB_NEWBT_H__
+#define __MYXFS_SCRUB_NEWBT_H__
 
 struct myxfs_alloc_arg;
 
@@ -72,4 +72,4 @@ int xrep_newbt_claim_block(struct myxfs_btree_cur *cur, struct xrep_newbt *xnr,
 		union myxfs_btree_ptr *ptr);
 unsigned int xrep_newbt_unused_blocks(struct xrep_newbt *xnr);
 
-#endif /* __XFS_SCRUB_NEWBT_H__ */
+#endif /* __MYXFS_SCRUB_NEWBT_H__ */

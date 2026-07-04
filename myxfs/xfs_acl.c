@@ -141,7 +141,7 @@ myxfs_get_acl(struct inode *inode, int type, bool rcu)
 	if (rcu)
 		return ERR_PTR(-ECHILD);
 
-	trace_xfs_get_acl(ip);
+	trace_myxfs_get_acl(ip);
 
 	switch (type) {
 	case ACL_TYPE_ACCESS:
@@ -172,7 +172,7 @@ myxfs_get_acl(struct inode *inode, int type, bool rcu)
 }
 
 int
-__xfs_set_acl(struct inode *inode, struct posix_acl *acl, int type)
+__myxfs_set_acl(struct inode *inode, struct posix_acl *acl, int type)
 {
 	struct myxfs_inode	*ip = MYXFS_I(inode);
 	struct myxfs_da_args	args = {
@@ -271,7 +271,7 @@ myxfs_set_acl(struct mnt_idmap *idmap, struct dentry *dentry,
 	 * xattr update can fail at ENOSPC and we don't want to change the mode
 	 * if the ACL update hasn't been applied.
 	 */
-	error =  __xfs_set_acl(inode, acl, type);
+	error =  __myxfs_set_acl(inode, acl, type);
 	if (!error && set_mode && mode != inode->i_mode)
 		error = myxfs_acl_set_mode(inode, mode);
 	return error;

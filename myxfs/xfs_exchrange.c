@@ -176,7 +176,7 @@ myxfs_exchrange_mappings(
 	bool				retried = false;
 	int				error;
 
-	trace_xfs_exchrange_mappings(fxr, ip1, ip2);
+	trace_myxfs_exchrange_mappings(fxr, ip1, ip2);
 
 	if (fxr->flags & MYXFS_EXCHANGE_RANGE_TO_EOF)
 		req.flags |= MYXFS_EXCHMAPS_SET_SIZES;
@@ -204,8 +204,8 @@ retry:
 
 	myxfs_exchrange_ilock(tp, ip1, ip2);
 
-	trace_xfs_exchrange_before(ip2, 2);
-	trace_xfs_exchrange_before(ip1, 1);
+	trace_myxfs_exchrange_before(ip2, 2);
+	trace_myxfs_exchrange_before(ip1, 1);
 
 	error = myxfs_exchmaps_check_forks(mp, &req);
 	if (error)
@@ -235,9 +235,9 @@ retry:
 		goto out_trans_cancel;
 
 	/* Update the mtime and ctime of both files. */
-	if (fxr->flags & __XFS_EXCHANGE_RANGE_UPD_CMTIME1)
+	if (fxr->flags & __MYXFS_EXCHANGE_RANGE_UPD_CMTIME1)
 		myxfs_trans_ichgtime(tp, ip1, MYXFS_ICHGTIME_MOD | MYXFS_ICHGTIME_CHG);
-	if (fxr->flags & __XFS_EXCHANGE_RANGE_UPD_CMTIME2)
+	if (fxr->flags & __MYXFS_EXCHANGE_RANGE_UPD_CMTIME2)
 		myxfs_trans_ichgtime(tp, ip2, MYXFS_ICHGTIME_MOD | MYXFS_ICHGTIME_CHG);
 
 	myxfs_exchange_mappings(tp, &req);
@@ -252,8 +252,8 @@ retry:
 
 	error = myxfs_trans_commit(tp);
 
-	trace_xfs_exchrange_after(ip2, 2);
-	trace_xfs_exchrange_after(ip1, 1);
+	trace_myxfs_exchrange_after(ip2, 2);
+	trace_myxfs_exchrange_after(ip1, 1);
 
 	if (error)
 		goto out_unlock;
@@ -284,7 +284,7 @@ out_trans_cancel:
 /*
  * Generic code for exchanging ranges of two files via MYXFS_IOC_EXCHANGE_RANGE.
  * This part deals with struct file objects and byte ranges and does not deal
- * with XFS-specific data structures such as myxfs_inodes and block ranges.  This
+ * with MYXFS-specific data structures such as myxfs_inodes and block ranges.  This
  * separation may some day facilitate porting to another filesystem.
  *
  * The goal is to exchange fxr.length bytes starting at fxr.file1_offset in
@@ -562,7 +562,7 @@ myxfs_exchrange_prep(
 	unsigned int		alloc_unit = myxfs_inode_alloc_unitsize(ip2);
 	int			error;
 
-	trace_xfs_exchrange_prep(fxr, ip1, ip2);
+	trace_myxfs_exchrange_prep(fxr, ip1, ip2);
 
 	/* Verify both files are either real-time or non-realtime */
 	if (MYXFS_IS_REALTIME_INODE(ip1) != MYXFS_IS_REALTIME_INODE(ip2))
@@ -593,7 +593,7 @@ myxfs_exchrange_prep(
 	if (error)
 		return error;
 
-	trace_xfs_exchrange_flush(fxr, ip1, ip2);
+	trace_myxfs_exchrange_flush(fxr, ip1, ip2);
 
 	/* Flush the relevant ranges of both files. */
 	error = myxfs_flush_unmap_range(ip2, fxr->file2_offset, fxr->length);
@@ -627,7 +627,7 @@ myxfs_exchrange_prep(
 
 /*
  * Exchange contents of files.  This is the binding between the generic
- * file-level concepts and the XFS inode-specific implementation.
+ * file-level concepts and the MYXFS inode-specific implementation.
  */
 STATIC int
 myxfs_exchrange_contents(
@@ -677,7 +677,7 @@ out_unlock:
 	myxfs_iunlock2_io_mmap(ip1, ip2);
 out_err:
 	if (error)
-		trace_xfs_exchrange_error(ip2, error, _RET_IP_);
+		trace_myxfs_exchrange_error(ip2, error, _RET_IP_);
 	return error;
 }
 
@@ -735,9 +735,9 @@ myxfs_exchange_range(
 
 	/* Update cmtime if the fd/inode don't forbid it. */
 	if (!(fxr->file1->f_mode & FMODE_NOCMTIME) && !IS_NOCMTIME(inode1))
-		fxr->flags |= __XFS_EXCHANGE_RANGE_UPD_CMTIME1;
+		fxr->flags |= __MYXFS_EXCHANGE_RANGE_UPD_CMTIME1;
 	if (!(fxr->file2->f_mode & FMODE_NOCMTIME) && !IS_NOCMTIME(inode2))
-		fxr->flags |= __XFS_EXCHANGE_RANGE_UPD_CMTIME2;
+		fxr->flags |= __MYXFS_EXCHANGE_RANGE_UPD_CMTIME2;
 
 	file_start_write(fxr->file2);
 	ret = myxfs_exchrange_contents(fxr);

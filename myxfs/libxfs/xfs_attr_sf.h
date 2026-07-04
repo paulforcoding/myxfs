@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ATTR_SF_H__
-#define	__XFS_ATTR_SF_H__
+#ifndef __MYXFS_ATTR_SF_H__
+#define	__MYXFS_ATTR_SF_H__
 
 /*
  * We generate this then sort it, attr_list() must return things in hash-order.
@@ -55,4 +55,4 @@ myxfs_attr_sf_endptr(struct myxfs_attr_sf_hdr *sf)
 	return (void *)sf + be16_to_cpu(sf->totsize);
 }
 
-#endif	/* __XFS_ATTR_SF_H__ */
+#endif	/* __MYXFS_ATTR_SF_H__ */

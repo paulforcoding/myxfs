@@ -55,7 +55,7 @@ myxfs_rtgroup_calc_geometry(
 	myxfs_rgnumber_t		rgcount,
 	myxfs_rtbxlen_t		rextents)
 {
-	rtg->rtg_extents = __xfs_rtgroup_extents(mp, rgno, rgcount, rextents);
+	rtg->rtg_extents = __myxfs_rtgroup_extents(mp, rgno, rgcount, rextents);
 	rtg_group(rtg)->xg_block_count = rtg->rtg_extents * mp->m_sb.sb_rextsize;
 	rtg_group(rtg)->xg_min_gbno = myxfs_rtgroup_min_block(mp, rgno);
 }
@@ -136,7 +136,7 @@ out_unwind_new_rtgs:
 
 /* Compute the number of rt extents in this realtime group. */
 myxfs_rtxnum_t
-__xfs_rtgroup_extents(
+__myxfs_rtgroup_extents(
 	struct myxfs_mount	*mp,
 	myxfs_rgnumber_t		rgno,
 	myxfs_rgnumber_t		rgcount,
@@ -155,7 +155,7 @@ myxfs_rtgroup_extents(
 	struct myxfs_mount	*mp,
 	myxfs_rgnumber_t		rgno)
 {
-	return __xfs_rtgroup_extents(mp, rgno, mp->m_sb.sb_rgcount,
+	return __myxfs_rtgroup_extents(mp, rgno, mp->m_sb.sb_rgcount,
 			mp->m_sb.sb_rextents);
 }
 
@@ -175,7 +175,7 @@ myxfs_update_last_rtgroup_size(
 	rtg = myxfs_rtgroup_grab(mp, prev_rgcount - 1);
 	if (!rtg)
 		return -EFSCORRUPTED;
-	rtg->rtg_extents = __xfs_rtgroup_extents(mp, prev_rgcount - 1,
+	rtg->rtg_extents = __myxfs_rtgroup_extents(mp, prev_rgcount - 1,
 			mp->m_sb.sb_rgcount, mp->m_sb.sb_rextents);
 	rtg_group(rtg)->xg_block_count = rtg->rtg_extents * mp->m_sb.sb_rextsize;
 	myxfs_rtgroup_rele(rtg);
@@ -587,7 +587,7 @@ myxfs_rtsb_verify_all(
 	if (fa)
 		return fa;
 
-	if (memcmp(&rsb->rsb_fname, &mp->m_sb.sb_fname, XFSLABEL_MAX))
+	if (memcmp(&rsb->rsb_fname, &mp->m_sb.sb_fname, MYXFSLABEL_MAX))
 		return __this_address;
 	if (!uuid_equal(&rsb->rsb_uuid, &mp->m_sb.sb_uuid))
 		return __this_address;
@@ -649,7 +649,7 @@ myxfs_update_rtsb(
 	rsb->rsb_magicnum = cpu_to_be32(MYXFS_RTSB_MAGIC);
 
 	rsb->rsb_pad = 0;
-	memcpy(&rsb->rsb_fname, &dsb->sb_fname, XFSLABEL_MAX);
+	memcpy(&rsb->rsb_fname, &dsb->sb_fname, MYXFSLABEL_MAX);
 
 	memcpy(&rsb->rsb_uuid, &dsb->sb_uuid, sizeof(rsb->rsb_uuid));
 

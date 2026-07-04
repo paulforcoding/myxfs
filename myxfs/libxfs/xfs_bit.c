@@ -8,7 +8,7 @@
 #include "xfs_bit.h"
 
 /*
- * XFS bit manipulation routines, used in non-realtime code.
+ * MYXFS bit manipulation routines, used in non-realtime code.
  */
 
 /*

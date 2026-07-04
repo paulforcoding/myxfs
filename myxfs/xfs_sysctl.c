@@ -22,7 +22,7 @@ myxfs_stats_clear_proc_handler(
 	ret = proc_dointvec_minmax(ctl, write, buffer, lenp, ppos);
 
 	if (!ret && write && *valp) {
-		myxfs_stats_clearall(xfsstats.xs_stats);
+		myxfs_stats_clearall(myxfsstats.xs_stats);
 		myxfs_stats_clear = 0;
 	}
 
@@ -60,7 +60,7 @@ myxfs_deprecated_dointvec_minmax(
 {
 	if (write) {
 		printk_ratelimited(KERN_WARNING
-				"XFS: %s sysctl option is deprecated.\n",
+				"MYXFS: %s sysctl option is deprecated.\n",
 				ctl->procname);
 	}
 	return proc_dointvec_minmax(ctl, write, buffer, lenp, ppos);
@@ -213,7 +213,7 @@ static struct ctl_table myxfs_table[] = {
 int
 myxfs_sysctl_register(void)
 {
-	myxfs_table_header = register_sysctl("fs/xfs", myxfs_table);
+	myxfs_table_header = register_sysctl("fs/myxfs", myxfs_table);
 	if (!myxfs_table_header)
 		return -ENOMEM;
 	return 0;

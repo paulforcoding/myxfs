@@ -54,7 +54,7 @@ myxfs_uuid_table_free(void)
 }
 
 /*
- * See if the UUID is unique among mounted XFS filesystems.
+ * See if the UUID is unique among mounted MYXFS filesystems.
  * Mount fails if UUID is nil or a FS with the same UUID is already mounted.
  */
 STATIC int
@@ -273,7 +273,7 @@ myxfs_check_new_dalign(
 	myxfs_ino_t		calc_ino;
 
 	calc_ino = myxfs_ialloc_calc_rootino(mp, new_dalign);
-	trace_xfs_check_new_dalign(mp, new_dalign, calc_ino);
+	trace_myxfs_check_new_dalign(mp, new_dalign, calc_ino);
 
 	if (sbp->sb_rootino == calc_ino) {
 		*update_sb = true;
@@ -970,7 +970,7 @@ myxfs_mountfs(
 	}
 
 	/*
-	 * Initialise the XFS quota management subsystem for this mount
+	 * Initialise the MYXFS quota management subsystem for this mount
 	 */
 	if (MYXFS_IS_QUOTA_ON(mp)) {
 		error = myxfs_qm_newmount(mp, &quotamount, &quotaflags);

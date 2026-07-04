@@ -30,7 +30,7 @@
 #include "xfs_rtgroup.h"
 
 /*
- * Physical superblock buffer manipulations. Shared with libxfs in userspace.
+ * Physical superblock buffer manipulations. Shared with libmyxfs in userspace.
  */
 
 /*
@@ -75,7 +75,7 @@ myxfs_sb_validate_v5_features(
 }
 
 /*
- * We current support XFS v5 formats with known features and v4 superblocks with
+ * We current support MYXFS v5 formats with known features and v4 superblocks with
  * at least V2 directories.
  */
 bool
@@ -448,7 +448,7 @@ myxfs_validate_sb_common(
 
 	if (!myxfs_verify_magic(bp, dsb->sb_magicnum)) {
 		myxfs_warn(mp,
-"Superblock has bad magic number 0x%x. Not an XFS filesystem?",
+"Superblock has bad magic number 0x%x. Not an MYXFS filesystem?",
 			be32_to_cpu(dsb->sb_magicnum));
 		return -EWRONGFS;
 	}
@@ -746,7 +746,7 @@ myxfs_sb_quota_from_disk(struct myxfs_sb *sbp)
 }
 
 static void
-__xfs_sb_from_disk(
+__myxfs_sb_from_disk(
 	struct myxfs_sb	*to,
 	struct myxfs_dsb	*from,
 	bool		convert_xquota)
@@ -840,7 +840,7 @@ myxfs_sb_from_disk(
 	struct myxfs_sb	*to,
 	struct myxfs_dsb	*from)
 {
-	__xfs_sb_from_disk(to, from, true);
+	__myxfs_sb_from_disk(to, from, true);
 }
 
 static void
@@ -1045,7 +1045,7 @@ myxfs_sb_read_verify(
 	 * Check all the superblock fields.  Don't byteswap the xquota flags
 	 * because _verify_common checks the on-disk values.
 	 */
-	__xfs_sb_from_disk(&sb, dsb, false);
+	__myxfs_sb_from_disk(&sb, dsb, false);
 	error = myxfs_validate_sb_common(mp, bp, &sb);
 	if (error)
 		goto out_error;
@@ -1060,8 +1060,8 @@ out_error:
 
 /*
  * We may be probed for a filesystem match, so we may not want to emit
- * messages when the superblock buffer is not actually an XFS superblock.
- * If we find an XFS superblock, then run a normal, noisy mount because we are
+ * messages when the superblock buffer is not actually an MYXFS superblock.
+ * If we find an MYXFS superblock, then run a normal, noisy mount because we are
  * really going to mount it and want to know about errors.
  */
 static void
@@ -1071,7 +1071,7 @@ myxfs_sb_quiet_read_verify(
 	struct myxfs_dsb	*dsb = bp->b_addr;
 
 	if (dsb->sb_magicnum == cpu_to_be32(MYXFS_SB_MAGIC)) {
-		/* XFS filesystem, verify noisily! */
+		/* MYXFS filesystem, verify noisily! */
 		myxfs_sb_read_verify(bp);
 		return;
 	}
@@ -1093,7 +1093,7 @@ myxfs_sb_write_verify(
 	 * Check all the superblock fields.  Don't byteswap the xquota flags
 	 * because _verify_common checks the on-disk values.
 	 */
-	__xfs_sb_from_disk(&sb, dsb, false);
+	__myxfs_sb_from_disk(&sb, dsb, false);
 	error = myxfs_validate_sb_common(mp, bp, &sb);
 	if (error)
 		goto out_error;

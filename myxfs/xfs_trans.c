@@ -42,7 +42,7 @@ myxfs_trans_trace_reservations(
 	res = (struct myxfs_trans_res *)M_RES(mp);
 	end_res = (struct myxfs_trans_res *)(M_RES(mp) + 1);
 	for (i = 0; res < end_res; i++, res++)
-		trace_xfs_trans_resv_calc(mp, i, res);
+		trace_myxfs_trans_resv_calc(mp, i, res);
 }
 #else
 # define myxfs_trans_trace_reservations(mp)
@@ -71,7 +71,7 @@ myxfs_trans_free(
 	myxfs_extent_busy_sort(&tp->t_busy);
 	myxfs_extent_busy_clear(&tp->t_busy, false);
 
-	trace_xfs_trans_free(tp, _RET_IP_);
+	trace_myxfs_trans_free(tp, _RET_IP_);
 	myxfs_trans_clear_context(tp);
 	if (!(tp->t_flags & MYXFS_TRANS_NO_WRITECOUNT))
 		sb_end_intwrite(tp->t_mountp->m_super);
@@ -93,7 +93,7 @@ myxfs_trans_dup(
 {
 	struct myxfs_trans	*ntp;
 
-	trace_xfs_trans_dup(tp, _RET_IP_);
+	trace_myxfs_trans_dup(tp, _RET_IP_);
 
 	ntp = kmem_cache_zalloc(myxfs_trans_cache, GFP_KERNEL | __GFP_NOFAIL);
 
@@ -304,7 +304,7 @@ retry:
 		return error;
 	}
 
-	trace_xfs_trans_alloc(tp, _RET_IP_);
+	trace_myxfs_trans_alloc(tp, _RET_IP_);
 
 	*tpp = tp;
 	return 0;
@@ -716,7 +716,7 @@ myxfs_trans_add_item(
 	ASSERT(!test_bit(MYXFS_LI_DIRTY, &lip->li_flags));
 
 	list_add_tail(&lip->li_trans, &tp->t_items);
-	trace_xfs_trans_add_item(tp, _RET_IP_);
+	trace_myxfs_trans_add_item(tp, _RET_IP_);
 }
 
 /*
@@ -740,12 +740,12 @@ myxfs_trans_free_items(
 {
 	struct myxfs_log_item	*lip, *next;
 
-	trace_xfs_trans_free_items(tp, _RET_IP_);
+	trace_myxfs_trans_free_items(tp, _RET_IP_);
 
 	list_for_each_entry_safe(lip, next, &tp->t_items, li_trans) {
 		myxfs_trans_del_item(lip);
 		if (abort) {
-			trace_xfs_trans_free_abort(lip);
+			trace_myxfs_trans_free_abort(lip);
 			set_bit(MYXFS_LI_ABORTED, &lip->li_flags);
 		}
 		if (lip->li_ops->iop_release)
@@ -840,7 +840,7 @@ myxfs_trans_run_precommits(
 /*
  * Commit the given transaction to the log.
  *
- * XFS disk error handling mechanism is not based on a typical
+ * MYXFS disk error handling mechanism is not based on a typical
  * transaction abort mechanism. Logically after the filesystem
  * gets marked 'SHUTDOWN', we can't let any new transactions
  * be durable - ie. committed to disk - because some metadata might
@@ -850,7 +850,7 @@ myxfs_trans_run_precommits(
  * Do not reference the transaction structure after this call.
  */
 static int
-__xfs_trans_commit(
+__myxfs_trans_commit(
 	struct myxfs_trans	*tp,
 	bool			regrant)
 {
@@ -860,7 +860,7 @@ __xfs_trans_commit(
 	int			error = 0;
 	int			sync = tp->t_flags & MYXFS_TRANS_SYNC;
 
-	trace_xfs_trans_commit(tp, _RET_IP_);
+	trace_myxfs_trans_commit(tp, _RET_IP_);
 
 	/*
 	 * Commit per-transaction changes that are not already tracked through
@@ -955,7 +955,7 @@ myxfs_trans_commit(
 		}
 	}
 
-	return __xfs_trans_commit(tp, false);
+	return __myxfs_trans_commit(tp, false);
 }
 
 /*
@@ -982,7 +982,7 @@ myxfs_trans_cancel(
 	struct xlog		*log = mp->m_log;
 	bool			dirty = (tp->t_flags & MYXFS_TRANS_DIRTY);
 
-	trace_xfs_trans_cancel(tp, _RET_IP_);
+	trace_myxfs_trans_cancel(tp, _RET_IP_);
 
 	/*
 	 * It's never valid to cancel a transaction with deferred ops attached,
@@ -1042,7 +1042,7 @@ myxfs_trans_roll(
 	struct myxfs_trans_res	tres;
 	int			error;
 
-	trace_xfs_trans_roll(trans, _RET_IP_);
+	trace_myxfs_trans_roll(trans, _RET_IP_);
 
 	/*
 	 * Copy the critical parameters from one trans to the next.
@@ -1059,7 +1059,7 @@ myxfs_trans_roll(
 	 * is in progress. The caller takes the responsibility to cancel
 	 * the duplicate transaction that gets returned.
 	 */
-	error = __xfs_trans_commit(trans, true);
+	error = __myxfs_trans_commit(trans, true);
 	if (error)
 		return error;
 

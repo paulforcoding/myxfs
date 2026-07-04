@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_RCBAG_H__
-#define __XFS_SCRUB_RCBAG_H__
+#ifndef __MYXFS_SCRUB_RCBAG_H__
+#define __MYXFS_SCRUB_RCBAG_H__
 
 struct myxfs_mount;
 struct rcbag;
@@ -25,4 +25,4 @@ int rcbag_remove_ending_at(struct rcbag *bag, struct myxfs_trans *tp,
 
 void rcbag_dump(struct rcbag *bag, struct myxfs_trans *tp);
 
-#endif /* __XFS_SCRUB_RCBAG_H__ */
+#endif /* __MYXFS_SCRUB_RCBAG_H__ */

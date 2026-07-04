@@ -3,8 +3,8 @@
  * Copyright (c) 2020-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_EXCHMAPS_H__
-#define __XFS_EXCHMAPS_H__
+#ifndef __MYXFS_EXCHMAPS_H__
+#define __MYXFS_EXCHMAPS_H__
 
 /* In-core deferred operation info about a file mapping exchange request. */
 struct myxfs_exchmaps_intent {
@@ -28,9 +28,9 @@ struct myxfs_exchmaps_intent {
 };
 
 /* Try to convert inode2 from block to short format at the end, if possible. */
-#define __XFS_EXCHMAPS_INO2_SHORTFORM	(1ULL << 63)
+#define __MYXFS_EXCHMAPS_INO2_SHORTFORM	(1ULL << 63)
 
-#define MYXFS_EXCHMAPS_INTERNAL_FLAGS	(__XFS_EXCHMAPS_INO2_SHORTFORM)
+#define MYXFS_EXCHMAPS_INTERNAL_FLAGS	(__MYXFS_EXCHMAPS_INO2_SHORTFORM)
 
 /* flags that can be passed to myxfs_exchmaps_{estimate,mappings} */
 #define MYXFS_EXCHMAPS_PARAMS		(MYXFS_EXCHMAPS_ATTR_FORK | \
@@ -121,4 +121,4 @@ int myxfs_exchmaps_check_forks(struct myxfs_mount *mp,
 void myxfs_exchange_mappings(struct myxfs_trans *tp,
 		const struct myxfs_exchmaps_req *req);
 
-#endif /* __XFS_EXCHMAPS_H__ */
+#endif /* __MYXFS_EXCHMAPS_H__ */

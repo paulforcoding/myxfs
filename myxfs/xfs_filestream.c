@@ -40,7 +40,7 @@ myxfs_fstrm_free_func(
 		container_of(mru, struct myxfs_fstrm_item, mru);
 	struct myxfs_perag	*pag = item->pag;
 
-	trace_xfs_filestream_free(pag, mru->key);
+	trace_myxfs_filestream_free(pag, mru->key);
 	atomic_dec(&pag->pagf_fstrms);
 	myxfs_perag_rele(pag);
 
@@ -75,7 +75,7 @@ restart:
 	for_each_perag_wrap(mp, start_agno, agno, pag) {
 		int		err;
 
-		trace_xfs_filestream_scan(pag, pino);
+		trace_myxfs_filestream_scan(pag, pino);
 
 		*longest = 0;
 		err = myxfs_bmap_longest_free_extent(pag, NULL, longest);
@@ -161,7 +161,7 @@ restart:
 	pag = max_pag;
 	atomic_inc(&pag->pagf_fstrms);
 done:
-	trace_xfs_filestream_pick(pag, pino);
+	trace_myxfs_filestream_pick(pag, pino);
 	args->pag = pag;
 	return 0;
 }
@@ -225,7 +225,7 @@ myxfs_filestream_lookup_association(
 	atomic_inc(&pag_group(pag)->xg_active_ref);
 	myxfs_mru_cache_done(mp->m_filestream);
 
-	trace_xfs_filestream_lookup(pag, ap->ip->i_ino);
+	trace_myxfs_filestream_lookup(pag, ap->ip->i_ino);
 
 	ap->blkno = myxfs_agbno_to_fsb(pag, 0);
 	myxfs_bmap_adjacent(ap);

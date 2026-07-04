@@ -58,7 +58,7 @@ myxfs_trans_buf_item_match(
  * then allocate one for it.  Then add the buf item to the transaction.
  */
 STATIC void
-_xfs_trans_bjoin(
+_myxfs_trans_bjoin(
 	struct myxfs_trans	*tp,
 	struct myxfs_buf		*bp,
 	int			reset_recur)
@@ -99,8 +99,8 @@ myxfs_trans_bjoin(
 	struct myxfs_trans	*tp,
 	struct myxfs_buf		*bp)
 {
-	_xfs_trans_bjoin(tp, bp, 0);
-	trace_xfs_trans_bjoin(bp->b_log_item);
+	_myxfs_trans_bjoin(tp, bp, 0);
+	trace_myxfs_trans_bjoin(bp->b_log_item);
 }
 
 /*
@@ -148,7 +148,7 @@ myxfs_trans_get_buf_map(
 		ASSERT(bip != NULL);
 		ASSERT(atomic_read(&bip->bli_refcount) > 0);
 		bip->bli_recur++;
-		trace_xfs_trans_get_buf_recur(bip);
+		trace_myxfs_trans_get_buf_recur(bip);
 		*bpp = bp;
 		return 0;
 	}
@@ -159,8 +159,8 @@ myxfs_trans_get_buf_map(
 
 	ASSERT(!bp->b_error);
 
-	_xfs_trans_bjoin(tp, bp, 1);
-	trace_xfs_trans_get_buf(bp->b_log_item);
+	_myxfs_trans_bjoin(tp, bp, 1);
+	trace_myxfs_trans_get_buf(bp->b_log_item);
 	*bpp = bp;
 	return 0;
 }
@@ -169,7 +169,7 @@ myxfs_trans_get_buf_map(
  * Get and lock the superblock buffer for the given transaction.
  */
 static struct myxfs_buf *
-__xfs_trans_getsb(
+__myxfs_trans_getsb(
 	struct myxfs_trans	*tp,
 	struct myxfs_buf		*bp)
 {
@@ -184,13 +184,13 @@ __xfs_trans_getsb(
 		ASSERT(atomic_read(&bip->bli_refcount) > 0);
 		bip->bli_recur++;
 
-		trace_xfs_trans_getsb_recur(bip);
+		trace_myxfs_trans_getsb_recur(bip);
 	} else {
 		myxfs_buf_lock(bp);
 		myxfs_buf_hold(bp);
-		_xfs_trans_bjoin(tp, bp, 1);
+		_myxfs_trans_bjoin(tp, bp, 1);
 
-		trace_xfs_trans_getsb(bp->b_log_item);
+		trace_myxfs_trans_getsb(bp->b_log_item);
 	}
 
 	return bp;
@@ -200,7 +200,7 @@ struct myxfs_buf *
 myxfs_trans_getsb(
 	struct myxfs_trans	*tp)
 {
-	return __xfs_trans_getsb(tp, tp->t_mountp->m_sb_bp);
+	return __myxfs_trans_getsb(tp, tp->t_mountp->m_sb_bp);
 }
 
 struct myxfs_buf *
@@ -209,7 +209,7 @@ myxfs_trans_getrtsb(
 {
 	if (!tp->t_mountp->m_rtsb_bp)
 		return NULL;
-	return __xfs_trans_getsb(tp, tp->t_mountp->m_rtsb_bp);
+	return __myxfs_trans_getsb(tp, tp->t_mountp->m_rtsb_bp);
 }
 
 /*
@@ -260,7 +260,7 @@ myxfs_trans_read_buf_map(
 		 * brelse it either. Just get out.
 		 */
 		if (myxfs_is_shutdown(mp)) {
-			trace_xfs_trans_read_buf_shut(bp, _RET_IP_);
+			trace_myxfs_trans_read_buf_shut(bp, _RET_IP_);
 			return -EIO;
 		}
 
@@ -295,7 +295,7 @@ myxfs_trans_read_buf_map(
 		bip->bli_recur++;
 
 		ASSERT(atomic_read(&bip->bli_refcount) > 0);
-		trace_xfs_trans_read_buf_recur(bip);
+		trace_myxfs_trans_read_buf_recur(bip);
 		ASSERT(bp->b_ops != NULL || ops == NULL);
 		*bpp = bp;
 		return 0;
@@ -317,13 +317,13 @@ myxfs_trans_read_buf_map(
 
 	if (myxfs_is_shutdown(mp)) {
 		myxfs_buf_relse(bp);
-		trace_xfs_trans_read_buf_shut(bp, _RET_IP_);
+		trace_myxfs_trans_read_buf_shut(bp, _RET_IP_);
 		return -EIO;
 	}
 
 	if (tp) {
-		_xfs_trans_bjoin(tp, bp, 1);
-		trace_xfs_trans_read_buf(bp->b_log_item);
+		_myxfs_trans_bjoin(tp, bp, 1);
+		trace_myxfs_trans_read_buf(bp->b_log_item);
 	}
 	ASSERT(bp->b_ops != NULL || ops == NULL);
 	*bpp = bp;
@@ -370,7 +370,7 @@ myxfs_trans_brelse(
 		return;
 	}
 
-	trace_xfs_trans_brelse(bip);
+	trace_myxfs_trans_brelse(bip);
 	ASSERT(bip->bli_item.li_type == MYXFS_LI_BUF);
 	ASSERT(atomic_read(&bip->bli_refcount) > 0);
 
@@ -424,7 +424,7 @@ myxfs_trans_bdetach(
 	ASSERT(bip->bli_item.li_type == MYXFS_LI_BUF);
 	ASSERT(atomic_read(&bip->bli_refcount) > 0);
 
-	trace_xfs_trans_bdetach(bip);
+	trace_myxfs_trans_bdetach(bip);
 
 	/*
 	 * Erase all recursion count, since we're removing this buffer from the
@@ -469,7 +469,7 @@ myxfs_trans_bhold(
 	ASSERT(atomic_read(&bip->bli_refcount) > 0);
 
 	bip->bli_flags |= MYXFS_BLI_HOLD;
-	trace_xfs_trans_bhold(bip);
+	trace_myxfs_trans_bhold(bip);
 }
 
 /*
@@ -491,7 +491,7 @@ myxfs_trans_bhold_release(
 	ASSERT(bip->bli_flags & MYXFS_BLI_HOLD);
 
 	bip->bli_flags &= ~MYXFS_BLI_HOLD;
-	trace_xfs_trans_bhold_release(bip);
+	trace_myxfs_trans_bhold_release(bip);
 }
 
 /*
@@ -558,7 +558,7 @@ myxfs_trans_log_buf(
 
 	myxfs_trans_dirty_buf(tp, bp);
 
-	trace_xfs_trans_log_buf(bip);
+	trace_myxfs_trans_log_buf(bip);
 	myxfs_buf_item_log(bip, first, last);
 }
 
@@ -604,7 +604,7 @@ myxfs_trans_binval(
 	ASSERT(bip != NULL);
 	ASSERT(atomic_read(&bip->bli_refcount) > 0);
 
-	trace_xfs_trans_binval(bip);
+	trace_myxfs_trans_binval(bip);
 
 	if (bip->bli_flags & MYXFS_BLI_STALE) {
 		/*
@@ -735,7 +735,7 @@ myxfs_trans_ordered_buf(
 		return false;
 
 	bip->bli_flags |= MYXFS_BLI_ORDERED;
-	trace_xfs_buf_item_ordered(bip);
+	trace_myxfs_buf_item_ordered(bip);
 
 	/*
 	 * We don't log a dirty range of an ordered buffer but it still needs

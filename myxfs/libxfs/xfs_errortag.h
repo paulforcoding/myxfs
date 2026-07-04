@@ -4,8 +4,8 @@
  * Copyright (C) 2017 Oracle.
  * All Rights Reserved.
  */
-#ifndef __XFS_ERRORTAG_H_
-#define __XFS_ERRORTAG_H_
+#ifndef __MYXFS_ERRORTAG_H_
+#define __MYXFS_ERRORTAG_H_
 
 /*
  * error injection tags - the labels can be anything you want
@@ -114,4 +114,4 @@
 #define MYXFS_RANDOM_WRITE_DELAY_MS			3000
 #define MYXFS_RANDOM_EXCHMAPS_FINISH_ONE			1
 
-#endif /* __XFS_ERRORTAG_H_ */
+#endif /* __MYXFS_ERRORTAG_H_ */

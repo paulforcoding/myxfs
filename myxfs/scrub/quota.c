@@ -271,7 +271,7 @@ xchk_quota_data_fork(
 	/* Check for data fork problems that apply only to quota files. */
 	max_dqid_off = MYXFS_DQ_ID_MAX / qi->qi_dqperchunk;
 	ifp = myxfs_ifork_ptr(sc->ip, MYXFS_DATA_FORK);
-	for_each_xfs_iext(ifp, &icur, &irec) {
+	for_each_myxfs_iext(ifp, &icur, &irec) {
 		if (xchk_should_terminate(sc, &error))
 			break;
 

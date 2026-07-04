@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_TRANS_H__
-#define	__XFS_TRANS_H__
+#ifndef	__MYXFS_TRANS_H__
+#define	__MYXFS_TRANS_H__
 
 /* kernel only transaction subsystem defines */
 
@@ -156,13 +156,13 @@ typedef struct myxfs_trans {
 } myxfs_trans_t;
 
 /*
- * XFS transaction mechanism exported interfaces that are
+ * MYXFS transaction mechanism exported interfaces that are
  * actually macros.
  */
 #define	myxfs_trans_set_sync(tp)		((tp)->t_flags |= MYXFS_TRANS_SYNC)
 
 /*
- * XFS transaction mechanism exported interfaces.
+ * MYXFS transaction mechanism exported interfaces.
  */
 int		myxfs_trans_alloc(struct myxfs_mount *mp, struct myxfs_trans_res *resp,
 			uint blocks, uint rtextents, uint flags,
@@ -290,4 +290,4 @@ myxfs_trans_switch_context(
 	old_tp->t_pflags = 0;
 }
 
-#endif	/* __XFS_TRANS_H__ */
+#endif	/* __MYXFS_TRANS_H__ */

@@ -61,7 +61,7 @@ struct xrep_cow {
 	struct xoff_bitmap	bad_fileoffs;
 
 	/* Bitmap of fsblocks that were removed from the CoW fork. */
-	struct xfsb_bitmap	old_cowfork_fsblocks;
+	struct myxfsb_bitmap	old_cowfork_fsblocks;
 
 	/* CoW fork mappings used to scan for bad CoW staging extents. */
 	struct myxfs_bmbt_irec	irec;
@@ -483,7 +483,7 @@ xrep_cow_replace_range(
 		return error;
 
 	/* Note the old CoW staging extents; we'll reap them all later. */
-	error = xfsb_bitmap_set(&xc->old_cowfork_fsblocks, got.br_startblock,
+	error = myxfsb_bitmap_set(&xc->old_cowfork_fsblocks, got.br_startblock,
 			repl.len);
 	if (error)
 		return error;
@@ -562,9 +562,9 @@ xrep_bmap_cow(
 
 	xc->sc = sc;
 	xoff_bitmap_init(&xc->bad_fileoffs);
-	xfsb_bitmap_init(&xc->old_cowfork_fsblocks);
+	myxfsb_bitmap_init(&xc->old_cowfork_fsblocks);
 
-	for_each_xfs_iext(ifp, &icur, &xc->irec) {
+	for_each_myxfs_iext(ifp, &icur, &xc->irec) {
 		if (xchk_should_terminate(sc, &error))
 			goto out_bitmap;
 
@@ -606,7 +606,7 @@ xrep_bmap_cow(
 		goto out_bitmap;
 
 out_bitmap:
-	xfsb_bitmap_destroy(&xc->old_cowfork_fsblocks);
+	myxfsb_bitmap_destroy(&xc->old_cowfork_fsblocks);
 	xoff_bitmap_destroy(&xc->bad_fileoffs);
 	kfree(xc);
 	return error;

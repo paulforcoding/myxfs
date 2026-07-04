@@ -32,7 +32,7 @@ static struct kmem_cache	*myxfs_rmapbt_cur_cache;
  *
  * This is a per-ag tree used to track the owner(s) of a given extent. With
  * reflink it is possible for there to be multiple owners, which is a departure
- * from classic XFS. Owner records for data extents are inserted when the
+ * from classic MYXFS. Owner records for data extents are inserted when the
  * extent is mapped and removed when an extent is unmapped.  Owner records for
  * all other block types (i.e. metadata) are inserted when an extent is
  * allocated and removed when an extent is freed. There can only be one owner
@@ -384,7 +384,7 @@ myxfs_rmapbt_read_verify(
 	}
 
 	if (bp->b_error)
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 }
 
 static void
@@ -395,7 +395,7 @@ myxfs_rmapbt_write_verify(
 
 	fa = myxfs_rmapbt_verify(bp);
 	if (fa) {
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 		myxfs_verifier_error(bp, -EFSCORRUPTED, fa);
 		return;
 	}

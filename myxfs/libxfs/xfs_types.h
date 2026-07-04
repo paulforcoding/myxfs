@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_TYPES_H__
-#define	__XFS_TYPES_H__
+#ifndef __MYXFS_TYPES_H__
+#define	__MYXFS_TYPES_H__
 
 typedef uint32_t	prid_t;		/* project ID */
 
@@ -249,4 +249,4 @@ bool myxfs_verify_fileoff(struct myxfs_mount *mp, myxfs_fileoff_t off);
 bool myxfs_verify_fileext(struct myxfs_mount *mp, myxfs_fileoff_t off,
 		myxfs_fileoff_t len);
 
-#endif	/* __XFS_TYPES_H__ */
+#endif	/* __MYXFS_TYPES_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_INODE_UTIL_H__
-#define	__XFS_INODE_UTIL_H__
+#ifndef	__MYXFS_INODE_UTIL_H__
+#define	__MYXFS_INODE_UTIL_H__
 
 struct myxfs_icluster;
 
@@ -59,4 +59,4 @@ int myxfs_iunlink_remove(struct myxfs_trans *tp, struct myxfs_perag *pag,
 int myxfs_droplink(struct myxfs_trans *tp, struct myxfs_inode *ip);
 void myxfs_bumplink(struct myxfs_trans *tp, struct myxfs_inode *ip);
 
-#endif /* __XFS_INODE_UTIL_H__ */
+#endif /* __MYXFS_INODE_UTIL_H__ */

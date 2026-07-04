@@ -29,7 +29,7 @@
  * and abort if necessary; the non-zeroness of myxfs_pwork_ctl.error does not
  * stop workqueue item processing.
  *
- * This is the rough equivalent of the xfsprogs workqueue code, though we can't
+ * This is the rough equivalent of the myxfsprogs workqueue code, though we can't
  * reuse that name here.
  */
 
@@ -69,7 +69,7 @@ myxfs_pwork_init(
 	if (myxfs_globals.pwork_threads >= 0)
 		nr_threads = myxfs_globals.pwork_threads;
 #endif
-	trace_xfs_pwork_init(mp, nr_threads, current->pid);
+	trace_myxfs_pwork_init(mp, nr_threads, current->pid);
 
 	pctl->wq = alloc_workqueue("%s-%d",
 			WQ_UNBOUND | WQ_SYSFS | WQ_FREEZABLE, nr_threads, tag,

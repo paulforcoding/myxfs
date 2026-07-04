@@ -146,7 +146,7 @@ myxfs_cleanup_inode(
  * LSMs that add a sb->s_security structure to the superblock. Hence if security
  * is enabled and sb->s_security is set, we have a pretty good idea that we are
  * going to be asked to add a security xattr immediately after allocating the
- * xfs inode and instantiating the VFS inode.
+ * myxfs inode and instantiating the VFS inode.
  */
 static inline bool
 myxfs_create_need_xattr(
@@ -235,12 +235,12 @@ myxfs_generic_create(
 		goto out_cleanup_inode;
 
 	if (default_acl) {
-		error = __xfs_set_acl(inode, default_acl, ACL_TYPE_DEFAULT);
+		error = __myxfs_set_acl(inode, default_acl, ACL_TYPE_DEFAULT);
 		if (error)
 			goto out_cleanup_inode;
 	}
 	if (acl) {
-		error = __xfs_set_acl(inode, acl, ACL_TYPE_ACCESS);
+		error = __myxfs_set_acl(inode, acl, ACL_TYPE_ACCESS);
 		if (error)
 			goto out_cleanup_inode;
 	}
@@ -586,7 +586,7 @@ myxfs_vn_getattr(
 	vfsuid_t		vfsuid = i_uid_into_vfsuid(idmap, inode);
 	vfsgid_t		vfsgid = i_gid_into_vfsgid(idmap, inode);
 
-	trace_xfs_getattr(ip);
+	trace_myxfs_getattr(ip);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;
@@ -863,7 +863,7 @@ myxfs_setattr_size(
 	 * truncate.
 	 */
 	if (newsize > oldsize) {
-		trace_xfs_zero_eof(ip, oldsize, newsize - oldsize);
+		trace_myxfs_zero_eof(ip, oldsize, newsize - oldsize);
 		error = myxfs_zero_range(ip, oldsize, newsize - oldsize,
 				&did_zeroing);
 	} else {
@@ -1009,7 +1009,7 @@ myxfs_vn_setattr_size(
 	struct myxfs_inode	*ip = MYXFS_I(d_inode(dentry));
 	int error;
 
-	trace_xfs_setattr(ip);
+	trace_myxfs_setattr(ip);
 
 	error = myxfs_vn_change_ok(idmap, dentry, iattr);
 	if (error)
@@ -1042,7 +1042,7 @@ myxfs_vn_setattr(
 		error = myxfs_vn_setattr_size(idmap, dentry, iattr);
 		myxfs_iunlock(ip, MYXFS_MMAPLOCK_EXCL);
 	} else {
-		trace_xfs_setattr(ip);
+		trace_myxfs_setattr(ip);
 
 		error = myxfs_vn_change_ok(idmap, dentry, iattr);
 		if (!error)
@@ -1064,7 +1064,7 @@ myxfs_vn_update_time(
 	struct myxfs_trans	*tp;
 	int			error;
 
-	trace_xfs_update_time(ip);
+	trace_myxfs_update_time(ip);
 
 	if (inode->i_sb->s_flags & SB_LAZYTIME) {
 		if (!((flags & S_VERSION) &&
@@ -1149,7 +1149,7 @@ static const struct inode_operations myxfs_dir_inode_operations = {
 	.symlink		= myxfs_vn_symlink,
 	.mkdir			= myxfs_vn_mkdir,
 	/*
-	 * Yes, XFS uses the same method for rmdir and unlink.
+	 * Yes, MYXFS uses the same method for rmdir and unlink.
 	 *
 	 * There are some subtile differences deeper in the code,
 	 * but we use S_ISDIR to check for those.
@@ -1176,7 +1176,7 @@ static const struct inode_operations myxfs_dir_ci_inode_operations = {
 	.symlink		= myxfs_vn_symlink,
 	.mkdir			= myxfs_vn_mkdir,
 	/*
-	 * Yes, XFS uses the same method for rmdir and unlink.
+	 * Yes, MYXFS uses the same method for rmdir and unlink.
 	 *
 	 * There are some subtile differences deeper in the code,
 	 * but we use S_ISDIR to check for those.

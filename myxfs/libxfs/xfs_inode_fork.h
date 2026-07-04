@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_INODE_FORK_H__
-#define	__XFS_INODE_FORK_H__
+#ifndef	__MYXFS_INODE_FORK_H__
+#define	__MYXFS_INODE_FORK_H__
 
 struct myxfs_inode_log_item;
 struct myxfs_dinode;
@@ -245,7 +245,7 @@ static inline bool myxfs_iext_peek_prev_extent(struct myxfs_ifork *ifp,
 	return myxfs_iext_get_extent(ifp, &ncur, gotp);
 }
 
-#define for_each_xfs_iext(ifp, ext, got)		\
+#define for_each_myxfs_iext(ifp, ext, got)		\
 	for (myxfs_iext_first((ifp), (ext));		\
 	     myxfs_iext_get_extent((ifp), (ext), (got));	\
 	     myxfs_iext_next((ifp), (ext)))
@@ -267,4 +267,4 @@ static inline bool myxfs_need_iread_extents(const struct myxfs_ifork *ifp)
 	return smp_load_acquire(&ifp->if_needextents) != 0;
 }
 
-#endif	/* __XFS_INODE_FORK_H__ */
+#endif	/* __MYXFS_INODE_FORK_H__ */

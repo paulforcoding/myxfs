@@ -182,7 +182,7 @@ myxfs_iwalk_ag_recs(
 	for (i = 0; i < iwag->nr_recs; i++) {
 		struct myxfs_inobt_rec_incore	*irec = &iwag->recs[i];
 
-		trace_xfs_iwalk_ag_rec(pag, irec);
+		trace_myxfs_iwalk_ag_rec(pag, irec);
 
 		if (myxfs_pwork_want_abort(&iwag->pwork))
 			return 0;

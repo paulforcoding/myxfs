@@ -78,7 +78,7 @@ myxfs_bmap_count_leaves(
 	struct myxfs_bmbt_irec	got;
 	myxfs_extnum_t		numrecs = 0;
 
-	for_each_xfs_iext(ifp, &icur, &got) {
+	for_each_myxfs_iext(ifp, &icur, &got) {
 		if (!isnullstartblock(got.br_startblock)) {
 			*count += got.br_blockcount;
 			numrecs++;
@@ -646,7 +646,7 @@ myxfs_alloc_file_space(
 	if (myxfs_is_always_cow_inode(ip))
 		return 0;
 
-	trace_xfs_alloc_file_space(ip);
+	trace_myxfs_alloc_file_space(ip);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;
@@ -832,7 +832,7 @@ myxfs_free_file_space(
 	myxfs_fileoff_t		endoffset_fsb;
 	int			done = 0, error;
 
-	trace_xfs_free_file_space(ip);
+	trace_myxfs_free_file_space(ip);
 
 	error = myxfs_qm_dqattach(ip);
 	if (error)
@@ -979,7 +979,7 @@ myxfs_collapse_file_space(
 
 	myxfs_assert_ilocked(ip, MYXFS_IOLOCK_EXCL | MYXFS_MMAPLOCK_EXCL);
 
-	trace_xfs_collapse_file_space(ip);
+	trace_myxfs_collapse_file_space(ip);
 
 	error = myxfs_free_file_space(ip, offset, len);
 	if (error)
@@ -1048,7 +1048,7 @@ myxfs_insert_file_space(
 
 	myxfs_assert_ilocked(ip, MYXFS_IOLOCK_EXCL | MYXFS_MMAPLOCK_EXCL);
 
-	trace_xfs_insert_file_space(ip);
+	trace_myxfs_insert_file_space(ip);
 
 	error = myxfs_bmap_can_insert_extents(ip, stop_fsb, shift_fsb);
 	if (error)
@@ -1266,13 +1266,13 @@ myxfs_swap_extent_rmap(
 		ASSERT(nimaps == 1);
 		ASSERT(tirec.br_startblock != DELAYSTARTBLOCK);
 
-		trace_xfs_swap_extent_rmap_remap(tip, &tirec);
+		trace_myxfs_swap_extent_rmap_remap(tip, &tirec);
 		ilen = tirec.br_blockcount;
 
 		/* Unmap the old blocks in the source file. */
 		while (tirec.br_blockcount) {
 			ASSERT(tp->t_highest_agno == NULLAGNUMBER);
-			trace_xfs_swap_extent_rmap_remap_piece(tip, &tirec);
+			trace_myxfs_swap_extent_rmap_remap_piece(tip, &tirec);
 
 			/* Read extent from the source file */
 			nimaps = 1;
@@ -1283,14 +1283,14 @@ myxfs_swap_extent_rmap(
 				goto out;
 			ASSERT(nimaps == 1);
 			ASSERT(tirec.br_startoff == irec.br_startoff);
-			trace_xfs_swap_extent_rmap_remap_piece(ip, &irec);
+			trace_myxfs_swap_extent_rmap_remap_piece(ip, &irec);
 
 			/* Trim the extent. */
 			uirec = tirec;
 			uirec.br_blockcount = rlen = min_t(myxfs_filblks_t,
 					tirec.br_blockcount,
 					irec.br_blockcount);
-			trace_xfs_swap_extent_rmap_remap_piece(tip, &uirec);
+			trace_myxfs_swap_extent_rmap_remap_piece(tip, &uirec);
 
 			if (myxfs_bmap_is_real_extent(&uirec)) {
 				error = myxfs_iext_count_extend(tp, ip,
@@ -1341,7 +1341,7 @@ myxfs_swap_extent_rmap(
 	return 0;
 
 out:
-	trace_xfs_swap_extent_rmap_error(ip, error, _RET_IP_);
+	trace_myxfs_swap_extent_rmap_error(ip, error, _RET_IP_);
 	tip->i_diflags2 = tip_flags2;
 	return error;
 }
@@ -1604,8 +1604,8 @@ myxfs_swap_extents(
 		goto out_trans_cancel;
 	}
 
-	trace_xfs_swap_extent_before(ip, 0);
-	trace_xfs_swap_extent_before(tip, 1);
+	trace_myxfs_swap_extent_before(ip, 0);
+	trace_myxfs_swap_extent_before(tip, 1);
 
 	/* check inode formats now that data is flushed */
 	error = myxfs_swap_extents_check_format(ip, tip);
@@ -1707,8 +1707,8 @@ myxfs_swap_extents(
 
 	error = myxfs_trans_commit(tp);
 
-	trace_xfs_swap_extent_after(ip, 0);
-	trace_xfs_swap_extent_after(tip, 1);
+	trace_myxfs_swap_extent_after(ip, 0);
+	trace_myxfs_swap_extent_after(tip, 1);
 
 out_unlock_ilock:
 	myxfs_iunlock(ip, MYXFS_ILOCK_EXCL);

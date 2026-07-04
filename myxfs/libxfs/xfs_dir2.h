@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2001,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_DIR2_H__
-#define __XFS_DIR2_H__
+#ifndef __MYXFS_DIR2_H__
+#define __MYXFS_DIR2_H__
 
 #include "xfs_da_format.h"
 #include "xfs_da_btree.h"
@@ -261,7 +261,7 @@ myxfs_dir2_leaf_tail_p(struct myxfs_da_geometry *geo, struct myxfs_dir2_leaf *lp
 /*
  * The Linux API doesn't pass down the total size of the buffer
  * we read into down to the filesystem.  With the filldir concept
- * it's not needed for correct information, but the XFS dir2 leaf
+ * it's not needed for correct information, but the MYXFS dir2 leaf
  * code wants an estimate of the buffer size to calculate it's
  * readahead window and size the buffers used for mapping to
  * physical blocks.
@@ -284,7 +284,7 @@ bool myxfs_dir2_namecheck(const void *name, size_t length);
  * encoding, etc, it was decided that Samba would be configured to export
  * latin1/iso 8859-1 encodings as that covered >90% of the target markets for
  * the product.  Hence the "ascii-ci" casefolding code could be encoded into
- * the XFS directory operations and remove all the overhead of casefolding from
+ * the MYXFS directory operations and remove all the overhead of casefolding from
  * Samba.
  *
  * To provide consistent hashing behavior between the userspace and kernel,
@@ -356,4 +356,4 @@ int myxfs_dir_rename_children(struct myxfs_trans *tp, struct myxfs_dir_update *d
 		struct myxfs_dir_update *du_tgt, unsigned int spaceres,
 		struct myxfs_dir_update *du_wip);
 
-#endif	/* __XFS_DIR2_H__ */
+#endif	/* __MYXFS_DIR2_H__ */

@@ -1913,7 +1913,7 @@ xrep_dir_move_to_orphanage(
  * Repair the directory metadata.
  *
  * XXX: Directory entry buffers can be multiple fsblocks in size.  The buffer
- * cache in XFS can't handle aliased multiblock buffers, so this might
+ * cache in MYXFS can't handle aliased multiblock buffers, so this might
  * misbehave if the directory blocks are crosslinked with other filesystem
  * metadata.
  *

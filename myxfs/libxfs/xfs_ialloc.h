@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_IALLOC_H__
-#define	__XFS_IALLOC_H__
+#ifndef __MYXFS_IALLOC_H__
+#define	__MYXFS_IALLOC_H__
 
 struct myxfs_buf;
 struct myxfs_dinode;
@@ -115,4 +115,4 @@ myxfs_ino_t myxfs_ialloc_calc_rootino(struct myxfs_mount *mp, int sunit);
 int myxfs_ialloc_check_shrink(struct myxfs_perag *pag, struct myxfs_trans *tp,
 		struct myxfs_buf *agibp, myxfs_agblock_t new_length);
 
-#endif	/* __XFS_IALLOC_H__ */
+#endif	/* __MYXFS_IALLOC_H__ */

@@ -4,8 +4,8 @@
  * All Rights Reserved.
  */
 
-#ifndef __XFS_SYSFS_H__
-#define __XFS_SYSFS_H__
+#ifndef __MYXFS_SYSFS_H__
+#define __MYXFS_SYSFS_H__
 
 extern const struct kobj_type myxfs_mp_ktype;	/* myxfs_mount */
 extern const struct kobj_type myxfs_dbg_ktype;	/* debug */
@@ -56,4 +56,4 @@ myxfs_sysfs_del(
 int	myxfs_error_sysfs_init(struct myxfs_mount *mp);
 void	myxfs_error_sysfs_del(struct myxfs_mount *mp);
 
-#endif	/* __XFS_SYSFS_H__ */
+#endif	/* __MYXFS_SYSFS_H__ */

@@ -948,7 +948,7 @@ xrep_tempfile_copyout_local(
 	myxfs_trans_log_inode(sc->tp, sc->ip, ilog_flags);
 }
 
-/* Decide if a given XFS inode is a temporary file for a repair. */
+/* Decide if a given MYXFS inode is a temporary file for a repair. */
 bool
 xrep_is_tempfile(
 	const struct myxfs_inode	*ip)
@@ -964,7 +964,7 @@ xrep_is_tempfile(
 	 * exist during online repair are the ones we create.
 	 */
 	if (myxfs_has_metadir(mp) && (ip->i_diflags2 & MYXFS_DIFLAG2_METADATA))
-		return __xfs_iflags_test(ip, MYXFS_IRECOVERY);
+		return __myxfs_iflags_test(ip, MYXFS_IRECOVERY);
 
 	if (IS_PRIVATE(inode) && !(inode->i_opflags & IOP_XATTR))
 		return true;

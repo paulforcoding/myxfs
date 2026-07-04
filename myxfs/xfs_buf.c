@@ -51,13 +51,13 @@ struct kmem_cache *myxfs_buf_cache;
  *	  b_lock (trylock due to inversion)
  */
 
-static int __xfs_buf_submit(struct myxfs_buf *bp, bool wait);
+static int __myxfs_buf_submit(struct myxfs_buf *bp, bool wait);
 
 static inline int
 myxfs_buf_submit(
 	struct myxfs_buf		*bp)
 {
-	return __xfs_buf_submit(bp, !(bp->b_flags & XBF_ASYNC));
+	return __myxfs_buf_submit(bp, !(bp->b_flags & XBF_ASYNC));
 }
 
 static inline bool myxfs_buf_is_uncached(struct myxfs_buf *bp)
@@ -120,7 +120,7 @@ myxfs_buf_ioacct_inc(
  * freed and unaccount from the buftarg.
  */
 static inline void
-__xfs_buf_ioacct_dec(
+__myxfs_buf_ioacct_dec(
 	struct myxfs_buf	*bp)
 {
 	lockdep_assert_held(&bp->b_lock);
@@ -161,7 +161,7 @@ myxfs_buf_stale(
 	 * status now to preserve accounting consistency.
 	 */
 	spin_lock(&bp->b_lock);
-	__xfs_buf_ioacct_dec(bp);
+	__myxfs_buf_ioacct_dec(bp);
 
 	atomic_set(&bp->b_lru_ref, 0);
 	if (!(bp->b_state & MYXFS_BSTATE_DISPOSE) &&
@@ -206,7 +206,7 @@ myxfs_buf_free_maps(
 }
 
 static int
-_xfs_buf_alloc(
+_myxfs_buf_alloc(
 	struct myxfs_buftarg	*target,
 	struct myxfs_buf_map	*map,
 	int			nmaps,
@@ -264,7 +264,7 @@ _xfs_buf_alloc(
 	init_waitqueue_head(&bp->b_waiters);
 
 	MYXFS_STATS_INC(bp->b_mount, xb_create);
-	trace_xfs_buf_init(bp, _RET_IP_);
+	trace_myxfs_buf_init(bp, _RET_IP_);
 
 	*bpp = bp;
 	return 0;
@@ -307,7 +307,7 @@ static void
 myxfs_buf_free(
 	struct myxfs_buf		*bp)
 {
-	trace_xfs_buf_free(bp, _RET_IP_);
+	trace_myxfs_buf_free(bp, _RET_IP_);
 
 	ASSERT(list_empty(&bp->b_lru));
 
@@ -412,7 +412,7 @@ myxfs_buf_alloc_pages(
  *	Map buffer into kernel address-space if necessary.
  */
 STATIC int
-_xfs_buf_map_pages(
+_myxfs_buf_map_pages(
 	struct myxfs_buf		*bp,
 	myxfs_buf_flags_t		flags)
 {
@@ -462,7 +462,7 @@ _xfs_buf_map_pages(
  *	Finding and Reading Buffers
  */
 static int
-_xfs_buf_obj_cmp(
+_myxfs_buf_obj_cmp(
 	struct rhashtable_compare_arg	*arg,
 	const void			*obj)
 {
@@ -504,7 +504,7 @@ static const struct rhashtable_params myxfs_buf_hash_params = {
 	.key_offset		= offsetof(struct myxfs_buf, b_rhash_key),
 	.head_offset		= offsetof(struct myxfs_buf, b_rhash_head),
 	.automatic_shrinking	= true,
-	.obj_cmpfn		= _xfs_buf_obj_cmp,
+	.obj_cmpfn		= _myxfs_buf_obj_cmp,
 };
 
 int
@@ -617,7 +617,7 @@ myxfs_buf_lookup(
 		return error;
 	}
 
-	trace_xfs_buf_find(bp, flags, _RET_IP_);
+	trace_myxfs_buf_find(bp, flags, _RET_IP_);
 	*bpp = bp;
 	return 0;
 }
@@ -641,7 +641,7 @@ myxfs_buf_find_insert(
 	struct myxfs_buf		*bp;
 	int			error;
 
-	error = _xfs_buf_alloc(btp, map, nmaps, flags, &new_bp);
+	error = _myxfs_buf_alloc(btp, map, nmaps, flags, &new_bp);
 	if (error)
 		goto out_drop_pag;
 
@@ -772,7 +772,7 @@ myxfs_buf_get_map(
 
 	/* We do not hold a perag reference anymore. */
 	if (!bp->b_addr) {
-		error = _xfs_buf_map_pages(bp, flags);
+		error = _myxfs_buf_map_pages(bp, flags);
 		if (unlikely(error)) {
 			myxfs_warn_ratelimited(btp->bt_mount,
 				"%s: failed to map %u pages", __func__,
@@ -790,7 +790,7 @@ myxfs_buf_get_map(
 		myxfs_buf_ioerror(bp, 0);
 
 	MYXFS_STATS_INC(btp->bt_mount, xb_get);
-	trace_xfs_buf_get(bp, flags, _RET_IP_);
+	trace_myxfs_buf_get(bp, flags, _RET_IP_);
 	*bpp = bp;
 	return 0;
 
@@ -801,7 +801,7 @@ out_put_perag:
 }
 
 int
-_xfs_buf_read(
+_myxfs_buf_read(
 	struct myxfs_buf		*bp,
 	myxfs_buf_flags_t		flags)
 {
@@ -869,13 +869,13 @@ myxfs_buf_read_map(
 	if (error)
 		return error;
 
-	trace_xfs_buf_read(bp, flags, _RET_IP_);
+	trace_myxfs_buf_read(bp, flags, _RET_IP_);
 
 	if (!(bp->b_flags & XBF_DONE)) {
 		/* Initiate the buffer read and wait. */
 		MYXFS_STATS_INC(target->bt_mount, xb_get_read);
 		bp->b_ops = ops;
-		error = _xfs_buf_read(bp, flags);
+		error = _myxfs_buf_read(bp, flags);
 
 		/* Readahead iodone already dropped the buffer, so exit. */
 		if (flags & XBF_ASYNC)
@@ -1011,7 +1011,7 @@ myxfs_buf_get_uncached(
 	*bpp = NULL;
 
 	/* flags might contain irrelevant bits, pass only what we care about */
-	error = _xfs_buf_alloc(target, &map, 1, flags & XBF_NO_IOACCT, &bp);
+	error = _myxfs_buf_alloc(target, &map, 1, flags & XBF_NO_IOACCT, &bp);
 	if (error)
 		return error;
 
@@ -1022,14 +1022,14 @@ myxfs_buf_get_uncached(
 	if (error)
 		goto fail_free_buf;
 
-	error = _xfs_buf_map_pages(bp, 0);
+	error = _myxfs_buf_map_pages(bp, 0);
 	if (unlikely(error)) {
 		myxfs_warn(target->bt_mount,
 			"%s: failed to map pages", __func__);
 		goto fail_free_buf;
 	}
 
-	trace_xfs_buf_get_uncached(bp, _RET_IP_);
+	trace_myxfs_buf_get_uncached(bp, _RET_IP_);
 	*bpp = bp;
 	return 0;
 
@@ -1047,7 +1047,7 @@ void
 myxfs_buf_hold(
 	struct myxfs_buf		*bp)
 {
-	trace_xfs_buf_hold(bp, _RET_IP_);
+	trace_myxfs_buf_hold(bp, _RET_IP_);
 
 	spin_lock(&bp->b_lock);
 	bp->b_hold++;
@@ -1065,7 +1065,7 @@ myxfs_buf_rele_uncached(
 		spin_unlock(&bp->b_lock);
 		return;
 	}
-	__xfs_buf_ioacct_dec(bp);
+	__myxfs_buf_ioacct_dec(bp);
 	spin_unlock(&bp->b_lock);
 	myxfs_buf_free(bp);
 }
@@ -1079,7 +1079,7 @@ myxfs_buf_rele_cached(
 	struct myxfs_buf_cache	*bch = myxfs_buftarg_buf_cache(btp, pag);
 	bool			freebuf = false;
 
-	trace_xfs_buf_rele(bp, _RET_IP_);
+	trace_myxfs_buf_rele(bp, _RET_IP_);
 
 	spin_lock(&bp->b_lock);
 	ASSERT(bp->b_hold >= 1);
@@ -1091,12 +1091,12 @@ myxfs_buf_rele_cached(
 		 * ensures the decrement occurs only once per-buf.
 		 */
 		if (--bp->b_hold == 1 && !list_empty(&bp->b_lru))
-			__xfs_buf_ioacct_dec(bp);
+			__myxfs_buf_ioacct_dec(bp);
 		goto out_unlock;
 	}
 
 	/* we are asked to drop the last reference */
-	__xfs_buf_ioacct_dec(bp);
+	__myxfs_buf_ioacct_dec(bp);
 	if (!(bp->b_flags & XBF_STALE) && atomic_read(&bp->b_lru_ref)) {
 		/*
 		 * If the buffer is added to the LRU, keep the reference to the
@@ -1143,7 +1143,7 @@ void
 myxfs_buf_rele(
 	struct myxfs_buf		*bp)
 {
-	trace_xfs_buf_rele(bp, _RET_IP_);
+	trace_myxfs_buf_rele(bp, _RET_IP_);
 	if (myxfs_buf_is_uncached(bp))
 		myxfs_buf_rele_uncached(bp);
 	else
@@ -1158,7 +1158,7 @@ myxfs_buf_rele(
  *	pinned, we know that the log has not been pushed to disk and hence it
  *	will still be locked.  Rather than continuing to have trylock attempts
  *	fail until someone else pushes the log, push it ourselves before
- *	returning.  This means that the xfsaild will not get stuck trying
+ *	returning.  This means that the myxfsaild will not get stuck trying
  *	to push on stale inode buffers.
  */
 int
@@ -1169,9 +1169,9 @@ myxfs_buf_trylock(
 
 	locked = down_trylock(&bp->b_sema) == 0;
 	if (locked)
-		trace_xfs_buf_trylock(bp, _RET_IP_);
+		trace_myxfs_buf_trylock(bp, _RET_IP_);
 	else
-		trace_xfs_buf_trylock_fail(bp, _RET_IP_);
+		trace_myxfs_buf_trylock_fail(bp, _RET_IP_);
 	return locked;
 }
 
@@ -1188,13 +1188,13 @@ void
 myxfs_buf_lock(
 	struct myxfs_buf		*bp)
 {
-	trace_xfs_buf_lock(bp, _RET_IP_);
+	trace_myxfs_buf_lock(bp, _RET_IP_);
 
 	if (atomic_read(&bp->b_pin_count) && (bp->b_flags & XBF_STALE))
 		myxfs_log_force(bp->b_mount, 0);
 	down(&bp->b_sema);
 
-	trace_xfs_buf_lock_done(bp, _RET_IP_);
+	trace_myxfs_buf_lock_done(bp, _RET_IP_);
 }
 
 void
@@ -1204,7 +1204,7 @@ myxfs_buf_unlock(
 	ASSERT(myxfs_buf_islocked(bp));
 
 	up(&bp->b_sema);
-	trace_xfs_buf_unlock(bp, _RET_IP_);
+	trace_myxfs_buf_unlock(bp, _RET_IP_);
 }
 
 STATIC void
@@ -1315,7 +1315,7 @@ myxfs_buf_ioend_handle_error(
 	if (!(bp->b_flags & XBF_ASYNC))
 		goto out_stale;
 
-	trace_xfs_buf_iodone_async(bp, _RET_IP_);
+	trace_myxfs_buf_iodone_async(bp, _RET_IP_);
 
 	cfg = myxfs_error_get_cfg(mp, MYXFS_ERR_METADATA, bp->b_error);
 	if (bp->b_last_error != bp->b_error ||
@@ -1356,7 +1356,7 @@ out_stale:
 	myxfs_buf_stale(bp);
 	bp->b_flags |= XBF_DONE;
 	bp->b_flags &= ~XBF_WRITE;
-	trace_xfs_buf_error_relse(bp, _RET_IP_);
+	trace_myxfs_buf_error_relse(bp, _RET_IP_);
 	return false;
 }
 
@@ -1364,7 +1364,7 @@ static void
 myxfs_buf_ioend(
 	struct myxfs_buf	*bp)
 {
-	trace_xfs_buf_iodone(bp, _RET_IP_);
+	trace_myxfs_buf_iodone(bp, _RET_IP_);
 
 	/*
 	 * Pull in IO completion errors now. We are guaranteed to be running
@@ -1435,14 +1435,14 @@ myxfs_buf_ioend_async(
 }
 
 void
-__xfs_buf_ioerror(
+__myxfs_buf_ioerror(
 	struct myxfs_buf		*bp,
 	int			error,
 	myxfs_failaddr_t		failaddr)
 {
 	ASSERT(error <= 0 && error >= -1000);
 	bp->b_error = error;
-	trace_xfs_buf_ioerror(bp, error, failaddr);
+	trace_myxfs_buf_ioerror(bp, error, failaddr);
 }
 
 void
@@ -1450,7 +1450,7 @@ myxfs_buf_ioerror_alert(
 	struct myxfs_buf		*bp,
 	myxfs_failaddr_t		func)
 {
-	myxfs_buf_alert_ratelimited(bp, "XFS: metadata IO error",
+	myxfs_buf_alert_ratelimited(bp, "MYXFS: metadata IO error",
 		"metadata I/O error in \"%pS\" at daddr 0x%llx len %d error %d",
 				  func, (uint64_t)myxfs_buf_daddr(bp),
 				  bp->b_length, -bp->b_error);
@@ -1598,7 +1598,7 @@ next_chunk:
 }
 
 STATIC void
-_xfs_buf_ioapply(
+_myxfs_buf_ioapply(
 	struct myxfs_buf	*bp)
 {
 	struct blk_plug	plug;
@@ -1661,7 +1661,7 @@ _xfs_buf_ioapply(
 	/*
 	 * Walk all the vectors issuing IO on them. Set up the initial offset
 	 * into the buffer and the desired IO size before we start -
-	 * _xfs_buf_ioapply_vec() will modify them appropriately for each
+	 * _myxfs_buf_ioapply_vec() will modify them appropriately for each
 	 * subsequent call.
 	 */
 	offset = bp->b_offset;
@@ -1686,9 +1686,9 @@ myxfs_buf_iowait(
 {
 	ASSERT(!(bp->b_flags & XBF_ASYNC));
 
-	trace_xfs_buf_iowait(bp, _RET_IP_);
+	trace_myxfs_buf_iowait(bp, _RET_IP_);
 	wait_for_completion(&bp->b_iowait);
-	trace_xfs_buf_iowait_done(bp, _RET_IP_);
+	trace_myxfs_buf_iowait_done(bp, _RET_IP_);
 
 	return bp->b_error;
 }
@@ -1700,13 +1700,13 @@ myxfs_buf_iowait(
  * holds an additional reference itself.
  */
 static int
-__xfs_buf_submit(
+__myxfs_buf_submit(
 	struct myxfs_buf	*bp,
 	bool		wait)
 {
 	int		error = 0;
 
-	trace_xfs_buf_submit(bp, _RET_IP_);
+	trace_myxfs_buf_submit(bp, _RET_IP_);
 
 	ASSERT(!(bp->b_flags & _XBF_DELWRI_Q));
 
@@ -1752,10 +1752,10 @@ __xfs_buf_submit(
 	atomic_set(&bp->b_io_remaining, 1);
 	if (bp->b_flags & XBF_ASYNC)
 		myxfs_buf_ioacct_inc(bp);
-	_xfs_buf_ioapply(bp);
+	_myxfs_buf_ioapply(bp);
 
 	/*
-	 * If _xfs_buf_ioapply failed, we can get back here with only the IO
+	 * If _myxfs_buf_ioapply failed, we can get back here with only the IO
 	 * reference we took above. If we drop it to zero, run completion so
 	 * that we don't return to the caller with completion still pending.
 	 */
@@ -1831,7 +1831,7 @@ myxfs_buf_zero(
  * releasing the buffer or fixing it.
  */
 void
-__xfs_buf_mark_corrupt(
+__myxfs_buf_mark_corrupt(
 	struct myxfs_buf		*bp,
 	myxfs_failaddr_t		fa)
 {
@@ -1866,7 +1866,7 @@ myxfs_buftarg_drain_rele(
 	if (bp->b_hold > 1) {
 		/* need to wait, so skip it this pass */
 		spin_unlock(&bp->b_lock);
-		trace_xfs_buf_drain_buftarg(bp, _RET_IP_);
+		trace_myxfs_buf_drain_buftarg(bp, _RET_IP_);
 		return LRU_SKIP;
 	}
 
@@ -1927,7 +1927,7 @@ myxfs_buftarg_drain(
 			if (bp->b_flags & XBF_WRITE_FAIL) {
 				write_fail = true;
 				myxfs_buf_alert_ratelimited(bp,
-					"XFS: Corruption Alert",
+					"MYXFS: Corruption Alert",
 "Corruption Alert: Buffer at daddr 0x%llx had permanent write failures!",
 					(long long)myxfs_buf_daddr(bp));
 			}
@@ -2185,11 +2185,11 @@ myxfs_buf_delwri_queue(
 	 * case.
 	 */
 	if (bp->b_flags & _XBF_DELWRI_Q) {
-		trace_xfs_buf_delwri_queued(bp, _RET_IP_);
+		trace_myxfs_buf_delwri_queued(bp, _RET_IP_);
 		return false;
 	}
 
-	trace_xfs_buf_delwri_queue(bp, _RET_IP_);
+	trace_myxfs_buf_delwri_queue(bp, _RET_IP_);
 
 	/*
 	 * If a buffer gets written out synchronously or marked stale while it
@@ -2303,7 +2303,7 @@ myxfs_buf_delwri_submit_buffers(
 			continue;
 		}
 
-		trace_xfs_buf_delwri_split(bp, _RET_IP_);
+		trace_myxfs_buf_delwri_split(bp, _RET_IP_);
 
 		/*
 		 * If we have a wait list, each buffer (and associated delwri
@@ -2320,7 +2320,7 @@ myxfs_buf_delwri_submit_buffers(
 			bp->b_flags |= XBF_ASYNC;
 			myxfs_buf_list_del(bp);
 		}
-		__xfs_buf_submit(bp, false);
+		__myxfs_buf_submit(bp, false);
 	}
 	blk_finish_plug(&plug);
 

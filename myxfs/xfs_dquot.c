@@ -353,7 +353,7 @@ myxfs_dquot_disk_alloc(
 	int			nmaps = 1;
 	int			error;
 
-	trace_xfs_dqalloc(dqp);
+	trace_myxfs_dqalloc(dqp);
 
 	error = myxfs_trans_alloc(mp, &M_RES(mp)->tr_qm_dqalloc,
 			MYXFS_QM_DQALLOC_SPACE_RES(mp), 0, 0, &tp);
@@ -411,7 +411,7 @@ myxfs_dquot_disk_alloc(
 	 * Hold the buffer and join it to the dfops so that we'll still own
 	 * the buffer when we return to the caller.  The buffer disposal on
 	 * error must be paid attention to very carefully, as it has been
-	 * broken since commit efa092f3d4c6 "[XFS] Fixes a bug in the quota
+	 * broken since commit efa092f3d4c6 "[MYXFS] Fixes a bug in the quota
 	 * code when allocating a new dquot record" in 2005, and the later
 	 * conversion to myxfs_defer_ops in commit 310a75a3c6c747 failed to keep
 	 * the buffer locked across the _defer_finish call.  We can now do
@@ -491,7 +491,7 @@ myxfs_dquot_disk_read(
 	if (map.br_startblock == HOLESTARTBLOCK)
 		return -ENOENT;
 
-	trace_xfs_dqtobp_read(dqp);
+	trace_myxfs_dqtobp_read(dqp);
 
 	/*
 	 * store the blkno etc so that we don't have to do the
@@ -712,7 +712,7 @@ myxfs_qm_dqread(
 	int			error;
 
 	dqp = myxfs_dquot_alloc(mp, id, type);
-	trace_xfs_dqread(dqp);
+	trace_myxfs_dqread(dqp);
 
 	/* Try to read the buffer, allocating if necessary. */
 	error = myxfs_dquot_disk_read(mp, dqp, &bp);
@@ -737,7 +737,7 @@ myxfs_qm_dqread(
 	return error;
 
 err:
-	trace_xfs_dqread_fail(dqp);
+	trace_myxfs_dqread_fail(dqp);
 	myxfs_qm_dqdestroy(dqp);
 	*dqpp = NULL;
 	return error;
@@ -820,7 +820,7 @@ restart:
 	if (dqp->q_flags & MYXFS_DQFLAG_FREEING) {
 		myxfs_dqunlock(dqp);
 		mutex_unlock(&qi->qi_tree_lock);
-		trace_xfs_dqget_freeing(dqp);
+		trace_myxfs_dqget_freeing(dqp);
 		delay(1);
 		goto restart;
 	}
@@ -828,7 +828,7 @@ restart:
 	dqp->q_nrefs++;
 	mutex_unlock(&qi->qi_tree_lock);
 
-	trace_xfs_dqget_hit(dqp);
+	trace_myxfs_dqget_hit(dqp);
 	MYXFS_STATS_INC(mp, xs_qm_dqcachehits);
 	return dqp;
 }
@@ -861,7 +861,7 @@ myxfs_qm_dqget_cache_insert(
 	error = radix_tree_insert(tree, id, dqp);
 	if (unlikely(error)) {
 		/* Duplicate found!  Caller must try again. */
-		trace_xfs_dqget_dup(dqp);
+		trace_myxfs_dqget_dup(dqp);
 		goto out_unlock;
 	}
 
@@ -944,7 +944,7 @@ restart:
 		goto restart;
 	}
 
-	trace_xfs_dqget_miss(dqp);
+	trace_myxfs_dqget_miss(dqp);
 	*O_dqpp = dqp;
 	return 0;
 }
@@ -1071,7 +1071,7 @@ restart:
 
 dqret:
 	myxfs_assert_ilocked(ip, MYXFS_ILOCK_EXCL);
-	trace_xfs_dqget_miss(dqp);
+	trace_myxfs_dqget_miss(dqp);
 	*O_dqpp = dqp;
 	return 0;
 }
@@ -1122,11 +1122,11 @@ myxfs_qm_dqput(
 	ASSERT(dqp->q_nrefs > 0);
 	ASSERT(MYXFS_DQ_IS_LOCKED(dqp));
 
-	trace_xfs_dqput(dqp);
+	trace_myxfs_dqput(dqp);
 
 	if (--dqp->q_nrefs == 0) {
 		struct myxfs_quotainfo	*qi = dqp->q_mount->m_quotainfo;
-		trace_xfs_dqput_free(dqp);
+		trace_myxfs_dqput_free(dqp);
 
 		if (list_lru_add_obj(&qi->qi_lru, &dqp->q_lru))
 			MYXFS_STATS_INC(dqp->q_mount, xs_qm_dquot_unused);
@@ -1145,7 +1145,7 @@ myxfs_qm_dqrele(
 	if (!dqp)
 		return;
 
-	trace_xfs_dqrele(dqp);
+	trace_myxfs_dqrele(dqp);
 
 	myxfs_dqlock(dqp);
 	/*
@@ -1413,7 +1413,7 @@ myxfs_qm_dqflush(
 	ASSERT(!completion_done(&dqp->q_flush));
 	ASSERT(atomic_read(&dqp->q_pincount) == 0);
 
-	trace_xfs_dqflush(dqp);
+	trace_myxfs_dqflush(dqp);
 	fa = myxfs_qm_dqflush_check(dqp);
 	if (fa) {
 		myxfs_alert(mp, "corrupt dquot ID 0x%x in memory at %pS",
@@ -1469,11 +1469,11 @@ myxfs_qm_dqflush(
 	 * get stuck waiting in the write for too long.
 	 */
 	if (myxfs_buf_ispinned(bp)) {
-		trace_xfs_dqflush_force(dqp);
+		trace_myxfs_dqflush_force(dqp);
 		myxfs_log_force(mp, 0);
 	}
 
-	trace_xfs_dqflush_done(dqp);
+	trace_myxfs_dqflush_done(dqp);
 	return 0;
 
 out_abort:

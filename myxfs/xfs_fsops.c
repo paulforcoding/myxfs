@@ -512,7 +512,7 @@ myxfs_do_force_shutdown(
 		why = "Metadata I/O Error";
 	}
 
-	trace_xfs_force_shutdown(mp, tag, flags, fname, lnnum);
+	trace_myxfs_force_shutdown(mp, tag, flags, fname, lnnum);
 
 	myxfs_alert_tag(mp, tag,
 "%s (0x%x) detected at %pS (%s:%d).  Shutting down filesystem.",

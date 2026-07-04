@@ -109,7 +109,7 @@ myxfs_inode_alloc(
 	ASSERT(atomic_read(&ip->i_pincount) == 0);
 	ASSERT(ip->i_ino == 0);
 
-	/* initialise the xfs inode */
+	/* initialise the myxfs inode */
 	ip->i_ino = ino;
 	ip->i_mount = mp;
 	memset(&ip->i_imap, 0, sizeof(struct myxfs_imap));
@@ -165,7 +165,7 @@ myxfs_inode_free_callback(
 }
 
 static void
-__xfs_inode_free(
+__myxfs_inode_free(
 	struct myxfs_inode	*ip)
 {
 	/* asserts to verify all state is correct here */
@@ -193,7 +193,7 @@ myxfs_inode_free(
 	ip->i_ino = 0;
 	spin_unlock(&ip->i_flags_lock);
 
-	__xfs_inode_free(ip);
+	__myxfs_inode_free(ip);
 }
 
 /*
@@ -266,7 +266,7 @@ myxfs_perag_set_inode_tag(
 		break;
 	}
 
-	trace_xfs_perag_set_inode_tag(pag, _RET_IP_);
+	trace_myxfs_perag_set_inode_tag(pag, _RET_IP_);
 }
 
 /* Clear a tag on both the AG incore inode tree and the AG radix tree. */
@@ -295,7 +295,7 @@ myxfs_perag_clear_inode_tag(
 
 	/* clear the tag from the pag xarray */
 	myxfs_group_clear_mark(pag_group(pag), ici_tag_to_mark(tag));
-	trace_xfs_perag_clear_inode_tag(pag, _RET_IP_);
+	trace_myxfs_perag_clear_inode_tag(pag, _RET_IP_);
 }
 
 /*
@@ -359,7 +359,7 @@ myxfs_iget_recycle(
 	struct inode		*inode = VFS_I(ip);
 	int			error;
 
-	trace_xfs_iget_recycle(ip);
+	trace_myxfs_iget_recycle(ip);
 
 	if (!myxfs_ilock_nowait(ip, MYXFS_ILOCK_EXCL))
 		return -EAGAIN;
@@ -390,7 +390,7 @@ myxfs_iget_recycle(
 		spin_unlock(&ip->i_flags_lock);
 		rcu_read_unlock();
 
-		trace_xfs_iget_recycle_fail(ip);
+		trace_myxfs_iget_recycle_fail(ip);
 		return error;
 	}
 
@@ -585,7 +585,7 @@ myxfs_iget_cache_hit(
 		/* We've got a live one. */
 		spin_unlock(&ip->i_flags_lock);
 		rcu_read_unlock();
-		trace_xfs_iget_hit(ip);
+		trace_myxfs_iget_hit(ip);
 	}
 
 	if (lock_flags != 0)
@@ -598,7 +598,7 @@ myxfs_iget_cache_hit(
 	return 0;
 
 out_skip:
-	trace_xfs_iget_skip(ip);
+	trace_myxfs_iget_skip(ip);
 	MYXFS_STATS_INC(mp, xs_ig_frecycle);
 	error = -EAGAIN;
 out_error:
@@ -672,7 +672,7 @@ myxfs_iget_cache_miss(
 			goto out_destroy;
 	}
 
-	trace_xfs_iget_miss(ip);
+	trace_myxfs_iget_miss(ip);
 
 	/*
 	 * Check the inode free state is valid. This also detects lookup
@@ -922,8 +922,8 @@ myxfs_reclaim_igrab(
 	ASSERT(rcu_read_lock_held());
 
 	spin_lock(&ip->i_flags_lock);
-	if (!__xfs_iflags_test(ip, MYXFS_IRECLAIMABLE) ||
-	    __xfs_iflags_test(ip, MYXFS_IRECLAIM)) {
+	if (!__myxfs_iflags_test(ip, MYXFS_IRECLAIMABLE) ||
+	    __myxfs_iflags_test(ip, MYXFS_IRECLAIM)) {
 		/* not a reclaim candidate. */
 		spin_unlock(&ip->i_flags_lock);
 		return false;
@@ -936,7 +936,7 @@ myxfs_reclaim_igrab(
 		return false;
 	}
 
-	__xfs_iflags_set(ip, MYXFS_IRECLAIM);
+	__myxfs_iflags_set(ip, MYXFS_IRECLAIM);
 	spin_unlock(&ip->i_flags_lock);
 	return true;
 }
@@ -992,7 +992,7 @@ myxfs_reclaim_inode(
 
 	myxfs_iflags_clear(ip, MYXFS_IFLUSHING);
 reclaim:
-	trace_xfs_inode_reclaiming(ip);
+	trace_myxfs_inode_reclaiming(ip);
 
 	/*
 	 * Because we use RCU freeing we need to ensure the inode always appears
@@ -1042,7 +1042,7 @@ reclaim:
 	myxfs_iunlock(ip, MYXFS_ILOCK_EXCL);
 	ASSERT(myxfs_inode_clean(ip));
 
-	__xfs_inode_free(ip);
+	__myxfs_inode_free(ip);
 	return;
 
 out_clear_flush:
@@ -1121,7 +1121,7 @@ myxfs_reclaim_inodes_count(
 
 	rcu_read_lock();
 	xas_for_each_marked(&xas, pag, ULONG_MAX, MYXFS_PERAG_RECLAIM_MARK) {
-		trace_xfs_reclaim_inodes_count(pag, _THIS_IP_);
+		trace_myxfs_reclaim_inodes_count(pag, _THIS_IP_);
 		reclaimable += pag->pag_ici_reclaimable;
 	}
 	rcu_read_unlock();
@@ -1258,7 +1258,7 @@ myxfs_inode_free_eofblocks(
 		return myxfs_free_eofblocks(ip);
 
 	/* inode could be preallocated */
-	trace_xfs_inode_free_eofblocks_invalid(ip);
+	trace_myxfs_inode_free_eofblocks_invalid(ip);
 	myxfs_inode_clear_eofblocks_tag(ip);
 	return 0;
 }
@@ -1297,7 +1297,7 @@ void
 myxfs_inode_set_eofblocks_tag(
 	myxfs_inode_t	*ip)
 {
-	trace_xfs_inode_set_eofblocks_tag(ip);
+	trace_myxfs_inode_set_eofblocks_tag(ip);
 	return myxfs_blockgc_set_iflag(ip, MYXFS_IEOFBLOCKS);
 }
 
@@ -1334,7 +1334,7 @@ void
 myxfs_inode_clear_eofblocks_tag(
 	myxfs_inode_t	*ip)
 {
-	trace_xfs_inode_clear_eofblocks_tag(ip);
+	trace_myxfs_inode_clear_eofblocks_tag(ip);
 	return myxfs_blockgc_clear_iflag(ip, MYXFS_IEOFBLOCKS);
 }
 
@@ -1355,7 +1355,7 @@ myxfs_prep_free_cowblocks(
 	 * possible the inode was fully unshared since it was originally tagged.
 	 */
 	if (!myxfs_inode_has_cow_data(ip)) {
-		trace_xfs_inode_free_cowblocks_invalid(ip);
+		trace_myxfs_inode_free_cowblocks_invalid(ip);
 		myxfs_inode_clear_cowblocks_tag(ip);
 		return false;
 	}
@@ -1443,7 +1443,7 @@ void
 myxfs_inode_set_cowblocks_tag(
 	myxfs_inode_t	*ip)
 {
-	trace_xfs_inode_set_cowblocks_tag(ip);
+	trace_myxfs_inode_set_cowblocks_tag(ip);
 	return myxfs_blockgc_set_iflag(ip, MYXFS_ICOWBLOCKS);
 }
 
@@ -1451,7 +1451,7 @@ void
 myxfs_inode_clear_cowblocks_tag(
 	myxfs_inode_t	*ip)
 {
-	trace_xfs_inode_clear_cowblocks_tag(ip);
+	trace_myxfs_inode_clear_cowblocks_tag(ip);
 	return myxfs_blockgc_clear_iflag(ip, MYXFS_ICOWBLOCKS);
 }
 
@@ -1467,7 +1467,7 @@ myxfs_blockgc_stop(
 
 	while ((pag = myxfs_perag_next(mp, pag)))
 		cancel_delayed_work_sync(&pag->pag_blockgc_work);
-	trace_xfs_blockgc_stop(mp, __return_address);
+	trace_myxfs_blockgc_stop(mp, __return_address);
 }
 
 /* Enable post-EOF and CoW block auto-reclamation. */
@@ -1480,7 +1480,7 @@ myxfs_blockgc_start(
 	if (myxfs_set_blockgc_enabled(mp))
 		return;
 
-	trace_xfs_blockgc_start(mp, __return_address);
+	trace_myxfs_blockgc_start(mp, __return_address);
 	while ((pag = myxfs_perag_grab_next_tag(mp, pag, MYXFS_ICI_BLOCKGC_TAG)))
 		myxfs_blockgc_queue(pag);
 }
@@ -1560,7 +1560,7 @@ myxfs_blockgc_worker(
 	struct myxfs_mount	*mp = pag_mount(pag);
 	int			error;
 
-	trace_xfs_blockgc_worker(mp, __return_address);
+	trace_myxfs_blockgc_worker(mp, __return_address);
 
 	error = myxfs_icwalk_ag(pag, MYXFS_ICWALK_BLOCKGC, NULL);
 	if (error)
@@ -1580,7 +1580,7 @@ myxfs_blockgc_free_space(
 {
 	int			error;
 
-	trace_xfs_blockgc_free_space(mp, icw, _RET_IP_);
+	trace_myxfs_blockgc_free_space(mp, icw, _RET_IP_);
 
 	error = myxfs_icwalk(mp, MYXFS_ICWALK_BLOCKGC, icw);
 	if (error)
@@ -1599,7 +1599,7 @@ myxfs_blockgc_flush_all(
 {
 	struct myxfs_perag	*pag = NULL;
 
-	trace_xfs_blockgc_flush_all(mp, __return_address);
+	trace_myxfs_blockgc_flush_all(mp, __return_address);
 
 	/*
 	 * For each blockgc worker, move its queue time up to now.  If it wasn't
@@ -1680,7 +1680,7 @@ myxfs_blockgc_free_quota(
 			myxfs_inode_dquot(ip, MYXFS_DQTYPE_PROJ), iwalk_flags);
 }
 
-/* XFS Inode Cache Walking Code */
+/* MYXFS Inode Cache Walking Code */
 
 /*
  * The inode lookup is done in batches to keep the amount of lock traffic and
@@ -1916,7 +1916,7 @@ myxfs_inodegc_set_reclaimable(
 	spin_lock(&pag->pag_ici_lock);
 	spin_lock(&ip->i_flags_lock);
 
-	trace_xfs_inode_set_reclaimable(ip);
+	trace_myxfs_inode_set_reclaimable(ip);
 	ip->i_flags &= ~(MYXFS_NEED_INACTIVE | MYXFS_INACTIVATING);
 	ip->i_flags |= MYXFS_IRECLAIMABLE;
 	myxfs_perag_set_inode_tag(pag, MYXFS_INO_TO_AGINO(mp, ip->i_ino),
@@ -1938,7 +1938,7 @@ myxfs_inodegc_inactivate(
 {
 	int			error;
 
-	trace_xfs_inode_inactivating(ip);
+	trace_myxfs_inode_inactivating(ip);
 	error = myxfs_inactive(ip);
 	myxfs_inodegc_set_reclaimable(ip);
 	return error;
@@ -1978,7 +1978,7 @@ myxfs_inodegc_worker(
 	nofs_flag = memalloc_nofs_save();
 
 	ip = llist_entry(node, struct myxfs_inode, i_gclist);
-	trace_xfs_inodegc_worker(mp, READ_ONCE(gc->shrinker_hits));
+	trace_myxfs_inodegc_worker(mp, READ_ONCE(gc->shrinker_hits));
 
 	WRITE_ONCE(gc->shrinker_hits, 0);
 	llist_for_each_entry_safe(ip, n, node, i_gclist) {
@@ -2003,7 +2003,7 @@ myxfs_inodegc_push(
 {
 	if (!myxfs_is_inodegc_enabled(mp))
 		return;
-	trace_xfs_inodegc_push(mp, __return_address);
+	trace_myxfs_inodegc_push(mp, __return_address);
 	myxfs_inodegc_queue_all(mp);
 }
 
@@ -2016,7 +2016,7 @@ myxfs_inodegc_flush(
 	struct myxfs_mount	*mp)
 {
 	myxfs_inodegc_push(mp);
-	trace_xfs_inodegc_flush(mp, __return_address);
+	trace_myxfs_inodegc_flush(mp, __return_address);
 	return myxfs_inodegc_wait_all(mp);
 }
 
@@ -2050,7 +2050,7 @@ myxfs_inodegc_stop(
 		rerun = myxfs_inodegc_queue_all(mp);
 	} while (rerun);
 
-	trace_xfs_inodegc_stop(mp, __return_address);
+	trace_myxfs_inodegc_stop(mp, __return_address);
 }
 
 /*
@@ -2065,7 +2065,7 @@ myxfs_inodegc_start(
 	if (myxfs_set_inodegc_enabled(mp))
 		return;
 
-	trace_xfs_inodegc_start(mp, __return_address);
+	trace_myxfs_inodegc_start(mp, __return_address);
 	myxfs_inodegc_queue_all(mp);
 }
 
@@ -2164,7 +2164,7 @@ myxfs_inodegc_want_flush_work(
 
 /*
  * Queue a background inactivation worker if there are inodes that need to be
- * inactivated and higher level xfs code hasn't disabled the background
+ * inactivated and higher level myxfs code hasn't disabled the background
  * workers.
  */
 static void
@@ -2178,7 +2178,7 @@ myxfs_inodegc_queue(
 	unsigned int		cpu_nr;
 	unsigned long		queue_delay = 1;
 
-	trace_xfs_inode_set_need_inactive(ip);
+	trace_myxfs_inode_set_need_inactive(ip);
 	spin_lock(&ip->i_flags_lock);
 	ip->i_flags |= MYXFS_NEED_INACTIVE;
 	spin_unlock(&ip->i_flags_lock);
@@ -2211,13 +2211,13 @@ myxfs_inodegc_queue(
 	if (myxfs_inodegc_want_queue_work(ip, items))
 		queue_delay = 0;
 
-	trace_xfs_inodegc_queue(mp, __return_address);
+	trace_myxfs_inodegc_queue(mp, __return_address);
 	mod_delayed_work_on(current_cpu(), mp->m_inodegc_wq, &gc->work,
 			queue_delay);
 	put_cpu();
 
 	if (myxfs_inodegc_want_flush_work(ip, items, shrinker_hits)) {
-		trace_xfs_inodegc_throttle(mp, __return_address);
+		trace_myxfs_inodegc_throttle(mp, __return_address);
 		flush_delayed_work(&gc->work);
 	}
 }
@@ -2304,7 +2304,7 @@ myxfs_inodegc_shrinker_scan(
 	if (!myxfs_is_inodegc_enabled(mp))
 		return SHRINK_STOP;
 
-	trace_xfs_inodegc_shrinker_scan(mp, sc, __return_address);
+	trace_myxfs_inodegc_shrinker_scan(mp, sc, __return_address);
 
 	for_each_cpu(cpu, &mp->m_inodegc_cpumask) {
 		gc = per_cpu_ptr(mp->m_inodegc, cpu);

@@ -308,7 +308,7 @@ myxfs_qm_dqattach_one(
 	 */
 	dqp = *IO_idqpp;
 	if (dqp) {
-		trace_xfs_dqattach_found(dqp);
+		trace_myxfs_dqattach_found(dqp);
 		return 0;
 	}
 
@@ -322,7 +322,7 @@ myxfs_qm_dqattach_one(
 	if (error)
 		return error;
 
-	trace_xfs_dqattach_get(dqp);
+	trace_myxfs_dqattach_get(dqp);
 
 	/*
 	 * dqget may have dropped and re-acquired the ilock, but it guarantees
@@ -432,7 +432,7 @@ myxfs_qm_dqdetach(
 	if (!(ip->i_udquot || ip->i_gdquot || ip->i_pdquot))
 		return;
 
-	trace_xfs_dquot_dqdetach(ip);
+	trace_myxfs_dquot_dqdetach(ip);
 
 	ASSERT(!myxfs_is_quota_inode(&ip->i_mount->m_sb, ip->i_ino));
 	if (ip->i_udquot) {
@@ -496,7 +496,7 @@ myxfs_qm_dquot_isolate(
 		myxfs_dqunlock(dqp);
 		MYXFS_STATS_INC(dqp->q_mount, xs_qm_dqwants);
 
-		trace_xfs_dqreclaim_want(dqp);
+		trace_myxfs_dqreclaim_want(dqp);
 		list_lru_isolate(lru, &dqp->q_lru);
 		MYXFS_STATS_DEC(dqp->q_mount, xs_qm_dquot_unused);
 		return LRU_REMOVED;
@@ -523,14 +523,14 @@ myxfs_qm_dquot_isolate(
 	ASSERT(dqp->q_nrefs == 0);
 	list_lru_isolate_move(lru, &dqp->q_lru, &isol->dispose);
 	MYXFS_STATS_DEC(dqp->q_mount, xs_qm_dquot_unused);
-	trace_xfs_dqreclaim_done(dqp);
+	trace_myxfs_dqreclaim_done(dqp);
 	MYXFS_STATS_INC(dqp->q_mount, xs_qm_dqreclaims);
 	return LRU_REMOVED;
 
 out_miss_unlock:
 	myxfs_dqunlock(dqp);
 out_miss_busy:
-	trace_xfs_dqreclaim_busy(dqp);
+	trace_myxfs_dqreclaim_busy(dqp);
 	MYXFS_STATS_INC(dqp->q_mount, xs_qm_dqreclaim_misses);
 	return ret;
 }
@@ -859,7 +859,7 @@ myxfs_qm_init_quotainfo(
 		qinf->qi_expiry_min = MYXFS_DQ_LEGACY_EXPIRY_MIN;
 		qinf->qi_expiry_max = MYXFS_DQ_LEGACY_EXPIRY_MAX;
 	}
-	trace_xfs_quota_expiry_range(mp, qinf->qi_expiry_min,
+	trace_myxfs_quota_expiry_range(mp, qinf->qi_expiry_min,
 			qinf->qi_expiry_max);
 
 	mp->m_qflags |= (mp->m_sb.sb_qflags & MYXFS_ALL_QUOTA_CHKD);
@@ -1067,7 +1067,7 @@ myxfs_qm_reset_dqcounts(
 	struct myxfs_dqblk	*dqb;
 	int			j;
 
-	trace_xfs_reset_dqcounts(bp, _RET_IP_);
+	trace_myxfs_reset_dqcounts(bp, _RET_IP_);
 
 	/*
 	 * Reset all counters and timers. They'll be
@@ -1322,7 +1322,7 @@ myxfs_qm_quotacheck_dqadjust(
 	if (error)
 		return error;
 
-	trace_xfs_dqadjust(dqp);
+	trace_myxfs_dqadjust(dqp);
 
 	/*
 	 * Adjust the inode count and the block count to reflect this inode's
@@ -2003,7 +2003,7 @@ myxfs_qm_vop_dqalloc(
 			pq = myxfs_qm_dqhold(ip->i_pdquot);
 		}
 	}
-	trace_xfs_dquot_dqalloc(ip);
+	trace_myxfs_dquot_dqalloc(ip);
 
 	myxfs_iunlock(ip, lockflags);
 	if (O_udqpp)

@@ -3,8 +3,8 @@
  * Copyright (c) 2020-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_FINDPARENT_H__
-#define __XFS_SCRUB_FINDPARENT_H__
+#ifndef __MYXFS_SCRUB_FINDPARENT_H__
+#define __MYXFS_SCRUB_FINDPARENT_H__
 
 struct xrep_parent_scan_info {
 	struct myxfs_scrub	*sc;
@@ -53,4 +53,4 @@ int xrep_findparent_confirm(struct myxfs_scrub *sc, myxfs_ino_t *parent_ino);
 myxfs_ino_t xrep_findparent_self_reference(struct myxfs_scrub *sc);
 myxfs_ino_t xrep_findparent_from_dcache(struct myxfs_scrub *sc);
 
-#endif /* __XFS_SCRUB_FINDPARENT_H__ */
+#endif /* __MYXFS_SCRUB_FINDPARENT_H__ */

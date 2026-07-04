@@ -154,7 +154,7 @@ myxfs_iformat_extents(
 			}
 
 			myxfs_iext_insert(ip, &icur, &new, state);
-			trace_xfs_read_extent(ip, &icur, state, _THIS_IP_);
+			trace_myxfs_read_extent(ip, &icur, state, _THIS_IP_);
 			myxfs_iext_next(ifp, &icur);
 		}
 	}
@@ -577,12 +577,12 @@ myxfs_iextents_copy(
 	myxfs_assert_ilocked(ip, MYXFS_ILOCK_EXCL | MYXFS_ILOCK_SHARED);
 	ASSERT(ifp->if_bytes > 0);
 
-	for_each_xfs_iext(ifp, &icur, &rec) {
+	for_each_myxfs_iext(ifp, &icur, &rec) {
 		if (isnullstartblock(rec.br_startblock))
 			continue;
 		ASSERT(myxfs_bmap_validate_extent(ip, whichfork, &rec) == NULL);
 		myxfs_bmbt_disk_set_all(dp, &rec);
-		trace_xfs_write_extent(ip, &icur, state, _RET_IP_);
+		trace_myxfs_write_extent(ip, &icur, state, _RET_IP_);
 		copied += sizeof(struct myxfs_bmbt_rec);
 		dp++;
 	}
@@ -667,7 +667,7 @@ myxfs_iflush_fork(
 		if (iip->ili_fields & MYXFS_ILOG_DEV) {
 			ASSERT(whichfork == MYXFS_DATA_FORK);
 			myxfs_dinode_put_rdev(dip,
-					linux_to_xfs_dev_t(VFS_I(ip)->i_rdev));
+					linux_to_myxfs_dev_t(VFS_I(ip)->i_rdev));
 		}
 		break;
 

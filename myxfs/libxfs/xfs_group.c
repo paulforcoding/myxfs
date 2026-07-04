@@ -39,7 +39,7 @@ myxfs_group_get(
 	rcu_read_lock();
 	xg = xa_load(&mp->m_groups[type].xa, index);
 	if (xg) {
-		trace_xfs_group_get(xg, _RET_IP_);
+		trace_myxfs_group_get(xg, _RET_IP_);
 		ASSERT(atomic_read(&xg->xg_ref) >= 0);
 		atomic_inc(&xg->xg_ref);
 	}
@@ -54,7 +54,7 @@ myxfs_group_hold(
 	ASSERT(atomic_read(&xg->xg_ref) > 0 ||
 	       atomic_read(&xg->xg_active_ref) > 0);
 
-	trace_xfs_group_hold(xg, _RET_IP_);
+	trace_myxfs_group_hold(xg, _RET_IP_);
 	atomic_inc(&xg->xg_ref);
 	return xg;
 }
@@ -63,7 +63,7 @@ void
 myxfs_group_put(
 	struct myxfs_group	*xg)
 {
-	trace_xfs_group_put(xg, _RET_IP_);
+	trace_myxfs_group_put(xg, _RET_IP_);
 
 	ASSERT(atomic_read(&xg->xg_ref) > 0);
 	atomic_dec(&xg->xg_ref);
@@ -80,7 +80,7 @@ myxfs_group_grab(
 	rcu_read_lock();
 	xg = xa_load(&mp->m_groups[type].xa, index);
 	if (xg) {
-		trace_xfs_group_grab(xg, _RET_IP_);
+		trace_myxfs_group_grab(xg, _RET_IP_);
 		if (!atomic_inc_not_zero(&xg->xg_active_ref))
 			xg = NULL;
 	}
@@ -134,7 +134,7 @@ myxfs_group_grab_next_mark(
 	rcu_read_lock();
 	xg = xa_find(&mp->m_groups[type].xa, &index, ULONG_MAX, mark);
 	if (xg) {
-		trace_xfs_group_grab_next_tag(xg, _RET_IP_);
+		trace_myxfs_group_grab_next_tag(xg, _RET_IP_);
 		if (!atomic_inc_not_zero(&xg->xg_active_ref))
 			xg = NULL;
 	}
@@ -146,7 +146,7 @@ void
 myxfs_group_rele(
 	struct myxfs_group	*xg)
 {
-	trace_xfs_group_rele(xg, _RET_IP_);
+	trace_myxfs_group_rele(xg, _RET_IP_);
 	atomic_dec(&xg->xg_active_ref);
 }
 

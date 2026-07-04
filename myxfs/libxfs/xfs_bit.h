@@ -3,11 +3,11 @@
  * Copyright (c) 2000,2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_BIT_H__
-#define	__XFS_BIT_H__
+#ifndef __MYXFS_BIT_H__
+#define	__MYXFS_BIT_H__
 
 /*
- * XFS bit manipulation routines.
+ * MYXFS bit manipulation routines.
  */
 
 /*
@@ -72,4 +72,4 @@ extern int myxfs_contig_bits(uint *map, uint size, uint start_bit);
 /* Find next set bit in map */
 extern int myxfs_next_bit(uint *map, uint size, uint start_bit);
 
-#endif	/* __XFS_BIT_H__ */
+#endif	/* __MYXFS_BIT_H__ */

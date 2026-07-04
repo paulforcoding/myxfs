@@ -62,7 +62,7 @@ myxfs_dir3_block_verify(
 		if (!myxfs_log_check_lsn(mp, be64_to_cpu(hdr3->lsn)))
 			return __this_address;
 	}
-	return __xfs_dir3_data_check(NULL, bp);
+	return __myxfs_dir3_data_check(NULL, bp);
 }
 
 static void
@@ -154,7 +154,7 @@ myxfs_dir3_block_read(
 	/* Check things that we can't do in the verifier. */
 	fa = myxfs_dir3_block_header_check(*bpp, owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(*bpp, fa);
+		__myxfs_buf_mark_corrupt(*bpp, fa);
 		myxfs_trans_brelse(tp, *bpp);
 		*bpp = NULL;
 		myxfs_dirattr_mark_sick(dp, MYXFS_DATA_FORK);
@@ -381,7 +381,7 @@ myxfs_dir2_block_addname(
 	__be16			*tagp;		/* pointer to tag value */
 	myxfs_trans_t		*tp;		/* transaction structure */
 
-	trace_xfs_dir2_block_addname(args);
+	trace_myxfs_dir2_block_addname(args);
 
 	dp = args->dp;
 	tp = args->trans;
@@ -646,7 +646,7 @@ myxfs_dir2_block_lookup(
 	int			ent;		/* entry index */
 	int			error;		/* error return value */
 
-	trace_xfs_dir2_block_lookup(args);
+	trace_myxfs_dir2_block_lookup(args);
 
 	/*
 	 * Get the buffer, look up the entry.
@@ -799,7 +799,7 @@ myxfs_dir2_block_removename(
 	int			size;		/* shortform size */
 	myxfs_trans_t		*tp;		/* transaction pointer */
 
-	trace_xfs_dir2_block_removename(args);
+	trace_myxfs_dir2_block_removename(args);
 
 	/*
 	 * Look up the entry in the block.  Gets the buffer and entry index.
@@ -875,7 +875,7 @@ myxfs_dir2_block_replace(
 	int			ent;		/* leaf entry index */
 	int			error;		/* error return value */
 
-	trace_xfs_dir2_block_replace(args);
+	trace_myxfs_dir2_block_replace(args);
 
 	/*
 	 * Lookup the entry in the directory.  Get buffer and entry index.
@@ -951,7 +951,7 @@ myxfs_dir2_leaf_to_block(
 	myxfs_trans_t		*tp;		/* transaction pointer */
 	struct myxfs_dir3_icleaf_hdr leafhdr;
 
-	trace_xfs_dir2_leaf_to_block(args);
+	trace_myxfs_dir2_leaf_to_block(args);
 
 	dp = args->dp;
 	tp = args->trans;
@@ -1102,7 +1102,7 @@ myxfs_dir2_sf_to_block(
 	__be16			*tagp;		/* end of data entry */
 	struct myxfs_name		name;
 
-	trace_xfs_dir2_sf_to_block(args);
+	trace_myxfs_dir2_sf_to_block(args);
 
 	ASSERT(ifp->if_format == MYXFS_DINODE_FMT_LOCAL);
 	ASSERT(dp->i_disk_size >= offsetof(struct myxfs_dir2_sf_hdr, parent));

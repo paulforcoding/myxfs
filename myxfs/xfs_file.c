@@ -69,7 +69,7 @@ myxfs_dir_fsync(
 {
 	struct myxfs_inode	*ip = MYXFS_I(file->f_mapping->host);
 
-	trace_xfs_dir_fsync(ip);
+	trace_myxfs_dir_fsync(ip);
 	return myxfs_log_force_inode(ip);
 }
 
@@ -128,7 +128,7 @@ myxfs_file_fsync(
 	int			error, err2;
 	int			log_flushed = 0;
 
-	trace_xfs_file_fsync(ip);
+	trace_myxfs_file_fsync(ip);
 
 	error = file_write_and_wait_range(file, start, end);
 	if (error)
@@ -228,7 +228,7 @@ myxfs_file_dio_read(
 	struct myxfs_inode	*ip = MYXFS_I(file_inode(iocb->ki_filp));
 	ssize_t			ret;
 
-	trace_xfs_file_direct_read(iocb, to);
+	trace_myxfs_file_direct_read(iocb, to);
 
 	if (!iov_iter_count(to))
 		return 0; /* skip atime */
@@ -252,7 +252,7 @@ myxfs_file_dax_read(
 	struct myxfs_inode	*ip = MYXFS_I(iocb->ki_filp->f_mapping->host);
 	ssize_t			ret = 0;
 
-	trace_xfs_file_dax_read(iocb, to);
+	trace_myxfs_file_dax_read(iocb, to);
 
 	if (!iov_iter_count(to))
 		return 0; /* skip atime */
@@ -275,7 +275,7 @@ myxfs_file_buffered_read(
 	struct myxfs_inode	*ip = MYXFS_I(file_inode(iocb->ki_filp));
 	ssize_t			ret;
 
-	trace_xfs_file_buffered_read(iocb, to);
+	trace_myxfs_file_buffered_read(iocb, to);
 
 	ret = myxfs_ilock_iocb(iocb, MYXFS_IOLOCK_SHARED);
 	if (ret)
@@ -376,7 +376,7 @@ myxfs_file_write_zero_eof(
 		return 1;
 	}
 
-	trace_xfs_zero_eof(ip, isize, iocb->ki_pos - isize);
+	trace_myxfs_zero_eof(ip, isize, iocb->ki_pos - isize);
 
 	myxfs_ilock(ip, MYXFS_MMAPLOCK_EXCL);
 	error = myxfs_zero_range(ip, isize, iocb->ki_pos - isize, NULL);
@@ -468,7 +468,7 @@ myxfs_dio_write_end_io(
 	loff_t			offset = iocb->ki_pos;
 	unsigned int		nofs_flag;
 
-	trace_xfs_end_io_direct_write(ip, offset, size);
+	trace_myxfs_end_io_direct_write(ip, offset, size);
 
 	if (myxfs_is_shutdown(ip->i_mount))
 		return -EIO;
@@ -575,7 +575,7 @@ myxfs_file_dio_write_aligned(
 		myxfs_ilock_demote(ip, MYXFS_IOLOCK_EXCL);
 		iolock = MYXFS_IOLOCK_SHARED;
 	}
-	trace_xfs_file_direct_write(iocb, from);
+	trace_myxfs_file_direct_write(iocb, from);
 	ret = iomap_dio_rw(iocb, from, &myxfs_direct_write_iomap_ops,
 			   &myxfs_dio_write_ops, 0, 0);
 out_unlock:
@@ -635,7 +635,7 @@ retry_exclusive:
 	 * as we can't unshare a partial block.
 	 */
 	if (myxfs_is_cow_inode(ip)) {
-		trace_xfs_reflink_bounce_dio_write(iocb, from);
+		trace_myxfs_reflink_bounce_dio_write(iocb, from);
 		ret = -ENOTBLK;
 		goto out_unlock;
 	}
@@ -653,7 +653,7 @@ retry_exclusive:
 	if (flags & IOMAP_DIO_FORCE_WAIT)
 		inode_dio_wait(VFS_I(ip));
 
-	trace_xfs_file_direct_write(iocb, from);
+	trace_myxfs_file_direct_write(iocb, from);
 	ret = iomap_dio_rw(iocb, from, &myxfs_direct_write_iomap_ops,
 			   &myxfs_dio_write_ops, flags, 0);
 
@@ -711,7 +711,7 @@ myxfs_file_dax_write(
 
 	pos = iocb->ki_pos;
 
-	trace_xfs_file_dax_write(iocb, from);
+	trace_myxfs_file_dax_write(iocb, from);
 	ret = dax_iomap_rw(iocb, from, &myxfs_dax_write_iomap_ops);
 	if (ret > 0 && iocb->ki_pos > i_size_read(inode)) {
 		i_size_write(inode, iocb->ki_pos);
@@ -753,7 +753,7 @@ write_retry:
 	if (ret)
 		goto out;
 
-	trace_xfs_file_buffered_write(iocb, from);
+	trace_myxfs_file_buffered_write(iocb, from);
 	ret = iomap_file_buffered_write(iocb, from,
 			&myxfs_buffered_write_iomap_ops);
 
@@ -962,7 +962,7 @@ myxfs_falloc_zero_range(
 	loff_t			new_size = 0;
 	int			error;
 
-	trace_xfs_zero_file_space(MYXFS_I(inode));
+	trace_myxfs_zero_file_space(MYXFS_I(inode));
 
 	error = myxfs_falloc_newsize(file, mode, offset, len, &new_size);
 	if (error)
@@ -1163,7 +1163,7 @@ myxfs_file_remap_range(
 	if (ret || len == 0)
 		return ret;
 
-	trace_xfs_reflink_remap_range(src, pos_in, len, dest, pos_out);
+	trace_myxfs_reflink_remap_range(src, pos_in, len, dest, pos_out);
 
 	ret = myxfs_reflink_remap_blocks(src, pos_in, dest, pos_out, len,
 			&remapped);
@@ -1192,7 +1192,7 @@ myxfs_file_remap_range(
 out_unlock:
 	myxfs_iunlock2_remapping(src, dest);
 	if (ret)
-		trace_xfs_reflink_remap_range_error(dest, ret, _RET_IP_);
+		trace_myxfs_reflink_remap_range_error(dest, ret, _RET_IP_);
 	/*
 	 * If the caller did not set CAN_SHORTEN, then it is not prepared to
 	 * handle partial results -- either the whole remap succeeds, or we
@@ -1276,7 +1276,7 @@ myxfs_file_release(
 	}
 
 	/*
-	 * XFS aggressively preallocates post-EOF space to generate contiguous
+	 * MYXFS aggressively preallocates post-EOF space to generate contiguous
 	 * allocations for writers that append to the end of the file.
 	 *
 	 * To support workloads that close and reopen the file frequently, these
@@ -1327,7 +1327,7 @@ myxfs_file_readdir(
 	/*
 	 * The Linux API doesn't pass down the total size of the buffer
 	 * we read into down to the filesystem.  With the filldir concept
-	 * it's not needed for correct information, but the XFS dir2 leaf
+	 * it's not needed for correct information, but the MYXFS dir2 leaf
 	 * code wants an estimate of the buffer size to calculate it's
 	 * readahead window and size the buffers used for mapping to
 	 * physical blocks.
@@ -1398,7 +1398,7 @@ myxfs_dax_read_fault(
 	struct myxfs_inode	*ip = MYXFS_I(file_inode(vmf->vma->vm_file));
 	vm_fault_t		ret;
 
-	trace_xfs_read_fault(ip, order);
+	trace_myxfs_read_fault(ip, order);
 
 	myxfs_ilock(ip, MYXFS_MMAPLOCK_SHARED);
 	ret = myxfs_dax_fault_locked(vmf, order, false);
@@ -1415,7 +1415,7 @@ myxfs_dax_read_fault(
  *   sb_start_pagefault(vfs, freeze)
  *     invalidate_lock (vfs/MYXFS_MMAPLOCK - truncate serialisation)
  *       page_lock (MM)
- *         i_lock (XFS - extent map serialisation)
+ *         i_lock (MYXFS - extent map serialisation)
  */
 static vm_fault_t
 myxfs_write_fault(
@@ -1427,7 +1427,7 @@ myxfs_write_fault(
 	unsigned int		lock_mode = MYXFS_MMAPLOCK_SHARED;
 	vm_fault_t		ret;
 
-	trace_xfs_write_fault(ip, order);
+	trace_myxfs_write_fault(ip, order);
 
 	sb_start_pagefault(inode->i_sb);
 	file_update_time(vmf->vma->vm_file);
@@ -1475,7 +1475,7 @@ myxfs_filemap_fault(
 		return myxfs_dax_read_fault(vmf, 0);
 	}
 
-	trace_xfs_read_fault(MYXFS_I(inode), 0);
+	trace_myxfs_read_fault(MYXFS_I(inode), 0);
 	return filemap_fault(vmf);
 }
 

@@ -617,7 +617,7 @@ myxfs_dir2_grow_inode(
 	int			count;	/* count of filesystem blocks */
 	int			error;
 
-	trace_xfs_dir2_grow_inode(args, space);
+	trace_myxfs_dir2_grow_inode(args, space);
 
 	/*
 	 * Set lowest possible block in the space requested.
@@ -665,7 +665,7 @@ myxfs_dir2_shrink_inode(
 	struct myxfs_mount	*mp;
 	struct myxfs_trans	*tp;
 
-	trace_xfs_dir2_shrink_inode(args, db);
+	trace_myxfs_dir2_shrink_inode(args, db);
 
 	dp = args->dp;
 	mp = dp->i_mount;
@@ -770,10 +770,10 @@ myxfs_dir2_compname(
  *
  * Note: Patching the kernel code requires taking the cpu hotplug lock.  Other
  * parts of the kernel allocate memory with that lock held, which means that
- * XFS callers cannot hold any locks that might be used by memory reclaim or
+ * MYXFS callers cannot hold any locks that might be used by memory reclaim or
  * writeback when calling the static_branch_{inc,dec} functions.
  */
-DEFINE_STATIC_XFS_HOOK_SWITCH(myxfs_dir_hooks_switch);
+DEFINE_STATIC_MYXFS_HOOK_SWITCH(myxfs_dir_hooks_switch);
 
 void
 myxfs_dir_hook_disable(void)

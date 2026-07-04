@@ -3,8 +3,8 @@
  * Copyright (c) 2021-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_ISCAN_H__
-#define __XFS_SCRUB_ISCAN_H__
+#ifndef __MYXFS_SCRUB_ISCAN_H__
+#define __MYXFS_SCRUB_ISCAN_H__
 
 struct xchk_iscan {
 	struct myxfs_scrub	*sc;
@@ -97,4 +97,4 @@ void xchk_iscan_iter_finish(struct xchk_iscan *iscan);
 void xchk_iscan_mark_visited(struct xchk_iscan *iscan, struct myxfs_inode *ip);
 bool xchk_iscan_want_live_update(struct xchk_iscan *iscan, myxfs_ino_t ino);
 
-#endif /* __XFS_SCRUB_ISCAN_H__ */
+#endif /* __MYXFS_SCRUB_ISCAN_H__ */

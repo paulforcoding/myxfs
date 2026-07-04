@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2006 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_BMAP_UTIL_H__
-#define	__XFS_BMAP_UTIL_H__
+#ifndef __MYXFS_BMAP_UTIL_H__
+#define	__MYXFS_BMAP_UTIL_H__
 
 /* Kernel only BMAP related definitions and functions */
 
@@ -79,4 +79,4 @@ int myxfs_bmap_count_blocks(struct myxfs_trans *tp, struct myxfs_inode *ip,
 int	myxfs_flush_unmap_range(struct myxfs_inode *ip, myxfs_off_t offset,
 			      myxfs_off_t len);
 
-#endif	/* __XFS_BMAP_UTIL_H__ */
+#endif	/* __MYXFS_BMAP_UTIL_H__ */

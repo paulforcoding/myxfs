@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_BUF_H__
-#define __XFS_BUF_H__
+#ifndef __MYXFS_BUF_H__
+#define __MYXFS_BUF_H__
 
 #include <linux/list.h>
 #include <linux/types.h>
@@ -292,7 +292,7 @@ int myxfs_buf_get_uncached(struct myxfs_buftarg *target, size_t numblks,
 int myxfs_buf_read_uncached(struct myxfs_buftarg *target, myxfs_daddr_t daddr,
 		size_t numblks, myxfs_buf_flags_t flags, struct myxfs_buf **bpp,
 		const struct myxfs_buf_ops *ops);
-int _xfs_buf_read(struct myxfs_buf *bp, myxfs_buf_flags_t flags);
+int _myxfs_buf_read(struct myxfs_buf *bp, myxfs_buf_flags_t flags);
 void myxfs_buf_hold(struct myxfs_buf *bp);
 
 /* Releasing Buffers */
@@ -314,14 +314,14 @@ static inline void myxfs_buf_relse(struct myxfs_buf *bp)
 /* Buffer Read and Write Routines */
 extern int myxfs_bwrite(struct myxfs_buf *bp);
 
-extern void __xfs_buf_ioerror(struct myxfs_buf *bp, int error,
+extern void __myxfs_buf_ioerror(struct myxfs_buf *bp, int error,
 		myxfs_failaddr_t failaddr);
-#define myxfs_buf_ioerror(bp, err) __xfs_buf_ioerror((bp), (err), __this_address)
+#define myxfs_buf_ioerror(bp, err) __myxfs_buf_ioerror((bp), (err), __this_address)
 extern void myxfs_buf_ioerror_alert(struct myxfs_buf *bp, myxfs_failaddr_t fa);
 void myxfs_buf_ioend_fail(struct myxfs_buf *);
 void myxfs_buf_zero(struct myxfs_buf *bp, size_t boff, size_t bsize);
-void __xfs_buf_mark_corrupt(struct myxfs_buf *bp, myxfs_failaddr_t fa);
-#define myxfs_buf_mark_corrupt(bp) __xfs_buf_mark_corrupt((bp), __this_address)
+void __myxfs_buf_mark_corrupt(struct myxfs_buf *bp, myxfs_failaddr_t fa);
+#define myxfs_buf_mark_corrupt(bp) __myxfs_buf_mark_corrupt((bp), __this_address)
 
 /* Buffer Utility Routines */
 extern void *myxfs_buf_offset(struct myxfs_buf *, size_t);
@@ -394,4 +394,4 @@ int myxfs_init_buftarg(struct myxfs_buftarg *btp, size_t logical_sectorsize,
 		const char *descr);
 void myxfs_destroy_buftarg(struct myxfs_buftarg *btp);
 
-#endif	/* __XFS_BUF_H__ */
+#endif	/* __MYXFS_BUF_H__ */

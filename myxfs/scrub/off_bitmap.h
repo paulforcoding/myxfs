@@ -3,8 +3,8 @@
  * Copyright (C) 2022-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_OFF_BITMAP_H__
-#define __XFS_SCRUB_OFF_BITMAP_H__
+#ifndef __MYXFS_SCRUB_OFF_BITMAP_H__
+#define __MYXFS_SCRUB_OFF_BITMAP_H__
 
 /* Bitmaps, but for type-checked for myxfs_fileoff_t */
 
@@ -34,4 +34,4 @@ static inline int xoff_bitmap_walk(struct xoff_bitmap *bitmap,
 	return xbitmap64_walk(&bitmap->offbitmap, fn, priv);
 }
 
-#endif	/* __XFS_SCRUB_OFF_BITMAP_H__ */
+#endif	/* __MYXFS_SCRUB_OFF_BITMAP_H__ */

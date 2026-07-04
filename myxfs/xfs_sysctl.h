@@ -3,13 +3,13 @@
  * Copyright (c) 2001-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_SYSCTL_H__
-#define __XFS_SYSCTL_H__
+#ifndef __MYXFS_SYSCTL_H__
+#define __MYXFS_SYSCTL_H__
 
 #include <linux/sysctl.h>
 
 /*
- * Tunable xfs parameters
+ * Tunable myxfs parameters
  */
 
 typedef struct myxfs_sysctl_val {
@@ -24,12 +24,12 @@ typedef struct myxfs_param {
 	myxfs_sysctl_val_t symlink_mode;	/* Link creat mode affected by umask */
 	myxfs_sysctl_val_t panic_mask;	/* bitmask to cause panic on errors. */
 	myxfs_sysctl_val_t error_level;	/* Degree of reporting for problems  */
-	myxfs_sysctl_val_t syncd_timer;	/* Interval between xfssyncd wakeups */
-	myxfs_sysctl_val_t stats_clear;	/* Reset all XFS statistics to zero. */
+	myxfs_sysctl_val_t syncd_timer;	/* Interval between myxfssyncd wakeups */
+	myxfs_sysctl_val_t stats_clear;	/* Reset all MYXFS statistics to zero. */
 	myxfs_sysctl_val_t inherit_sync;	/* Inherit the "sync" inode flag. */
 	myxfs_sysctl_val_t inherit_nodump;/* Inherit the "nodump" inode flag. */
 	myxfs_sysctl_val_t inherit_noatim;/* Inherit the "noatime" inode flag. */
-	myxfs_sysctl_val_t myxfs_buf_timer;	/* Interval between xfsbufd wakeups. */
+	myxfs_sysctl_val_t myxfs_buf_timer;	/* Interval between myxfsbufd wakeups. */
 	myxfs_sysctl_val_t myxfs_buf_age;	/* Metadata buffer age before flush. */
 	myxfs_sysctl_val_t inherit_nosym;	/* Inherit the "nosymlinks" flag. */
 	myxfs_sysctl_val_t rotorstep;	/* inode32 AG rotoring control knob */
@@ -102,4 +102,4 @@ extern void myxfs_sysctl_unregister(void);
 # define myxfs_sysctl_unregister()	do { } while (0)
 #endif /* CONFIG_SYSCTL */
 
-#endif /* __XFS_SYSCTL_H__ */
+#endif /* __MYXFS_SYSCTL_H__ */

@@ -84,7 +84,7 @@ myxfs_btree_commit_afakeroot(
 	ASSERT(cur->bc_flags & MYXFS_BTREE_STAGING);
 	ASSERT(cur->bc_tp == NULL);
 
-	trace_xfs_btree_commit_afakeroot(cur);
+	trace_myxfs_btree_commit_afakeroot(cur);
 
 	cur->bc_ag.afake = NULL;
 	cur->bc_ag.agbp = agbp;
@@ -152,7 +152,7 @@ myxfs_btree_commit_ifakeroot(
 	ASSERT(cur->bc_flags & MYXFS_BTREE_STAGING);
 	ASSERT(cur->bc_tp == NULL);
 
-	trace_xfs_btree_commit_ifakeroot(cur);
+	trace_myxfs_btree_commit_ifakeroot(cur);
 
 	cur->bc_ino.ifake = NULL;
 	cur->bc_ino.whichfork = whichfork;
@@ -527,7 +527,7 @@ myxfs_btree_bload_level_geometry(
 
 	*avg_per_block = min_t(uint64_t, npb, nr_this_level);
 
-	trace_xfs_btree_bload_level_geometry(cur, level, nr_this_level,
+	trace_myxfs_btree_bload_level_geometry(cur, level, nr_this_level,
 			*avg_per_block, desired_npb, *blocks,
 			*blocks_with_extra);
 }
@@ -715,7 +715,7 @@ myxfs_btree_bload(
 		if (ret)
 			goto out;
 
-		trace_xfs_btree_bload_block(cur, level, i, blocks, &ptr,
+		trace_myxfs_btree_bload_block(cur, level, i, blocks, &ptr,
 				nr_this_block);
 
 		ret = myxfs_btree_bload_leaf(cur, nr_this_block, bbl->get_records,
@@ -760,7 +760,7 @@ myxfs_btree_bload(
 			if (ret)
 				goto out;
 
-			trace_xfs_btree_bload_block(cur, level, i, blocks,
+			trace_myxfs_btree_bload_block(cur, level, i, blocks,
 					&ptr, nr_this_block);
 
 			ret = myxfs_btree_bload_node(cur, nr_this_block,

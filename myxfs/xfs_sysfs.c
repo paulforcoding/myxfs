@@ -470,7 +470,7 @@ const struct kobj_type myxfs_log_ktype = {
  * Metadata IO error configuration
  *
  * The sysfs structure here is:
- *	...xfs/<dev>/error/<class>/<errno>/<error_attrs>
+ *	...myxfs/<dev>/error/<class>/<errno>/<error_attrs>
  *
  * where <class> allows us to discriminate between data IO and metadata IO,
  * and any other future type of IO (e.g. special inode or directory error
@@ -707,7 +707,7 @@ myxfs_error_sysfs_init(
 {
 	int			error;
 
-	/* .../xfs/<dev>/error/ */
+	/* .../myxfs/<dev>/error/ */
 	error = myxfs_sysfs_init(&mp->m_error_kobj, &myxfs_error_ktype,
 				&mp->m_kobj, "error");
 	if (error)
@@ -719,7 +719,7 @@ myxfs_error_sysfs_init(
 	if (error)
 		goto out_error;
 
-	/* .../xfs/<dev>/error/metadata/ */
+	/* .../myxfs/<dev>/error/metadata/ */
 	error = myxfs_error_sysfs_init_class(mp, MYXFS_ERR_METADATA,
 				"metadata", &mp->m_error_meta_kobj,
 				myxfs_error_meta_init);

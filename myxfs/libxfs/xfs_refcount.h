@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_REFCOUNT_H__
-#define __XFS_REFCOUNT_H__
+#ifndef __MYXFS_REFCOUNT_H__
+#define __MYXFS_REFCOUNT_H__
 
 struct myxfs_trans;
 struct myxfs_mount;
@@ -138,4 +138,4 @@ int myxfs_refcount_query_range(struct myxfs_btree_cur *cur,
 		const struct myxfs_refcount_irec *high_rec,
 		myxfs_refcount_query_range_fn fn, void *priv);
 
-#endif	/* __XFS_REFCOUNT_H__ */
+#endif	/* __MYXFS_REFCOUNT_H__ */

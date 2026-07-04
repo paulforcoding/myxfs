@@ -447,7 +447,7 @@ myxfs_buf_verifier_error(
 	int			sz;
 
 	fa = failaddr ? failaddr : __return_address;
-	__xfs_buf_ioerror(bp, error, fa);
+	__myxfs_buf_ioerror(bp, error, fa);
 
 	myxfs_alert_tag(mp, MYXFS_PTAG_VERIFIER_ERROR,
 		  "Metadata %s detected at %pS, %s block 0x%llx %s",

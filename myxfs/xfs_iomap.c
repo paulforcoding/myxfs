@@ -79,7 +79,7 @@ myxfs_iomap_valid(
 
 	if (iomap->validity_cookie !=
 			myxfs_iomap_inode_sequence(ip, iomap->flags)) {
-		trace_xfs_iomap_invalid(ip, iomap);
+		trace_myxfs_iomap_invalid(ip, iomap);
 		return false;
 	}
 
@@ -596,7 +596,7 @@ myxfs_iomap_prealloc_size(
 		alloc_blocks >>= 4;
 	if (alloc_blocks < mp->m_allocsize_blocks)
 		alloc_blocks = mp->m_allocsize_blocks;
-	trace_xfs_iomap_prealloc_size(ip, alloc_blocks, shift,
+	trace_myxfs_iomap_prealloc_size(ip, alloc_blocks, shift,
 				      mp->m_allocsize_blocks);
 	return alloc_blocks;
 }
@@ -620,7 +620,7 @@ myxfs_iomap_write_unwritten(
 	uint		resblks;
 	int		error;
 
-	trace_xfs_unwritten_convert(ip, offset, count);
+	trace_myxfs_unwritten_convert(ip, offset, count);
 
 	offset_fsb = MYXFS_B_TO_FSBT(mp, offset);
 	count_fsb = MYXFS_B_TO_FSB(mp, (myxfs_ufsize_t)offset + count);
@@ -913,7 +913,7 @@ relock:
 
 	seq = myxfs_iomap_inode_sequence(ip, iomap_flags);
 	myxfs_iunlock(ip, lockmode);
-	trace_xfs_iomap_found(ip, offset, length, MYXFS_DATA_FORK, &imap);
+	trace_myxfs_iomap_found(ip, offset, length, MYXFS_DATA_FORK, &imap);
 	return myxfs_bmbt_to_iomap(ip, iomap, &imap, flags, iomap_flags, seq);
 
 allocate_blocks:
@@ -944,13 +944,13 @@ allocate_blocks:
 	if (error)
 		return error;
 
-	trace_xfs_iomap_alloc(ip, offset, length, MYXFS_DATA_FORK, &imap);
+	trace_myxfs_iomap_alloc(ip, offset, length, MYXFS_DATA_FORK, &imap);
 	return myxfs_bmbt_to_iomap(ip, iomap, &imap, flags,
 				 iomap_flags | IOMAP_F_NEW, seq);
 
 out_found_cow:
 	length = MYXFS_FSB_TO_B(mp, cmap.br_startoff + cmap.br_blockcount);
-	trace_xfs_iomap_found(ip, offset, length - offset, MYXFS_COW_FORK, &cmap);
+	trace_myxfs_iomap_found(ip, offset, length - offset, MYXFS_COW_FORK, &cmap);
 	if (imap.br_startblock != HOLESTARTBLOCK) {
 		seq = myxfs_iomap_inode_sequence(ip, 0);
 		error = myxfs_bmbt_to_iomap(ip, srcmap, &imap, flags, 0, seq);
@@ -1099,7 +1099,7 @@ myxfs_buffered_write_iomap_begin(
 		cow_eof = !myxfs_iext_lookup_extent(ip, ip->i_cowfp, offset_fsb,
 				&ccur, &cmap);
 		if (!cow_eof && cmap.br_startoff <= offset_fsb) {
-			trace_xfs_reflink_cow_found(ip, &cmap);
+			trace_myxfs_reflink_cow_found(ip, &cmap);
 			goto found_cow;
 		}
 	}
@@ -1112,7 +1112,7 @@ myxfs_buffered_write_iomap_begin(
 		 */
 		if (!myxfs_is_cow_inode(ip) ||
 		    ((flags & IOMAP_ZERO) && imap.br_state != MYXFS_EXT_NORM)) {
-			trace_xfs_iomap_found(ip, offset, count, MYXFS_DATA_FORK,
+			trace_myxfs_iomap_found(ip, offset, count, MYXFS_DATA_FORK,
 					&imap);
 			goto found_imap;
 		}
@@ -1126,7 +1126,7 @@ myxfs_buffered_write_iomap_begin(
 
 		/* Not shared?  Just report the (potentially capped) extent. */
 		if (!shared) {
-			trace_xfs_iomap_found(ip, offset, count, MYXFS_DATA_FORK,
+			trace_myxfs_iomap_found(ip, offset, count, MYXFS_DATA_FORK,
 					&imap);
 			goto found_imap;
 		}
@@ -1199,7 +1199,7 @@ myxfs_buffered_write_iomap_begin(
 		if (error)
 			goto out_unlock;
 
-		trace_xfs_iomap_alloc(ip, offset, count, allocfork, &cmap);
+		trace_myxfs_iomap_alloc(ip, offset, count, allocfork, &cmap);
 		goto found_cow;
 	}
 
@@ -1209,7 +1209,7 @@ myxfs_buffered_write_iomap_begin(
 	if (error)
 		goto out_unlock;
 
-	trace_xfs_iomap_alloc(ip, offset, count, allocfork, &imap);
+	trace_myxfs_iomap_alloc(ip, offset, count, allocfork, &imap);
 found_imap:
 	seq = myxfs_iomap_inode_sequence(ip, iomap_flags);
 	myxfs_iunlock(ip, lockmode);
@@ -1223,7 +1223,7 @@ convert_delay:
 	if (error)
 		return error;
 
-	trace_xfs_iomap_alloc(ip, offset, count, MYXFS_DATA_FORK, &imap);
+	trace_myxfs_iomap_alloc(ip, offset, count, MYXFS_DATA_FORK, &imap);
 	return 0;
 
 found_cow:
@@ -1345,7 +1345,7 @@ myxfs_read_iomap_begin(
 
 	if (error)
 		return error;
-	trace_xfs_iomap_found(ip, offset, length, MYXFS_DATA_FORK, &imap);
+	trace_myxfs_iomap_found(ip, offset, length, MYXFS_DATA_FORK, &imap);
 	return myxfs_bmbt_to_iomap(ip, iomap, &imap, flags,
 				 shared ? IOMAP_F_SHARED : 0, seq);
 }

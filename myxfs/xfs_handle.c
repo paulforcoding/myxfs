@@ -104,7 +104,7 @@ myxfs_find_handle(
 	ip = MYXFS_I(inode);
 
 	/*
-	 * We can only generate handles for inodes residing on a XFS filesystem,
+	 * We can only generate handles for inodes residing on a MYXFS filesystem,
 	 * and only for regular files, directories or symbolic links.
 	 */
 	error = -EINVAL;
@@ -380,7 +380,7 @@ myxfs_ioc_attr_put_listent(
 	context->firstu -= round_up(offsetof(struct myxfs_attrlist_ent, a_name) +
 			namelen + 1, sizeof(uint32_t));
 	if (context->firstu < arraytop) {
-		trace_xfs_attr_list_full(context);
+		trace_myxfs_attr_list_full(context);
 		alist->al_more = 1;
 		context->seen_enough = 1;
 		return;
@@ -392,7 +392,7 @@ myxfs_ioc_attr_put_listent(
 	aep->a_name[namelen] = 0;
 	alist->al_offset[context->count++] = context->firstu;
 	alist->al_count = context->count;
-	trace_xfs_attr_list_add(context);
+	trace_myxfs_attr_list_add(context);
 }
 
 static unsigned int
@@ -749,7 +749,7 @@ myxfs_getparents_put_listent(
 	memcpy(gpr->gpr_name, name, namelen);
 	gpr->gpr_name[namelen] = 0;
 
-	trace_xfs_getparents_put_listent(ip, gp, context, gpr);
+	trace_myxfs_getparents_put_listent(ip, gp, context, gpr);
 
 	context->firstu += reclen;
 	gpx->count++;
@@ -769,7 +769,7 @@ myxfs_getparents_expand_lastrec(
 
 	gpr->gpr_reclen = gp->gp_bufsize - ((void *)gpr - gpx->krecords);
 
-	trace_xfs_getparents_expand_lastrec(gpx->ip, gp, &gpx->context, gpr);
+	trace_myxfs_getparents_expand_lastrec(gpx->ip, gp, &gpx->context, gpr);
 }
 
 /* Retrieve the parent pointers for a given inode. */
@@ -816,7 +816,7 @@ myxfs_getparents(
 	gpx->count = 0;
 	gp->gp_oflags = 0;
 
-	trace_xfs_getparents_begin(ip, gp, &gpx->context.cursor);
+	trace_myxfs_getparents_begin(ip, gp, &gpx->context.cursor);
 
 	error = myxfs_attr_list(&gpx->context);
 	if (error)
@@ -851,7 +851,7 @@ myxfs_getparents(
 		goto out_free_buf;
 	}
 
-	trace_xfs_getparents_end(ip, gp, &gpx->context.cursor);
+	trace_myxfs_getparents_end(ip, gp, &gpx->context.cursor);
 
 	ASSERT(gpx->context.firstu <= gpx->gph.gph_request.gp_bufsize);
 

@@ -3,8 +3,8 @@
  * Copyright (c) 2021-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_TEMPFILE_H__
-#define __XFS_SCRUB_TEMPFILE_H__
+#ifndef __MYXFS_SCRUB_TEMPFILE_H__
+#define __MYXFS_SCRUB_TEMPFILE_H__
 
 #ifdef CONFIG_XFS_ONLINE_REPAIR
 int xrep_tempfile_create(struct myxfs_scrub *sc, uint16_t mode);
@@ -48,4 +48,4 @@ static inline void xrep_tempfile_iolock_both(struct myxfs_scrub *sc)
 # define xrep_tempfile_rele(sc)
 #endif /* CONFIG_XFS_ONLINE_REPAIR */
 
-#endif /* __XFS_SCRUB_TEMPFILE_H__ */
+#endif /* __MYXFS_SCRUB_TEMPFILE_H__ */

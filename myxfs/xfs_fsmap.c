@@ -246,7 +246,7 @@ myxfs_getfsmap_format(
 {
 	struct fsmap			*rec;
 
-	trace_xfs_getfsmap_mapping(mp, xfm);
+	trace_myxfs_getfsmap_mapping(mp, xfm);
 
 	rec = &info->fsmap_recs[info->head->fmh_entries++];
 	myxfs_fsmap_from_internal(rec, xfm);
@@ -338,7 +338,7 @@ myxfs_getfsmap_helper(
 	if (info->head->fmh_entries >= info->head->fmh_count)
 		return -ECANCELED;
 
-	trace_xfs_fsmap_mapping(mp, info->dev,
+	trace_myxfs_fsmap_mapping(mp, info->dev,
 			info->group ? info->group->xg_gno : NULLAGNUMBER,
 			frec);
 
@@ -463,7 +463,7 @@ rmap_not_shareable(struct myxfs_mount *mp, const struct myxfs_rmap_irec *r)
 
 /* Execute a getfsmap query against the regular data device. */
 STATIC int
-__xfs_getfsmap_datadev(
+__myxfs_getfsmap_datadev(
 	struct myxfs_trans		*tp,
 	const struct myxfs_fsmap		*keys,
 	struct myxfs_getfsmap_info	*info,
@@ -554,9 +554,9 @@ __xfs_getfsmap_datadev(
 		if (error)
 			break;
 
-		trace_xfs_fsmap_low_group_key(mp, info->dev, pag_agno(pag),
+		trace_myxfs_fsmap_low_group_key(mp, info->dev, pag_agno(pag),
 				&info->low);
-		trace_xfs_fsmap_high_group_key(mp, info->dev, pag_agno(pag),
+		trace_myxfs_fsmap_high_group_key(mp, info->dev, pag_agno(pag),
 				&info->high);
 
 		error = query_fn(tp, info, &bt_cur, priv);
@@ -629,7 +629,7 @@ myxfs_getfsmap_datadev_rmapbt(
 	struct myxfs_getfsmap_info	*info)
 {
 	info->missing_owner = MYXFS_FMR_OWN_FREE;
-	return __xfs_getfsmap_datadev(tp, keys, info,
+	return __myxfs_getfsmap_datadev(tp, keys, info,
 			myxfs_getfsmap_datadev_rmapbt_query, NULL);
 }
 
@@ -667,7 +667,7 @@ myxfs_getfsmap_datadev_bnobt(
 
 	memset(akeys, 0, sizeof(akeys));
 	info->missing_owner = MYXFS_FMR_OWN_UNKNOWN;
-	return __xfs_getfsmap_datadev(tp, keys, info,
+	return __myxfs_getfsmap_datadev(tp, keys, info,
 			myxfs_getfsmap_datadev_bnobt_query, &akeys[0]);
 }
 
@@ -698,8 +698,8 @@ myxfs_getfsmap_logdev(
 	if (keys[0].fmr_length > 0)
 		info->low_daddr = MYXFS_FSB_TO_BB(mp, start_fsb);
 
-	trace_xfs_fsmap_low_linear_key(mp, info->dev, start_fsb);
-	trace_xfs_fsmap_high_linear_key(mp, info->dev, end_fsb);
+	trace_myxfs_fsmap_low_linear_key(mp, info->dev, start_fsb);
+	trace_myxfs_fsmap_high_linear_key(mp, info->dev, end_fsb);
 
 	if (start_fsb > 0)
 		return 0;
@@ -782,8 +782,8 @@ myxfs_getfsmap_rtdev_rtbitmap(
 	end_rtbno = myxfs_daddr_to_rtb(mp, min(eofs - 1, keys[1].fmr_physical));
 	end_rgno = myxfs_rtb_to_rgno(mp, end_rtbno);
 
-	trace_xfs_fsmap_low_linear_key(mp, info->dev, start_rtbno);
-	trace_xfs_fsmap_high_linear_key(mp, info->dev, end_rtbno);
+	trace_myxfs_fsmap_low_linear_key(mp, info->dev, start_rtbno);
+	trace_myxfs_fsmap_high_linear_key(mp, info->dev, end_rtbno);
 
 	end_rtx = -1ULL;
 
@@ -1104,8 +1104,8 @@ myxfs_ioc_getfsmap(
 	myxfs_fsmap_to_internal(&xhead.fmh_keys[0], &head.fmh_keys[0]);
 	myxfs_fsmap_to_internal(&xhead.fmh_keys[1], &head.fmh_keys[1]);
 
-	trace_xfs_getfsmap_low_key(ip->i_mount, &xhead.fmh_keys[0]);
-	trace_xfs_getfsmap_high_key(ip->i_mount, &xhead.fmh_keys[1]);
+	trace_myxfs_getfsmap_low_key(ip->i_mount, &xhead.fmh_keys[0]);
+	trace_myxfs_getfsmap_high_key(ip->i_mount, &xhead.fmh_keys[1]);
 
 	head.fmh_entries = 0;
 	do {
@@ -1161,7 +1161,7 @@ myxfs_ioc_getfsmap(
 
 		/* Set up the low key for the next iteration. */
 		myxfs_fsmap_to_internal(&xhead.fmh_keys[0], last_rec);
-		trace_xfs_getfsmap_low_key(ip->i_mount, &xhead.fmh_keys[0]);
+		trace_myxfs_getfsmap_low_key(ip->i_mount, &xhead.fmh_keys[0]);
 	} while (!done && head.fmh_entries < head.fmh_count);
 
 	/*

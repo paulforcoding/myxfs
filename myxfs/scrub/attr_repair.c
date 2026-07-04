@@ -983,7 +983,7 @@ xrep_xattr_fork_remove(
 		myxfs_emerg(sc->mp,
 	"inode 0x%llx attr fork still has %llu attr extents, format %d?!",
 				ip->i_ino, ifp->if_nextents, ifp->if_format);
-		for_each_xfs_iext(ifp, &icur, &irec) {
+		for_each_myxfs_iext(ifp, &icur, &irec) {
 			myxfs_err(sc->mp,
 	"[%u]: startoff %llu startblock %llu blockcount %llu state %u",
 					i++, irec.br_startoff,
@@ -1613,7 +1613,7 @@ out_rx:
  * Repair the extended attribute metadata.
  *
  * XXX: Remote attribute value buffers encompass the entire (up to 64k) buffer.
- * The buffer cache in XFS can't handle aliased multiblock buffers, so this
+ * The buffer cache in MYXFS can't handle aliased multiblock buffers, so this
  * might misbehave if the attr fork is crosslinked with other filesystem
  * metadata.
  */

@@ -13,7 +13,7 @@
 #include "scrub/xfblob.h"
 
 /*
- * XFS Blob Storage
+ * MYXFS Blob Storage
  * ================
  * Stores and retrieves blobs using an xfile.  Objects are appended to the file
  * and the offset is returned as a magic cookie for retrieval.

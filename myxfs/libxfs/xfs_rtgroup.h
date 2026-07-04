@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __LIBXFS_RTGROUP_H
-#define __LIBXFS_RTGROUP_H 1
+#ifndef __LIBMYXFS_RTGROUP_H
+#define __LIBMYXFS_RTGROUP_H 1
 
 #include "xfs_group.h"
 
@@ -209,7 +209,7 @@ void myxfs_free_rtgroups(struct myxfs_mount *mp, myxfs_rgnumber_t first_rgno,
 int myxfs_initialize_rtgroups(struct myxfs_mount *mp, myxfs_rgnumber_t first_rgno,
 		myxfs_rgnumber_t end_rgno, myxfs_rtbxlen_t rextents);
 
-myxfs_rtxnum_t __xfs_rtgroup_extents(struct myxfs_mount *mp, myxfs_rgnumber_t rgno,
+myxfs_rtxnum_t __myxfs_rtgroup_extents(struct myxfs_mount *mp, myxfs_rgnumber_t rgno,
 		myxfs_rgnumber_t rgcount, myxfs_rtbxlen_t rextents);
 myxfs_rtxnum_t myxfs_rtgroup_extents(struct myxfs_mount *mp, myxfs_rgnumber_t rgno);
 void myxfs_rtgroup_calc_geometry(struct myxfs_mount *mp, struct myxfs_rtgroup *rtg,
@@ -281,4 +281,4 @@ static inline int myxfs_initialize_rtgroups(struct myxfs_mount *mp,
 # define myxfs_rtgroup_get_geometry(rtg, rgeo)	(-EOPNOTSUPP)
 #endif /* CONFIG_XFS_RT */
 
-#endif /* __LIBXFS_RTGROUP_H */
+#endif /* __LIBMYXFS_RTGROUP_H */

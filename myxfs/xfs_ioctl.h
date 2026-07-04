@@ -3,8 +3,8 @@
  * Copyright (c) 2008 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_IOCTL_H__
-#define __XFS_IOCTL_H__
+#ifndef __MYXFS_IOCTL_H__
+#define __MYXFS_IOCTL_H__
 
 struct myxfs_bstat;
 struct myxfs_ibulk;

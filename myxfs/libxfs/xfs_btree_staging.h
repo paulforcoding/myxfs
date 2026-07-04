@@ -3,8 +3,8 @@
  * Copyright (C) 2020 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_BTREE_STAGING_H__
-#define __XFS_BTREE_STAGING_H__
+#ifndef __MYXFS_BTREE_STAGING_H__
+#define __MYXFS_BTREE_STAGING_H__
 
 /* Fake root for an AG-rooted btree. */
 struct xbtree_afakeroot {
@@ -127,4 +127,4 @@ int myxfs_btree_bload_compute_geometry(struct myxfs_btree_cur *cur,
 int myxfs_btree_bload(struct myxfs_btree_cur *cur, struct myxfs_btree_bload *bbl,
 		void *priv);
 
-#endif	/* __XFS_BTREE_STAGING_H__ */
+#endif	/* __MYXFS_BTREE_STAGING_H__ */

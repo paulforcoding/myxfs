@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_EXTFREE_ITEM_H__
-#define	__XFS_EXTFREE_ITEM_H__
+#ifndef	__MYXFS_EXTFREE_ITEM_H__
+#define	__MYXFS_EXTFREE_ITEM_H__
 
 /* kernel only EFI/EFD definitions */
 
@@ -94,4 +94,4 @@ void myxfs_extent_free_defer_add(struct myxfs_trans *tp,
 		struct myxfs_extent_free_item *xefi,
 		struct myxfs_defer_pending **dfpp);
 
-#endif	/* __XFS_EXTFREE_ITEM_H__ */
+#endif	/* __MYXFS_EXTFREE_ITEM_H__ */

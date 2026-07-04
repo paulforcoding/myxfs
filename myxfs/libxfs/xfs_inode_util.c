@@ -378,7 +378,7 @@ myxfs_inode_init(
  * are collectively known as unlinked inodes, though the filesystem itself
  * maintains links to these inodes so that on-disk metadata are consistent.
  *
- * XFS implements a per-AG on-disk hash table of unlinked inodes.  The AGI
+ * MYXFS implements a per-AG on-disk hash table of unlinked inodes.  The AGI
  * header contains a number of buckets that point to an inode, and each inode
  * record has a pointer to the next inode in the hash chain.  This
  * singly-linked list causes scaling problems in the iunlink remove function
@@ -394,11 +394,11 @@ myxfs_inode_init(
  * have an existence guarantee for inodes on the unlinked list.
  *
  * Given we have an existence guarantee, we can use lockless inode cache lookups
- * to resolve aginos to xfs inodes. This means we only need 8 bytes per inode
+ * to resolve aginos to myxfs inodes. This means we only need 8 bytes per inode
  * for the double linked unlinked list, and we don't need any extra locking to
  * keep the list safe as all manipulations are done under the AGI buffer lock.
  * Keeping the list up to date does not require memory allocation, just finding
- * the XFS inode and updating the next/prev unlinked list aginos.
+ * the MYXFS inode and updating the next/prev unlinked list aginos.
  */
 
 /*
@@ -444,7 +444,7 @@ myxfs_iunlink_update_bucket(
 	ASSERT(myxfs_verify_agino_or_null(pag, new_agino));
 
 	old_value = be32_to_cpu(agi->agi_unlinked[bucket_index]);
-	trace_xfs_iunlink_update_bucket(pag, bucket_index, old_value,
+	trace_myxfs_iunlink_update_bucket(pag, bucket_index, old_value,
 			new_agino);
 
 	/*
@@ -537,7 +537,7 @@ myxfs_iunlink(
 
 	ASSERT(VFS_I(ip)->i_nlink == 0);
 	ASSERT(VFS_I(ip)->i_mode != 0);
-	trace_xfs_iunlink(ip);
+	trace_myxfs_iunlink(ip);
 
 	pag = myxfs_perag_get(mp, MYXFS_INO_TO_AGNO(mp, ip->i_ino));
 
@@ -566,7 +566,7 @@ myxfs_iunlink_remove_inode(
 	short			bucket_index = agino % MYXFS_AGI_UNLINKED_BUCKETS;
 	int			error;
 
-	trace_xfs_iunlink_remove(ip);
+	trace_myxfs_iunlink_remove(ip);
 
 	/*
 	 * Get the index into the agi hash table for the list this inode will
@@ -636,7 +636,7 @@ myxfs_iunlink_remove(
 	struct myxfs_buf		*agibp;
 	int			error;
 
-	trace_xfs_iunlink_remove(ip);
+	trace_myxfs_iunlink_remove(ip);
 
 	/* Get the agi buffer first.  It ensures lock ordering on the list. */
 	error = myxfs_read_agi(pag, tp, 0, &agibp);

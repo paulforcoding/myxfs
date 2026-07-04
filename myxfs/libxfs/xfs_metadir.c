@@ -115,7 +115,7 @@ myxfs_metadir_lookup(
 		return -EFSCORRUPTED;
 	}
 
-	trace_xfs_metadir_lookup(dp, xname, args.inumber);
+	trace_myxfs_metadir_lookup(dp, xname, args.inumber);
 	*ino = args.inumber;
 	return 0;
 }
@@ -156,7 +156,7 @@ myxfs_metadir_teardown(
 	struct myxfs_metadir_update	*upd,
 	int				error)
 {
-	trace_xfs_metadir_teardown(upd, error);
+	trace_myxfs_metadir_teardown(upd, error);
 
 	if (upd->ppargs) {
 		myxfs_parent_finish(upd->dp->i_mount, upd->ppargs);
@@ -213,7 +213,7 @@ myxfs_metadir_start_create(
 	myxfs_ilock(upd->dp, MYXFS_ILOCK_EXCL | MYXFS_ILOCK_PARENT);
 	upd->dp_locked = true;
 
-	trace_xfs_metadir_start_create(upd);
+	trace_myxfs_metadir_start_create(upd);
 	return 0;
 out_teardown:
 	myxfs_metadir_teardown(upd, error);
@@ -295,7 +295,7 @@ myxfs_metadir_create(
 		resblks = myxfs_create_space_res(mp, xname.len);
 	xname.type = myxfs_mode_to_ftype(args.mode);
 
-	trace_xfs_metadir_try_create(upd);
+	trace_myxfs_metadir_try_create(upd);
 
 	error = myxfs_dir_create_child(upd->tp, resblks, &du);
 	if (error)
@@ -303,7 +303,7 @@ myxfs_metadir_create(
 
 	/* Metadir files are not accounted to quota. */
 
-	trace_xfs_metadir_create(upd);
+	trace_myxfs_metadir_create(upd);
 
 	return 0;
 }
@@ -348,7 +348,7 @@ myxfs_metadir_start_link(
 	upd->dp_locked = true;
 	upd->ip_locked = true;
 
-	trace_xfs_metadir_start_link(upd);
+	trace_myxfs_metadir_start_link(upd);
 	return 0;
 out_teardown:
 	myxfs_metadir_teardown(upd, error);
@@ -398,7 +398,7 @@ myxfs_metadir_link(
 	if (error)
 		return error;
 
-	trace_xfs_metadir_link(upd);
+	trace_myxfs_metadir_link(upd);
 
 	return 0;
 }
@@ -411,7 +411,7 @@ myxfs_metadir_commit(
 {
 	int				error;
 
-	trace_xfs_metadir_commit(upd);
+	trace_myxfs_metadir_commit(upd);
 
 	error = myxfs_trans_commit(upd->tp);
 	upd->tp = NULL;
@@ -426,7 +426,7 @@ myxfs_metadir_cancel(
 	struct myxfs_metadir_update	*upd,
 	int				error)
 {
-	trace_xfs_metadir_cancel(upd);
+	trace_myxfs_metadir_cancel(upd);
 
 	myxfs_trans_cancel(upd->tp);
 	upd->tp = NULL;

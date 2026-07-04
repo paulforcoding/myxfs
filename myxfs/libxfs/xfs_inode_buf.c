@@ -582,7 +582,7 @@ myxfs_dinode_verify(
 	}
 
 	/*
-	 * Historical note: xfsprogs in the 3.2 era set up its incore inodes to
+	 * Historical note: myxfsprogs in the 3.2 era set up its incore inodes to
 	 * have di_nlink track the link count, even if the actual filesystem
 	 * only supported V1 inodes (i.e. di_onlink).  When writing out the
 	 * ondisk inode, it would set both the ondisk di_nlink and di_onlink to

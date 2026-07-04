@@ -44,10 +44,10 @@
  * formatted in hexadecimal.
  */
 #undef TRACE_SYSTEM
-#define TRACE_SYSTEM xfs
+#define TRACE_SYSTEM myxfs
 
-#if !defined(_TRACE_XFS_H) || defined(TRACE_HEADER_MULTI_READ)
-#define _TRACE_XFS_H
+#if !defined(_TRACE_MYXFS_H) || defined(TRACE_HEADER_MULTI_READ)
+#define _TRACE_MYXFS_H
 
 #include <linux/tracepoint.h>
 
@@ -5017,7 +5017,7 @@ DEFINE_XFBTREE_FREESP_EVENT(xfbtree_free_block);
 	{ MYXFS_EXCHMAPS_INO1_WRITTEN,		"INO1_WRITTEN" }, \
 	{ MYXFS_EXCHMAPS_CLEAR_INO1_REFLINK,	"CLEAR_INO1_REFLINK" }, \
 	{ MYXFS_EXCHMAPS_CLEAR_INO2_REFLINK,	"CLEAR_INO2_REFLINK" }, \
-	{ __XFS_EXCHMAPS_INO2_SHORTFORM,	"INO2_SF" }
+	{ __MYXFS_EXCHMAPS_INO2_SHORTFORM,	"INO2_SF" }
 
 DEFINE_INODE_IREC_EVENT(myxfs_exchmaps_mapping1_skip);
 DEFINE_INODE_IREC_EVENT(myxfs_exchmaps_mapping1);
@@ -5071,8 +5071,8 @@ DEFINE_INODE_ERROR_EVENT(myxfs_exchrange_error);
 	{ MYXFS_EXCHANGE_RANGE_DSYNC	,	"DSYNC" }, \
 	{ MYXFS_EXCHANGE_RANGE_DRY_RUN,		"DRY_RUN" }, \
 	{ MYXFS_EXCHANGE_RANGE_FILE1_WRITTEN,	"F1_WRITTEN" }, \
-	{ __XFS_EXCHANGE_RANGE_UPD_CMTIME1,	"CMTIME1" }, \
-	{ __XFS_EXCHANGE_RANGE_UPD_CMTIME2,	"CMTIME2" }
+	{ __MYXFS_EXCHANGE_RANGE_UPD_CMTIME1,	"CMTIME1" }, \
+	{ __MYXFS_EXCHANGE_RANGE_UPD_CMTIME2,	"CMTIME2" }
 
 /* file exchange-range tracepoint class */
 DECLARE_EVENT_CLASS(myxfs_exchrange_class,
@@ -5369,14 +5369,14 @@ DECLARE_EVENT_CLASS(myxfs_getparents_rec_class,
 		  __entry->parent_gen,
 		  __get_str(name))
 )
-#define DEFINE_XFS_GETPARENTS_REC_EVENT(name) \
+#define DEFINE_MYXFS_GETPARENTS_REC_EVENT(name) \
 DEFINE_EVENT(myxfs_getparents_rec_class, name, \
 	TP_PROTO(struct myxfs_inode *ip, const struct myxfs_getparents *ppi, \
 		 const struct myxfs_attr_list_context *context, \
 	         const struct myxfs_getparents_rec *pptr), \
 	TP_ARGS(ip, ppi, context, pptr))
-DEFINE_XFS_GETPARENTS_REC_EVENT(myxfs_getparents_put_listent);
-DEFINE_XFS_GETPARENTS_REC_EVENT(myxfs_getparents_expand_lastrec);
+DEFINE_MYXFS_GETPARENTS_REC_EVENT(myxfs_getparents_put_listent);
+DEFINE_MYXFS_GETPARENTS_REC_EVENT(myxfs_getparents_expand_lastrec);
 
 DECLARE_EVENT_CLASS(myxfs_getparents_class,
 	TP_PROTO(struct myxfs_inode *ip, const struct myxfs_getparents *ppi,
@@ -5415,13 +5415,13 @@ DECLARE_EVENT_CLASS(myxfs_getparents_class,
 		  __entry->blkno,
 		  __entry->offset)
 )
-#define DEFINE_XFS_GETPARENTS_EVENT(name) \
+#define DEFINE_MYXFS_GETPARENTS_EVENT(name) \
 DEFINE_EVENT(myxfs_getparents_class, name, \
 	TP_PROTO(struct myxfs_inode *ip, const struct myxfs_getparents *ppi, \
 		 const struct myxfs_attrlist_cursor_kern *cur), \
 	TP_ARGS(ip, ppi, cur))
-DEFINE_XFS_GETPARENTS_EVENT(myxfs_getparents_begin);
-DEFINE_XFS_GETPARENTS_EVENT(myxfs_getparents_end);
+DEFINE_MYXFS_GETPARENTS_EVENT(myxfs_getparents_begin);
+DEFINE_MYXFS_GETPARENTS_EVENT(myxfs_getparents_end);
 
 DECLARE_EVENT_CLASS(myxfs_metadir_update_class,
 	TP_PROTO(const struct myxfs_metadir_update *upd),
@@ -5524,9 +5524,9 @@ DEFINE_EVENT(myxfs_metadir_class, name, \
 	TP_ARGS(dp, name, ino))
 DEFINE_METADIR_EVENT(myxfs_metadir_lookup);
 
-#endif /* _TRACE_XFS_H */
+#endif /* _TRACE_MYXFS_H */
 
 #undef TRACE_INCLUDE_PATH
 #define TRACE_INCLUDE_PATH .
-#define TRACE_INCLUDE_FILE myxfs_trace
+#define TRACE_INCLUDE_FILE xfs_trace
 #include <trace/define_trace.h>

@@ -3,8 +3,8 @@
  * Copyright (C) 2018-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_BITMAP_H__
-#define __XFS_SCRUB_BITMAP_H__
+#ifndef __MYXFS_SCRUB_BITMAP_H__
+#define __MYXFS_SCRUB_BITMAP_H__
 
 /* u64 bitmap */
 
@@ -64,4 +64,4 @@ bool xbitmap32_test(struct xbitmap32 *bitmap, uint32_t start, uint32_t *len);
 
 uint32_t xbitmap32_count_set_regions(struct xbitmap32 *bitmap);
 
-#endif	/* __XFS_SCRUB_BITMAP_H__ */
+#endif	/* __MYXFS_SCRUB_BITMAP_H__ */

@@ -3,8 +3,8 @@
  * Copyright (C) 2017 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_FSMAP_H__
-#define __XFS_FSMAP_H__
+#ifndef __MYXFS_FSMAP_H__
+#define __MYXFS_FSMAP_H__
 
 struct fsmap;
 struct fsmap_head;
@@ -45,4 +45,4 @@ struct myxfs_fsmap_irec {
 
 int myxfs_ioc_getfsmap(struct myxfs_inode *ip, struct fsmap_head __user *arg);
 
-#endif /* __XFS_FSMAP_H__ */
+#endif /* __MYXFS_FSMAP_H__ */

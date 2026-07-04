@@ -3,14 +3,14 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_FORMAT_H__
-#define __XFS_FORMAT_H__
+#ifndef __MYXFS_FORMAT_H__
+#define __MYXFS_FORMAT_H__
 
 /*
- * XFS On Disk Format Definitions
+ * MYXFS On Disk Format Definitions
  *
  * This header file defines all the on-disk format definitions for
- * general XFS objects. Directory and attribute related objects are defined in
+ * general MYXFS objects. Directory and attribute related objects are defined in
  * myxfs_da_format.h, which log and log item formats are defined in
  * myxfs_log_format.h. Everything else goes here.
  */
@@ -26,7 +26,7 @@ struct myxfs_ifork;
  * Fits into a sector-sized buffer at address 0 of each allocation group.
  * Only the first of these is ever updated except during growfs.
  */
-#define	MYXFS_SB_MAGIC		0x58465342	/* 'XFSB' */
+#define	MYXFS_SB_MAGIC		0x58465342	/* 'MYXFSB' */
 #define	MYXFS_SB_VERSION_1	1		/* 5.3, 6.0.1, 6.1 */
 #define	MYXFS_SB_VERSION_2	2		/* 6.2 - attributes */
 #define	MYXFS_SB_VERSION_3	3		/* 6.2 - new inode version */
@@ -65,7 +65,7 @@ struct myxfs_ifork;
 		~MYXFS_SB_VERSION_SHAREDBIT)
 
 /*
- * There are two words to hold XFS "feature" bits: the original
+ * There are two words to hold MYXFS "feature" bits: the original
  * word, sb_versionnum, and sb_features2.  Whenever a bit is set in
  * sb_features2, the feature bit MYXFS_SB_VERSION_MOREBITSBIT must be set.
  *
@@ -86,8 +86,8 @@ struct myxfs_ifork;
 	 MYXFS_SB_VERSION2_PROJID32BIT	| \
 	 MYXFS_SB_VERSION2_FTYPE)
 
-/* Maximum size of the xfs filesystem label, no terminating NULL */
-#define XFSLABEL_MAX			12
+/* Maximum size of the myxfs filesystem label, no terminating NULL */
+#define MYXFSLABEL_MAX			12
 
 /*
  * Superblock - in core version.  Must be padded to 64 bit alignment.
@@ -112,7 +112,7 @@ typedef struct myxfs_sb {
 	uint16_t	sb_sectsize;	/* volume sector size, bytes */
 	uint16_t	sb_inodesize;	/* inode size, bytes */
 	uint16_t	sb_inopblock;	/* inodes per block */
-	char		sb_fname[XFSLABEL_MAX]; /* file system name */
+	char		sb_fname[MYXFSLABEL_MAX]; /* file system name */
 	uint8_t		sb_blocklog;	/* log2 of sb_blocksize */
 	uint8_t		sb_sectlog;	/* log2 of sb_sectsize */
 	uint8_t		sb_inodelog;	/* log2 of sb_inodesize */
@@ -209,7 +209,7 @@ struct myxfs_dsb {
 	__be16		sb_sectsize;	/* volume sector size, bytes */
 	__be16		sb_inodesize;	/* inode size, bytes */
 	__be16		sb_inopblock;	/* inodes per block */
-	char		sb_fname[XFSLABEL_MAX]; /* file system name */
+	char		sb_fname[MYXFSLABEL_MAX]; /* file system name */
 	__u8		sb_blocklog;	/* log2 of sb_blocksize */
 	__u8		sb_sectlog;	/* log2 of sb_sectsize */
 	__u8		sb_inodelog;	/* log2 of sb_inodesize */
@@ -754,7 +754,7 @@ struct myxfs_rtsb {
 	__le32		rsb_crc;	/* superblock crc */
 
 	__be32		rsb_pad;	/* zero */
-	unsigned char	rsb_fname[XFSLABEL_MAX]; /* file system name */
+	unsigned char	rsb_fname[MYXFSLABEL_MAX]; /* file system name */
 
 	uuid_t		rsb_uuid;	/* user-visible file system unique id */
 	uuid_t		rsb_meta_uuid;	/* metadata file system unique id */
@@ -766,7 +766,7 @@ struct myxfs_rtsb {
 #define MYXFS_RTSB_DADDR		((myxfs_daddr_t)0) /* daddr in rt section */
 
 /*
- * XFS Timestamps
+ * MYXFS Timestamps
  * ==============
  *
  * Traditional ondisk inode timestamps consist of signed 32-bit counters for
@@ -826,7 +826,7 @@ struct myxfs_legacy_timestamp {
  * Hence the Unix epoch is at a fixed offset into the supported bigtime
  * timestamp range.
  *
- * The bigtime epoch also matches the minimum value an on-disk 32-bit XFS
+ * The bigtime epoch also matches the minimum value an on-disk 32-bit MYXFS
  * timestamp can represent so we will not lose any fidelity in converting
  * to/from unix and bigtime timestamps.
  *
@@ -1325,7 +1325,7 @@ struct myxfs_rtbuf_blkinfo {
 				 MYXFS_DQTYPE_BIGTIME)
 
 /*
- * XFS Quota Timers
+ * MYXFS Quota Timers
  * ================
  *
  * Traditional quota grace period expiration timers are an unsigned 32-bit
@@ -1743,7 +1743,7 @@ unsigned int myxfs_refc_block(struct myxfs_mount *mp);
  *
  * Extents with a single owner (attributes, metadata, non-shared file
  * data) are not tracked here.  Free space is also not tracked here.
- * This is consistent with pre-reflink XFS.
+ * This is consistent with pre-reflink MYXFS.
  */
 
 /*
@@ -1927,7 +1927,7 @@ struct myxfs_btree_block {
 	offsetof(struct myxfs_btree_block, bb_u.l.bb_crc)
 
 /*
- * On-disk XFS access control list structure.
+ * On-disk MYXFS access control list structure.
  */
 struct myxfs_acl_entry {
 	__be32	ae_tag;
@@ -1960,10 +1960,10 @@ struct myxfs_acl {
 	MYXFS_ACL_SIZE(MYXFS_ACL_MAX_ENTRIES((mp)))
 
 
-/* On-disk XFS extended attribute names */
+/* On-disk MYXFS extended attribute names */
 #define SGI_ACL_FILE		"SGI_ACL_FILE"
 #define SGI_ACL_DEFAULT		"SGI_ACL_DEFAULT"
 #define SGI_ACL_FILE_SIZE	(sizeof(SGI_ACL_FILE)-1)
 #define SGI_ACL_DEFAULT_SIZE	(sizeof(SGI_ACL_DEFAULT)-1)
 
-#endif /* __XFS_FORMAT_H__ */
+#endif /* __MYXFS_FORMAT_H__ */

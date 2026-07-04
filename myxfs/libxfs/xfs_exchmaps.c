@@ -99,7 +99,7 @@ myxfs_exchmaps_update_size(
 	if (len <= ip->i_disk_size)
 		return;
 
-	trace_xfs_exchmaps_update_inode_size(ip, len);
+	trace_myxfs_exchmaps_update_inode_size(ip, len);
 
 	ip->i_disk_size = len;
 	myxfs_trans_log_inode(tp, ip, MYXFS_ILOG_CORE);
@@ -129,7 +129,7 @@ xmi_has_postop_work(const struct myxfs_exchmaps_intent *xmi)
 {
 	return xmi->xmi_flags & (MYXFS_EXCHMAPS_CLEAR_INO1_REFLINK |
 				 MYXFS_EXCHMAPS_CLEAR_INO2_REFLINK |
-				 __XFS_EXCHMAPS_INO2_SHORTFORM);
+				 __MYXFS_EXCHMAPS_INO2_SHORTFORM);
 }
 
 /* Check all mappings to make sure we can actually exchange them. */
@@ -311,7 +311,7 @@ myxfs_exchmaps_find_mappings(
 		}
 
 		if (myxfs_exchmaps_can_skip_mapping(xmi, irec1)) {
-			trace_xfs_exchmaps_mapping1_skip(xmi->xmi_ip1, irec1);
+			trace_myxfs_exchmaps_mapping1_skip(xmi->xmi_ip1, irec1);
 			continue;
 		}
 
@@ -342,8 +342,8 @@ myxfs_exchmaps_find_mappings(
 		irec1->br_blockcount = min(irec1->br_blockcount,
 					   irec2->br_blockcount);
 
-		trace_xfs_exchmaps_mapping1(xmi->xmi_ip1, irec1);
-		trace_xfs_exchmaps_mapping2(xmi->xmi_ip2, irec2);
+		trace_myxfs_exchmaps_mapping1(xmi->xmi_ip1, irec1);
+		trace_myxfs_exchmaps_mapping2(xmi->xmi_ip2, irec2);
 
 		/* We found something to exchange, so return it. */
 		if (irec1->br_startblock != irec2->br_startblock)
@@ -531,7 +531,7 @@ myxfs_exchmaps_clear_reflink(
 	struct myxfs_trans	*tp,
 	struct myxfs_inode	*ip)
 {
-	trace_xfs_reflink_unset_inode_flag(ip);
+	trace_myxfs_reflink_unset_inode_flag(ip);
 
 	ip->i_diflags2 &= ~MYXFS_DIFLAG2_REFLINK;
 	myxfs_trans_log_inode(tp, ip, MYXFS_ILOG_CORE);
@@ -543,7 +543,7 @@ myxfs_exchmaps_do_postop_work(
 	struct myxfs_trans		*tp,
 	struct myxfs_exchmaps_intent	*xmi)
 {
-	if (xmi->xmi_flags & __XFS_EXCHMAPS_INO2_SHORTFORM) {
+	if (xmi->xmi_flags & __MYXFS_EXCHMAPS_INO2_SHORTFORM) {
 		int			error = 0;
 
 		if (xmi->xmi_flags & MYXFS_EXCHMAPS_ATTR_FORK)
@@ -552,7 +552,7 @@ myxfs_exchmaps_do_postop_work(
 			error = myxfs_exchmaps_dir_to_sf(tp, xmi);
 		else if (S_ISLNK(VFS_I(xmi->xmi_ip2)->i_mode))
 			error = myxfs_exchmaps_link_to_sf(tp, xmi);
-		xmi->xmi_flags &= ~__XFS_EXCHMAPS_INO2_SHORTFORM;
+		xmi->xmi_flags &= ~__MYXFS_EXCHMAPS_INO2_SHORTFORM;
 		if (error)
 			return error;
 	}
@@ -621,7 +621,7 @@ myxfs_exchmaps_finish_one(
 
 	/* If we still have work to do, ask for a new transaction. */
 	if (xmi_has_more_exchange_work(xmi) || xmi_has_postop_work(xmi)) {
-		trace_xfs_exchmaps_defer(tp->t_mountp, xmi);
+		trace_myxfs_exchmaps_defer(tp->t_mountp, xmi);
 		return -EAGAIN;
 	}
 
@@ -686,7 +686,7 @@ myxfs_exchmaps_estimate_overhead(
 	bmbt_blocks = myxfs_exchmaps_bmbt_blocks(mp, req);
 	rmapbt_blocks = myxfs_exchmaps_rmapbt_blocks(mp, req);
 
-	trace_xfs_exchmaps_overhead(mp, bmbt_blocks, rmapbt_blocks);
+	trace_myxfs_exchmaps_overhead(mp, bmbt_blocks, rmapbt_blocks);
 
 	/* Make sure the change in file block count doesn't overflow. */
 	if (check_add_overflow(req->ip1_bcount, bmbt_blocks, &req->ip1_bcount))
@@ -713,7 +713,7 @@ myxfs_exchmaps_estimate_overhead(
 		return -ENOSPC;
 
 	req->resblks = resblks;
-	trace_xfs_exchmaps_final_estimate(req);
+	trace_myxfs_exchmaps_final_estimate(req);
 	return 0;
 }
 
@@ -850,7 +850,7 @@ xmi_delta_nextents_step(
 		break;
 	}
 
-	trace_xfs_exchmaps_delta_nextents_step(mp, left, curr, new, right, ret,
+	trace_myxfs_exchmaps_delta_nextents_step(mp, left, curr, new, right, ret,
 			state);
 	return ret;
 }
@@ -989,7 +989,7 @@ myxfs_exchmaps_init_intent(
 	xmi->xmi_flags = req->flags & MYXFS_EXCHMAPS_PARAMS;
 
 	if (myxfs_exchmaps_whichfork(xmi) == MYXFS_ATTR_FORK) {
-		xmi->xmi_flags |= __XFS_EXCHMAPS_INO2_SHORTFORM;
+		xmi->xmi_flags |= __MYXFS_EXCHMAPS_INO2_SHORTFORM;
 		return xmi;
 	}
 
@@ -1018,7 +1018,7 @@ myxfs_exchmaps_init_intent(
 
 	if (S_ISDIR(VFS_I(xmi->xmi_ip2)->i_mode) ||
 	    S_ISLNK(VFS_I(xmi->xmi_ip2)->i_mode))
-		xmi->xmi_flags |= __XFS_EXCHMAPS_INO2_SHORTFORM;
+		xmi->xmi_flags |= __MYXFS_EXCHMAPS_INO2_SHORTFORM;
 
 	return xmi;
 }
@@ -1117,7 +1117,7 @@ myxfs_exchmaps_estimate(
 	 * Make sure that both forks have enough slack left in their extent
 	 * counters that the exchange operation will not overflow.
 	 */
-	trace_xfs_exchmaps_delta_nextents(req, d_nexts1, d_nexts2);
+	trace_myxfs_exchmaps_delta_nextents(req, d_nexts1, d_nexts2);
 	if (req->ip1 == req->ip2) {
 		error = xmi_ensure_delta_nextents(req, req->ip1,
 				d_nexts1 + d_nexts2);
@@ -1130,7 +1130,7 @@ myxfs_exchmaps_estimate(
 	if (error)
 		goto out_free;
 
-	trace_xfs_exchmaps_initial_estimate(req);
+	trace_myxfs_exchmaps_initial_estimate(req);
 	error = myxfs_exchmaps_estimate_overhead(req);
 out_free:
 	kmem_cache_free(myxfs_exchmaps_intent_cache, xmi);
@@ -1143,7 +1143,7 @@ myxfs_exchmaps_set_reflink(
 	struct myxfs_trans	*tp,
 	struct myxfs_inode	*ip)
 {
-	trace_xfs_reflink_set_inode_flag(ip);
+	trace_myxfs_reflink_set_inode_flag(ip);
 
 	ip->i_diflags2 |= MYXFS_DIFLAG2_REFLINK;
 	myxfs_trans_log_inode(tp, ip, MYXFS_ILOG_CORE);

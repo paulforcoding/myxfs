@@ -123,7 +123,7 @@ static struct workqueue_struct	*myxfs_mru_reap_wq;
  * zero if there's no need to schedule more work because the lists are empty.
  */
 STATIC unsigned long
-_xfs_mru_cache_migrate(
+_myxfs_mru_cache_migrate(
 	struct myxfs_mru_cache	*mru,
 	unsigned long		now)
 {
@@ -187,7 +187,7 @@ _xfs_mru_cache_migrate(
  * the cache than it should.
  */
 STATIC void
-_xfs_mru_cache_list_insert(
+_myxfs_mru_cache_list_insert(
 	struct myxfs_mru_cache	*mru,
 	struct myxfs_mru_cache_elem *elem)
 {
@@ -199,7 +199,7 @@ _xfs_mru_cache_list_insert(
 	 * zero and start the work queue timer if necessary.  Otherwise, set grp
 	 * to the number of group times that have elapsed since time zero.
 	 */
-	if (!_xfs_mru_cache_migrate(mru, now)) {
+	if (!_myxfs_mru_cache_migrate(mru, now)) {
 		mru->time_zero = now;
 		if (!mru->queued) {
 			mru->queued = 1;
@@ -225,7 +225,7 @@ _xfs_mru_cache_list_insert(
  * Sparse need special help with this to tell it we know what we are doing.
  */
 STATIC void
-_xfs_mru_cache_clear_reap_list(
+_myxfs_mru_cache_clear_reap_list(
 	struct myxfs_mru_cache	*mru)
 		__releases(mru->lock) __acquires(mru->lock)
 {
@@ -261,7 +261,7 @@ _xfs_mru_cache_clear_reap_list(
  * at each interval whether there is anything we need to do.
  */
 STATIC void
-_xfs_mru_cache_reap(
+_myxfs_mru_cache_reap(
 	struct work_struct	*work)
 {
 	struct myxfs_mru_cache	*mru =
@@ -273,8 +273,8 @@ _xfs_mru_cache_reap(
 		return;
 
 	spin_lock(&mru->lock);
-	next = _xfs_mru_cache_migrate(mru, jiffies);
-	_xfs_mru_cache_clear_reap_list(mru);
+	next = _myxfs_mru_cache_migrate(mru, jiffies);
+	_myxfs_mru_cache_clear_reap_list(mru);
 
 	mru->queued = next;
 	if ((mru->queued > 0)) {
@@ -355,7 +355,7 @@ myxfs_mru_cache_create(
 	INIT_RADIX_TREE(&mru->store, GFP_ATOMIC);
 	INIT_LIST_HEAD(&mru->reap_list);
 	spin_lock_init(&mru->lock);
-	INIT_DELAYED_WORK(&mru->work, _xfs_mru_cache_reap);
+	INIT_DELAYED_WORK(&mru->work, _myxfs_mru_cache_reap);
 
 	mru->grp_time  = grp_time;
 	mru->free_func = free_func;
@@ -391,8 +391,8 @@ myxfs_mru_cache_flush(
 		spin_lock(&mru->lock);
 	}
 
-	_xfs_mru_cache_migrate(mru, jiffies + mru->grp_count * mru->grp_time);
-	_xfs_mru_cache_clear_reap_list(mru);
+	_myxfs_mru_cache_migrate(mru, jiffies + mru->grp_count * mru->grp_time);
+	_myxfs_mru_cache_clear_reap_list(mru);
 
 	spin_unlock(&mru->lock);
 }
@@ -437,7 +437,7 @@ myxfs_mru_cache_insert(
 	error = radix_tree_insert(&mru->store, key, elem);
 	radix_tree_preload_end();
 	if (!error)
-		_xfs_mru_cache_list_insert(mru, elem);
+		_myxfs_mru_cache_list_insert(mru, elem);
 	spin_unlock(&mru->lock);
 
 	return error;
@@ -520,7 +520,7 @@ myxfs_mru_cache_lookup(
 	elem = radix_tree_lookup(&mru->store, key);
 	if (elem) {
 		list_del(&elem->list_node);
-		_xfs_mru_cache_list_insert(mru, elem);
+		_myxfs_mru_cache_list_insert(mru, elem);
 		__release(mru_lock); /* help sparse not be stupid */
 	} else
 		spin_unlock(&mru->lock);

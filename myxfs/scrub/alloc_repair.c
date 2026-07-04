@@ -556,7 +556,7 @@ xrep_abt_dispose_one(
 	trace_xrep_newbt_free_blocks(resv->pag, free_agbno, free_aglen,
 			ra->new_bnobt.oinfo.oi_owner);
 
-	error = __xfs_free_extent(sc->tp, resv->pag, free_agbno, free_aglen,
+	error = __myxfs_free_extent(sc->tp, resv->pag, free_agbno, free_aglen,
 			&ra->new_bnobt.oinfo, MYXFS_AG_RESV_IGNORE, true);
 	if (error)
 		return error;

@@ -3,8 +3,8 @@
  * Copyright (c) 2021-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_NLINKS_H__
-#define __XFS_SCRUB_NLINKS_H__
+#ifndef __MYXFS_SCRUB_NLINKS_H__
+#define __MYXFS_SCRUB_NLINKS_H__
 
 /* Live link count control structure. */
 struct xchk_nlink_ctrs {
@@ -106,4 +106,4 @@ xchk_nlink_total(struct myxfs_inode *ip, const struct xchk_nlink *live)
 	return ret + live->children;
 }
 
-#endif /* __XFS_SCRUB_NLINKS_H__ */
+#endif /* __MYXFS_SCRUB_NLINKS_H__ */

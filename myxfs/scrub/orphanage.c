@@ -252,7 +252,7 @@ xrep_orphanage_iolock_two(
 			return error;
 
 		/*
-		 * Normal XFS takes the IOLOCK before grabbing a transaction.
+		 * Normal MYXFS takes the IOLOCK before grabbing a transaction.
 		 * Scrub holds a transaction, which means that we can't block
 		 * on either IOLOCK.
 		 */

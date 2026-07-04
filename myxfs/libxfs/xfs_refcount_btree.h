@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_REFCOUNT_BTREE_H__
-#define	__XFS_REFCOUNT_BTREE_H__
+#ifndef __MYXFS_REFCOUNT_BTREE_H__
+#define	__MYXFS_REFCOUNT_BTREE_H__
 
 /*
  * Reference Count Btree on-disk structures
@@ -69,4 +69,4 @@ unsigned int myxfs_refcountbt_maxlevels_ondisk(void);
 int __init myxfs_refcountbt_init_cur_cache(void);
 void myxfs_refcountbt_destroy_cur_cache(void);
 
-#endif	/* __XFS_REFCOUNT_BTREE_H__ */
+#endif	/* __MYXFS_REFCOUNT_BTREE_H__ */

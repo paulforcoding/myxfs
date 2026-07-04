@@ -3,8 +3,8 @@
  * Copyright (C) 2018-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_XFILE_H__
-#define __XFS_SCRUB_XFILE_H__
+#ifndef __MYXFS_SCRUB_XFILE_H__
+#define __MYXFS_SCRUB_XFILE_H__
 
 struct xfile {
 	struct file		*file;
@@ -32,4 +32,4 @@ static inline unsigned long long xfile_bytes(struct xfile *xf)
 	return file_inode(xf->file)->i_blocks << SECTOR_SHIFT;
 }
 
-#endif /* __XFS_SCRUB_XFILE_H__ */
+#endif /* __MYXFS_SCRUB_XFILE_H__ */

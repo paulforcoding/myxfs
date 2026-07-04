@@ -3,8 +3,8 @@
  * Copyright (c) 2018-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_METAFILE_H__
-#define __XFS_METAFILE_H__
+#ifndef __MYXFS_METAFILE_H__
+#define __MYXFS_METAFILE_H__
 
 /* All metadata files must have these flags set. */
 #define MYXFS_METAFILE_DIFLAGS	(MYXFS_DIFLAG_IMMUTABLE | \
@@ -28,4 +28,4 @@ int myxfs_trans_metafile_iget(struct myxfs_trans *tp, myxfs_ino_t ino,
 int myxfs_metafile_iget(struct myxfs_mount *mp, myxfs_ino_t ino,
 		enum myxfs_metafile_type metafile_type, struct myxfs_inode **ipp);
 
-#endif /* __XFS_METAFILE_H__ */
+#endif /* __MYXFS_METAFILE_H__ */

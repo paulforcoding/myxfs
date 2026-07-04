@@ -3,21 +3,21 @@
  * Copyright (c) 2016 Oracle.
  * All Rights Reserved.
  */
-#ifndef __XFS_ONDISK_H
-#define __XFS_ONDISK_H
+#ifndef __MYXFS_ONDISK_H
+#define __MYXFS_ONDISK_H
 
 #define MYXFS_CHECK_STRUCT_SIZE(structname, size) \
 	static_assert(sizeof(structname) == (size), \
-		"XFS: sizeof(" #structname ") is wrong, expected " #size)
+		"MYXFS: sizeof(" #structname ") is wrong, expected " #size)
 
 #define MYXFS_CHECK_OFFSET(structname, member, off) \
 	static_assert(offsetof(structname, member) == (off), \
-		"XFS: offsetof(" #structname ", " #member ") is wrong, " \
+		"MYXFS: offsetof(" #structname ", " #member ") is wrong, " \
 		"expected " #off)
 
 #define MYXFS_CHECK_VALUE(value, expected) \
 	static_assert((value) == (expected), \
-		"XFS: value of " #value " is wrong, expected " #expected)
+		"MYXFS: value of " #value " is wrong, expected " #expected)
 
 #define MYXFS_CHECK_SB_OFFSET(field, offset) \
 	MYXFS_CHECK_OFFSET(struct myxfs_dsb, field, offset); \
@@ -129,7 +129,7 @@ myxfs_check_ondisk_structs(void)
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_dir2_sf_hdr,		10);
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_parent_rec,		12);
 
-	/* ondisk dir/attr structures from xfs/122 */
+	/* ondisk dir/attr structures from myxfs/122 */
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_attr_sf_entry,		3);
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_dir2_data_free,	4);
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_dir2_data_hdr,		16);
@@ -178,7 +178,7 @@ myxfs_check_ondisk_structs(void)
 	MYXFS_CHECK_OFFSET(struct myxfs_efi_log_format_32, efi_extents,	16);
 	MYXFS_CHECK_OFFSET(struct myxfs_efi_log_format_64, efi_extents,	16);
 
-	/* ondisk log structures from xfs/122 */
+	/* ondisk log structures from myxfs/122 */
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_unmount_log_format,		8);
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_xmd_log_format,		16);
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_xmi_log_format,		88);
@@ -228,7 +228,7 @@ myxfs_check_ondisk_structs(void)
 	MYXFS_CHECK_VALUE(MYXFS_DQ_BIGTIME_EXPIRY_MAX << MYXFS_DQ_BIGTIME_SHIFT,
 			16299260424LL);
 
-	/* superblock field checks we got from xfs/122 */
+	/* superblock field checks we got from myxfs/122 */
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_dsb,		288);
 	MYXFS_CHECK_STRUCT_SIZE(struct myxfs_sb,		288);
 	MYXFS_CHECK_SB_OFFSET(sb_magicnum,		0);
@@ -293,4 +293,4 @@ myxfs_check_ondisk_structs(void)
 	MYXFS_CHECK_SB_OFFSET(sb_pad,			281);
 }
 
-#endif /* __XFS_ONDISK_H */
+#endif /* __MYXFS_ONDISK_H */

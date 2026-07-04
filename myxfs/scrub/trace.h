@@ -10,8 +10,8 @@
 #undef TRACE_SYSTEM
 #define TRACE_SYSTEM myxfs_scrub
 
-#if !defined(_TRACE_XFS_SCRUB_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
-#define _TRACE_XFS_SCRUB_TRACE_H
+#if !defined(_TRACE_MYXFS_SCRUB_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
+#define _TRACE_MYXFS_SCRUB_TRACE_H
 
 #include <linux/tracepoint.h>
 #include "xfs_bit.h"
@@ -3607,7 +3607,7 @@ DEFINE_XCHK_METAPATH_EVENT(xrep_metapath_link);
 
 #endif /* IS_ENABLED(CONFIG_XFS_ONLINE_REPAIR) */
 
-#endif /* _TRACE_XFS_SCRUB_TRACE_H */
+#endif /* _TRACE_MYXFS_SCRUB_TRACE_H */
 
 #undef TRACE_INCLUDE_PATH
 #define TRACE_INCLUDE_PATH .

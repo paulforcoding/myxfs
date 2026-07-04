@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_RMAP_H__
-#define __XFS_RMAP_H__
+#ifndef __MYXFS_RMAP_H__
+#define __MYXFS_RMAP_H__
 
 struct myxfs_perag;
 
@@ -191,7 +191,7 @@ void myxfs_rmap_free_extent(struct myxfs_trans *tp, myxfs_agnumber_t agno,
 
 int myxfs_rmap_finish_one(struct myxfs_trans *tp, struct myxfs_rmap_intent *ri,
 		struct myxfs_btree_cur **pcur);
-int __xfs_rmap_finish_intent(struct myxfs_btree_cur *rcur,
+int __myxfs_rmap_finish_intent(struct myxfs_btree_cur *rcur,
 		enum myxfs_rmap_intent_type op, myxfs_agblock_t bno,
 		myxfs_extlen_t len, const struct myxfs_owner_info *oinfo,
 		bool unwritten);
@@ -269,4 +269,4 @@ void myxfs_rmap_hook_del(struct myxfs_group *xg, struct myxfs_rmap_hook *hook);
 void myxfs_rmap_hook_setup(struct myxfs_rmap_hook *hook, notifier_fn_t mod_fn);
 #endif
 
-#endif	/* __XFS_RMAP_H__ */
+#endif	/* __MYXFS_RMAP_H__ */

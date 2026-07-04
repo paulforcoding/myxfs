@@ -50,7 +50,7 @@
  * ============================
  *
  * This is the most involved of all the AG space btree rebuilds.  Everywhere
- * else in XFS we lock inodes and then AG data structures, but generating the
+ * else in MYXFS we lock inodes and then AG data structures, but generating the
  * list of rmap records requires that we be able to scan both block mapping
  * btrees of every inode in the filesystem to see if it owns any extents in
  * this AG.  We can't tolerate any inode updates while we do this, so we
@@ -488,7 +488,7 @@ xrep_rmap_scan_iext(
 	struct myxfs_iext_cursor	icur;
 	int			error;
 
-	for_each_xfs_iext(ifp, &icur, &rec) {
+	for_each_myxfs_iext(ifp, &icur, &rec) {
 		if (isnullstartblock(rec.br_startblock))
 			continue;
 		error = xrep_rmap_visit_bmbt(NULL, &rec, rf);
@@ -1560,7 +1560,7 @@ xrep_rmapbt_live_update(
 
 	mutex_lock(&rr->lock);
 	mcur = myxfs_rmapbt_mem_cursor(rr->sc->sa.pag, tp, &rr->rmap_btree);
-	error = __xfs_rmap_finish_intent(mcur, action, p->startblock,
+	error = __myxfs_rmap_finish_intent(mcur, action, p->startblock,
 			p->blockcount, &p->oinfo, p->unwritten);
 	myxfs_btree_del_cursor(mcur, error);
 	if (error)

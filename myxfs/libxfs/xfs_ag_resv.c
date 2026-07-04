@@ -89,7 +89,7 @@ myxfs_ag_resv_critical(
 		return false;
 	}
 
-	trace_xfs_ag_resv_critical(pag, type, avail);
+	trace_myxfs_ag_resv_critical(pag, type, avail);
 
 	/* Critically low if less than 10% or max btree height remains. */
 	return MYXFS_TEST_ERROR(avail < orig / 10 ||
@@ -121,21 +121,21 @@ myxfs_ag_resv_needed(
 		ASSERT(0);
 	}
 
-	trace_xfs_ag_resv_needed(pag, type, len);
+	trace_myxfs_ag_resv_needed(pag, type, len);
 
 	return len;
 }
 
 /* Clean out a reservation */
 static void
-__xfs_ag_resv_free(
+__myxfs_ag_resv_free(
 	struct myxfs_perag		*pag,
 	enum myxfs_ag_resv_type		type)
 {
 	struct myxfs_ag_resv		*resv;
 	myxfs_extlen_t			oldresv;
 
-	trace_xfs_ag_resv_free(pag, type, 0);
+	trace_myxfs_ag_resv_free(pag, type, 0);
 
 	resv = myxfs_perag_resv(pag, type);
 	if (pag_agno(pag) == 0)
@@ -160,12 +160,12 @@ void
 myxfs_ag_resv_free(
 	struct myxfs_perag		*pag)
 {
-	__xfs_ag_resv_free(pag, MYXFS_AG_RESV_RMAPBT);
-	__xfs_ag_resv_free(pag, MYXFS_AG_RESV_METADATA);
+	__myxfs_ag_resv_free(pag, MYXFS_AG_RESV_RMAPBT);
+	__myxfs_ag_resv_free(pag, MYXFS_AG_RESV_METADATA);
 }
 
 static int
-__xfs_ag_resv_init(
+__myxfs_ag_resv_init(
 	struct myxfs_perag		*pag,
 	enum myxfs_ag_resv_type		type,
 	myxfs_extlen_t			ask,
@@ -207,7 +207,7 @@ __xfs_ag_resv_init(
 	else
 		error = myxfs_dec_fdblocks(mp, hidden_space, true);
 	if (error) {
-		trace_xfs_ag_resv_init_error(pag, error, _RET_IP_);
+		trace_myxfs_ag_resv_init_error(pag, error, _RET_IP_);
 		myxfs_warn(mp,
 "Per-AG reservation for AG %u failed.  Filesystem may run out of space.",
 				pag_agno(pag));
@@ -228,7 +228,7 @@ __xfs_ag_resv_init(
 	resv->ar_orig_reserved = hidden_space;
 	resv->ar_reserved = ask - used;
 
-	trace_xfs_ag_resv_init(pag, type, ask);
+	trace_myxfs_ag_resv_init(pag, type, ask);
 	return 0;
 }
 
@@ -256,7 +256,7 @@ myxfs_ag_resv_init(
 		if (error)
 			goto out;
 
-		error = __xfs_ag_resv_init(pag, MYXFS_AG_RESV_METADATA,
+		error = __myxfs_ag_resv_init(pag, MYXFS_AG_RESV_METADATA,
 				ask, used);
 		if (error) {
 			/*
@@ -275,7 +275,7 @@ myxfs_ag_resv_init(
 			if (error)
 				goto out;
 
-			error = __xfs_ag_resv_init(pag, MYXFS_AG_RESV_METADATA,
+			error = __myxfs_ag_resv_init(pag, MYXFS_AG_RESV_METADATA,
 					ask, used);
 			if (error)
 				goto out;
@@ -292,7 +292,7 @@ myxfs_ag_resv_init(
 		if (error)
 			goto out;
 
-		error = __xfs_ag_resv_init(pag, MYXFS_AG_RESV_RMAPBT, ask, used);
+		error = __myxfs_ag_resv_init(pag, MYXFS_AG_RESV_RMAPBT, ask, used);
 		if (error)
 			goto out;
 		if (ask)
@@ -343,7 +343,7 @@ myxfs_ag_resv_alloc_extent(
 	myxfs_extlen_t			len;
 	uint				field;
 
-	trace_xfs_ag_resv_alloc_extent(pag, type, args->len);
+	trace_myxfs_ag_resv_alloc_extent(pag, type, args->len);
 
 	switch (type) {
 	case MYXFS_AG_RESV_AGFL:
@@ -385,7 +385,7 @@ myxfs_ag_resv_free_extent(
 	myxfs_extlen_t			leftover;
 	struct myxfs_ag_resv		*resv;
 
-	trace_xfs_ag_resv_free_extent(pag, type, len);
+	trace_myxfs_ag_resv_free_extent(pag, type, len);
 
 	switch (type) {
 	case MYXFS_AG_RESV_AGFL:

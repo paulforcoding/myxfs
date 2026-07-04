@@ -3,8 +3,8 @@
  * Copyright (C) 2018-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_AGB_BITMAP_H__
-#define __XFS_SCRUB_AGB_BITMAP_H__
+#ifndef __MYXFS_SCRUB_AGB_BITMAP_H__
+#define __MYXFS_SCRUB_AGB_BITMAP_H__
 
 /* Bitmaps, but for type-checked for myxfs_agblock_t */
 
@@ -70,4 +70,4 @@ static inline uint32_t xagb_bitmap_count_set_regions(struct xagb_bitmap *b)
 	return xbitmap32_count_set_regions(&b->agbitmap);
 }
 
-#endif	/* __XFS_SCRUB_AGB_BITMAP_H__ */
+#endif	/* __MYXFS_SCRUB_AGB_BITMAP_H__ */

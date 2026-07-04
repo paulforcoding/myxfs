@@ -111,7 +111,7 @@ myxfs_ail_next(
  * item in the AIL.
  */
 static myxfs_lsn_t
-__xfs_ail_min_lsn(
+__myxfs_ail_min_lsn(
 	struct myxfs_ail		*ailp)
 {
 	struct myxfs_log_item	*lip = myxfs_ail_min(ailp);
@@ -128,7 +128,7 @@ myxfs_ail_min_lsn(
 	myxfs_lsn_t		lsn;
 
 	spin_lock(&ailp->ail_lock);
-	lsn = __xfs_ail_min_lsn(ailp);
+	lsn = __myxfs_ail_min_lsn(ailp);
 	spin_unlock(&ailp->ail_lock);
 
 	return lsn;
@@ -236,7 +236,7 @@ out:
 }
 
 static struct myxfs_log_item *
-__xfs_trans_ail_cursor_last(
+__myxfs_trans_ail_cursor_last(
 	struct myxfs_ail		*ailp,
 	myxfs_lsn_t		lsn)
 {
@@ -262,7 +262,7 @@ myxfs_trans_ail_cursor_last(
 	myxfs_lsn_t		lsn)
 {
 	myxfs_trans_ail_cursor_init(ailp, cur);
-	cur->item = __xfs_trans_ail_cursor_last(ailp, lsn);
+	cur->item = __myxfs_trans_ail_cursor_last(ailp, lsn);
 	return cur->item;
 }
 
@@ -290,7 +290,7 @@ myxfs_ail_splice(
 	 */
 	lip = cur ? cur->item : NULL;
 	if (!lip || (uintptr_t)lip & 1)
-		lip = __xfs_trans_ail_cursor_last(ailp, lsn);
+		lip = __myxfs_trans_ail_cursor_last(ailp, lsn);
 
 	/*
 	 * If a cursor is provided, we know we're processing the AIL
@@ -344,7 +344,7 @@ myxfs_ail_delete(
  * avoiding the transient zero-reference state that leads to use-after-free.
  */
 static inline int
-xfsaild_resubmit_item(
+myxfsaild_resubmit_item(
 	struct myxfs_log_item	*lip,
 	struct list_head	*buffer_list)
 {
@@ -371,7 +371,7 @@ xfsaild_resubmit_item(
 }
 
 static inline uint
-xfsaild_push_item(
+myxfsaild_push_item(
 	struct myxfs_ail		*ailp,
 	struct myxfs_log_item	*lip)
 {
@@ -391,7 +391,7 @@ xfsaild_push_item(
 	if (!lip->li_ops->iop_push)
 		return MYXFS_ITEM_PINNED;
 	if (test_bit(MYXFS_LI_FAILED, &lip->li_flags))
-		return xfsaild_resubmit_item(lip, &ailp->ail_buf_list);
+		return myxfsaild_resubmit_item(lip, &ailp->ail_buf_list);
 	return lip->li_ops->iop_push(lip, &ailp->ail_buf_list);
 }
 
@@ -421,7 +421,7 @@ myxfs_ail_calc_push_target(
 		return NULLCOMMITLSN;
 
 	max_lsn = lip->li_lsn;
-	min_lsn = __xfs_ail_min_lsn(ailp);
+	min_lsn = __myxfs_ail_min_lsn(ailp);
 
 	/*
 	 * If we are supposed to push all the items in the AIL, we want to push
@@ -464,7 +464,7 @@ myxfs_ail_calc_push_target(
 }
 
 static long
-xfsaild_push(
+myxfsaild_push(
 	struct myxfs_ail		*ailp)
 {
 	struct myxfs_mount	*mp = ailp->ail_log->l_mp;
@@ -520,11 +520,11 @@ xfsaild_push(
 		 * rely on the AIL cursor implementation to be able to deal with
 		 * the dropped lock.
 		 */
-		lock_result = xfsaild_push_item(ailp, lip);
+		lock_result = myxfsaild_push_item(ailp, lip);
 		switch (lock_result) {
 		case MYXFS_ITEM_SUCCESS:
 			MYXFS_STATS_INC(mp, xs_push_ail_success);
-			trace_xfs_ail_push(lip);
+			trace_myxfs_ail_push(lip);
 
 			ailp->ail_last_pushed_lsn = lsn;
 			break;
@@ -542,7 +542,7 @@ xfsaild_push(
 			 * AIL is being flushed.
 			 */
 			MYXFS_STATS_INC(mp, xs_push_ail_flushing);
-			trace_xfs_ail_flushing(lip);
+			trace_myxfs_ail_flushing(lip);
 
 			flushing++;
 			ailp->ail_last_pushed_lsn = lsn;
@@ -550,14 +550,14 @@ xfsaild_push(
 
 		case MYXFS_ITEM_PINNED:
 			MYXFS_STATS_INC(mp, xs_push_ail_pinned);
-			trace_xfs_ail_pinned(lip);
+			trace_myxfs_ail_pinned(lip);
 
 			stuck++;
 			ailp->ail_log_flush++;
 			break;
 		case MYXFS_ITEM_LOCKED:
 			MYXFS_STATS_INC(mp, xs_push_ail_locked);
-			trace_xfs_ail_locked(lip);
+			trace_myxfs_ail_locked(lip);
 
 			stuck++;
 			break;
@@ -633,7 +633,7 @@ out_done:
 }
 
 static int
-xfsaild(
+myxfsaild(
 	void		*data)
 {
 	struct myxfs_ail	*ailp = data;
@@ -702,7 +702,7 @@ xfsaild(
 
 		try_to_freeze();
 
-		tout = xfsaild_push(ailp);
+		tout = myxfsaild_push(ailp);
 	}
 
 	memalloc_noreclaim_restore(noreclaim_flag);
@@ -732,7 +732,7 @@ myxfs_ail_push_all_sync(
 }
 
 void
-__xfs_ail_assign_tail_lsn(
+__myxfs_ail_assign_tail_lsn(
 	struct myxfs_ail		*ailp)
 {
 	struct xlog		*log = ailp->ail_log;
@@ -743,13 +743,13 @@ __xfs_ail_assign_tail_lsn(
 	if (xlog_is_shutdown(log))
 		return;
 
-	tail_lsn = __xfs_ail_min_lsn(ailp);
+	tail_lsn = __myxfs_ail_min_lsn(ailp);
 	if (!tail_lsn)
 		tail_lsn = ailp->ail_head_lsn;
 
 	WRITE_ONCE(log->l_tail_space,
 			xlog_lsn_sub(log, ailp->ail_head_lsn, tail_lsn));
-	trace_xfs_log_assign_tail_lsn(log, tail_lsn);
+	trace_myxfs_log_assign_tail_lsn(log, tail_lsn);
 	atomic64_set(&log->l_tail_lsn, tail_lsn);
 }
 
@@ -769,12 +769,12 @@ myxfs_ail_update_finish(
 	struct xlog		*log = ailp->ail_log;
 
 	/* If the tail lsn hasn't changed, don't do updates or wakeups. */
-	if (!old_lsn || old_lsn == __xfs_ail_min_lsn(ailp)) {
+	if (!old_lsn || old_lsn == __myxfs_ail_min_lsn(ailp)) {
 		spin_unlock(&ailp->ail_lock);
 		return;
 	}
 
-	__xfs_ail_assign_tail_lsn(ailp);
+	__myxfs_ail_assign_tail_lsn(ailp);
 	if (list_empty(&ailp->ail_head))
 		wake_up_all(&ailp->ail_empty);
 	spin_unlock(&ailp->ail_lock);
@@ -826,13 +826,13 @@ myxfs_trans_ail_update_bulk(
 			if (MYXFS_LSN_CMP(lsn, lip->li_lsn) <= 0)
 				continue;
 
-			trace_xfs_ail_move(lip, lip->li_lsn, lsn);
+			trace_myxfs_ail_move(lip, lip->li_lsn, lsn);
 			if (mlip == lip && !tail_lsn)
 				tail_lsn = lip->li_lsn;
 
 			myxfs_ail_delete(ailp, lip);
 		} else {
-			trace_xfs_ail_insert(lip, 0, lsn);
+			trace_myxfs_ail_insert(lip, 0, lsn);
 		}
 		lip->li_lsn = lsn;
 		list_add_tail(&lip->li_ail, &tmp);
@@ -883,7 +883,7 @@ myxfs_ail_delete_one(
 	struct myxfs_log_item	*mlip = myxfs_ail_min(ailp);
 	myxfs_lsn_t		lsn = lip->li_lsn;
 
-	trace_xfs_ail_delete(lip, mlip->li_lsn, lip->li_lsn);
+	trace_myxfs_ail_delete(lip, mlip->li_lsn, lip->li_lsn);
 	myxfs_ail_delete(ailp, lip);
 	clear_bit(MYXFS_LI_IN_AIL, &lip->li_flags);
 	lip->li_lsn = 0;
@@ -938,7 +938,7 @@ myxfs_trans_ail_init(
 	INIT_LIST_HEAD(&ailp->ail_buf_list);
 	init_waitqueue_head(&ailp->ail_empty);
 
-	ailp->ail_task = kthread_run(xfsaild, ailp, "myxfsaild/%s",
+	ailp->ail_task = kthread_run(myxfsaild, ailp, "myxfsaild/%s",
 				mp->m_super->s_id);
 	if (IS_ERR(ailp->ail_task))
 		goto out_free_ailp;

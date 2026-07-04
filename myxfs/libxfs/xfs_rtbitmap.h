@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_RTBITMAP_H__
-#define	__XFS_RTBITMAP_H__
+#ifndef __MYXFS_RTBITMAP_H__
+#define	__MYXFS_RTBITMAP_H__
 
 #include "xfs_rtgroup.h"
 
@@ -441,4 +441,4 @@ myxfs_rtbitmap_blockcount_len(struct myxfs_mount *mp, myxfs_rtbxlen_t rtextents)
 }
 #endif /* CONFIG_XFS_RT */
 
-#endif /* __XFS_RTBITMAP_H__ */
+#endif /* __MYXFS_RTBITMAP_H__ */

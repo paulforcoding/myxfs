@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2002-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ATTR_H__
-#define	__XFS_ATTR_H__
+#ifndef __MYXFS_ATTR_H__
+#define	__MYXFS_ATTR_H__
 
 struct myxfs_inode;
 struct myxfs_da_args;
@@ -649,4 +649,4 @@ void myxfs_attr_intent_destroy_cache(void);
 int myxfs_attr_sf_totsize(struct myxfs_inode *dp);
 int myxfs_attr_add_fork(struct myxfs_inode *ip, int size, int rsvd);
 
-#endif	/* __XFS_ATTR_H__ */
+#endif	/* __MYXFS_ATTR_H__ */

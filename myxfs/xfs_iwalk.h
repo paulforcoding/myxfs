@@ -3,8 +3,8 @@
  * Copyright (C) 2019 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_IWALK_H__
-#define __XFS_IWALK_H__
+#ifndef __MYXFS_IWALK_H__
+#define __MYXFS_IWALK_H__
 
 /*
  * Return codes for the inode/inobt walk function are 0 to continue iterating,
@@ -41,4 +41,4 @@ int myxfs_inobt_walk(struct myxfs_mount *mp, struct myxfs_trans *tp,
 		myxfs_inobt_walk_fn inobt_walk_fn, unsigned int inobt_records,
 		void *data);
 
-#endif /* __XFS_IWALK_H__ */
+#endif /* __MYXFS_IWALK_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_SUPER_H__
-#define __XFS_SUPER_H__
+#ifndef __MYXFS_SUPER_H__
+#define __MYXFS_SUPER_H__
 
 #include <linux/exportfs.h>
 
@@ -64,7 +64,7 @@ extern void myxfs_qm_exit(void);
 # define MYXFS_DBG_STRING		"no debug"
 #endif
 
-#define MYXFS_VERSION_STRING	"SGI XFS"
+#define MYXFS_VERSION_STRING	"SGI MYXFS"
 #define MYXFS_BUILD_OPTIONS	MYXFS_ACL_STRING \
 				MYXFS_SECURITY_STRING \
 				MYXFS_REALTIME_STRING \
@@ -102,4 +102,4 @@ extern struct workqueue_struct *myxfs_discard_wq;
 
 struct dentry *myxfs_debugfs_mkdir(const char *name, struct dentry *parent);
 
-#endif	/* __XFS_SUPER_H__ */
+#endif	/* __MYXFS_SUPER_H__ */

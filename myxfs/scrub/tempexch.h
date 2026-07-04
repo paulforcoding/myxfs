@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_TEMPEXCH_H__
-#define __XFS_SCRUB_TEMPEXCH_H__
+#ifndef __MYXFS_SCRUB_TEMPEXCH_H__
+#define __MYXFS_SCRUB_TEMPEXCH_H__
 
 #ifdef CONFIG_XFS_ONLINE_REPAIR
 struct xrep_tempexch {
@@ -19,4 +19,4 @@ int xrep_tempexch_trans_alloc(struct myxfs_scrub *sc, int whichfork,
 int xrep_tempexch_contents(struct myxfs_scrub *sc, struct xrep_tempexch *ti);
 #endif /* CONFIG_XFS_ONLINE_REPAIR */
 
-#endif /* __XFS_SCRUB_TEMPEXCH_H__ */
+#endif /* __MYXFS_SCRUB_TEMPEXCH_H__ */

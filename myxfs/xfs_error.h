@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_ERROR_H__
-#define	__XFS_ERROR_H__
+#ifndef	__MYXFS_ERROR_H__
+#define	__MYXFS_ERROR_H__
 
 struct myxfs_mount;
 
@@ -74,8 +74,8 @@ extern int myxfs_errortag_clearall(struct myxfs_mount *mp);
 #endif /* DEBUG */
 
 /*
- * XFS panic tags -- allow a call to myxfs_alert_tag() be turned into
- *			a panic by setting fs.xfs.panic_mask in a sysctl.
+ * MYXFS panic tags -- allow a call to myxfs_alert_tag() be turned into
+ *			a panic by setting fs.myxfs.panic_mask in a sysctl.
  */
 #define		MYXFS_NO_PTAG			0u
 #define		MYXFS_PTAG_IFLUSH			(1u << 0)
@@ -110,4 +110,4 @@ extern int myxfs_errortag_clearall(struct myxfs_mount *mp);
 	{ MYXFS_PTAG_FSBLOCK_ZERO,	"fsb_zero" }, \
 	{ MYXFS_PTAG_VERIFIER_ERROR,	"verifier" }
 
-#endif	/* __XFS_ERROR_H__ */
+#endif	/* __MYXFS_ERROR_H__ */

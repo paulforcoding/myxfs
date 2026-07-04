@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_QUOTA_DEFS_H__
-#define __XFS_QUOTA_DEFS_H__
+#ifndef __MYXFS_QUOTA_DEFS_H__
+#define __MYXFS_QUOTA_DEFS_H__
 
 /*
  * Quota definitions shared between user and kernel source trees.
@@ -186,4 +186,4 @@ int myxfs_dqinode_metadir_link(struct myxfs_inode *dp, myxfs_dqtype_t type,
 int myxfs_dqinode_mkdir_parent(struct myxfs_mount *mp, struct myxfs_inode **dpp);
 int myxfs_dqinode_load_parent(struct myxfs_trans *tp, struct myxfs_inode **dpp);
 
-#endif	/* __XFS_QUOTA_H__ */
+#endif	/* __MYXFS_QUOTA_H__ */

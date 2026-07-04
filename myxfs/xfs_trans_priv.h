@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_TRANS_PRIV_H__
-#define	__XFS_TRANS_PRIV_H__
+#ifndef __MYXFS_TRANS_PRIV_H__
+#define	__MYXFS_TRANS_PRIV_H__
 
 struct xlog;
 struct myxfs_log_item;
@@ -131,7 +131,7 @@ struct myxfs_log_item *	myxfs_trans_ail_cursor_next(struct myxfs_ail *ailp,
 					struct myxfs_ail_cursor *cur);
 void			myxfs_trans_ail_cursor_done(struct myxfs_ail_cursor *cur);
 
-void			__xfs_ail_assign_tail_lsn(struct myxfs_ail *ailp);
+void			__myxfs_ail_assign_tail_lsn(struct myxfs_ail *ailp);
 
 static inline void
 myxfs_ail_assign_tail_lsn(
@@ -139,7 +139,7 @@ myxfs_ail_assign_tail_lsn(
 {
 
 	spin_lock(&ailp->ail_lock);
-	__xfs_ail_assign_tail_lsn(ailp);
+	__myxfs_ail_assign_tail_lsn(ailp);
 	spin_unlock(&ailp->ail_lock);
 }
 
@@ -195,4 +195,4 @@ myxfs_set_li_failed(
 	}
 }
 
-#endif	/* __XFS_TRANS_PRIV_H__ */
+#endif	/* __MYXFS_TRANS_PRIV_H__ */

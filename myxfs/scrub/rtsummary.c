@@ -114,7 +114,7 @@ xchk_setup_rtsummary(
 /* Helper functions to record suminfo words in an xfile. */
 
 static inline int
-xfsum_load(
+myxfsum_load(
 	struct myxfs_scrub	*sc,
 	myxfs_rtsumoff_t		sumoff,
 	union myxfs_suminfo_raw	*rawinfo)
@@ -125,7 +125,7 @@ xfsum_load(
 }
 
 static inline int
-xfsum_store(
+myxfsum_store(
 	struct myxfs_scrub	*sc,
 	myxfs_rtsumoff_t		sumoff,
 	const union myxfs_suminfo_raw rawinfo)
@@ -136,7 +136,7 @@ xfsum_store(
 }
 
 inline int
-xfsum_copyout(
+myxfsum_copyout(
 	struct myxfs_scrub	*sc,
 	myxfs_rtsumoff_t		sumoff,
 	union myxfs_suminfo_raw	*rawinfo,
@@ -197,7 +197,7 @@ xchk_rtsum_record_free(
 	}
 
 	/* Bump the summary count. */
-	error = xfsum_load(sc, offs, &v);
+	error = myxfsum_load(sc, offs, &v);
 	if (error)
 		return error;
 
@@ -205,7 +205,7 @@ xchk_rtsum_record_free(
 	trace_xchk_rtsum_record_free(mp, rec->ar_startext, rec->ar_extcount,
 			lenlog, offs, value);
 
-	return xfsum_store(sc, offs, v);
+	return myxfsum_store(sc, offs, v);
 }
 
 /* Compute the realtime summary from the realtime bitmap. */
@@ -282,7 +282,7 @@ xchk_rtsum_compare(
 			return error;
 
 		/* Read a block's worth of computed rtsummary file. */
-		error = xfsum_copyout(sc, sumoff, rts->words, mp->m_blockwsize);
+		error = myxfsum_copyout(sc, sumoff, rts->words, mp->m_blockwsize);
 		if (error) {
 			myxfs_rtbuf_cache_relse(&rts->args);
 			return error;

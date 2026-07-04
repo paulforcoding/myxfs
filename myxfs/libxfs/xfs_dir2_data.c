@@ -96,7 +96,7 @@ myxfs_dir2_data_max_leaf_entries(
  * Return NULL if the buffer is good, otherwise the address of the error.
  */
 myxfs_failaddr_t
-__xfs_dir3_data_check(
+__myxfs_dir3_data_check(
 	struct myxfs_inode	*dp,		/* incore inode pointer */
 	struct myxfs_buf		*bp)		/* data block's buffer */
 {
@@ -299,7 +299,7 @@ myxfs_dir3_data_check(
 {
 	myxfs_failaddr_t		fa;
 
-	fa = __xfs_dir3_data_check(dp, bp);
+	fa = __myxfs_dir3_data_check(dp, bp);
 	if (!fa)
 		return;
 	myxfs_corruption_error(__func__, MYXFS_ERRLEVEL_LOW, dp->i_mount,
@@ -327,7 +327,7 @@ myxfs_dir3_data_verify(
 		if (!myxfs_log_check_lsn(mp, be64_to_cpu(hdr3->lsn)))
 			return __this_address;
 	}
-	return __xfs_dir3_data_check(NULL, bp);
+	return __myxfs_dir3_data_check(NULL, bp);
 }
 
 /*
@@ -456,7 +456,7 @@ myxfs_dir3_data_read(
 	/* Check things that we can't do in the verifier. */
 	fa = myxfs_dir3_data_header_check(*bpp, owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(*bpp, fa);
+		__myxfs_buf_mark_corrupt(*bpp, fa);
 		myxfs_trans_brelse(tp, *bpp);
 		*bpp = NULL;
 		myxfs_dirattr_mark_sick(dp, MYXFS_DATA_FORK);

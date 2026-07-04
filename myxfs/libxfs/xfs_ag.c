@@ -135,7 +135,7 @@ myxfs_free_perag_range(
 
 /* Find the size of the AG, in blocks. */
 static myxfs_agblock_t
-__xfs_ag_block_count(
+__myxfs_ag_block_count(
 	struct myxfs_mount	*mp,
 	myxfs_agnumber_t		agno,
 	myxfs_agnumber_t		agcount,
@@ -153,13 +153,13 @@ myxfs_ag_block_count(
 	struct myxfs_mount	*mp,
 	myxfs_agnumber_t		agno)
 {
-	return __xfs_ag_block_count(mp, agno, mp->m_sb.sb_agcount,
+	return __myxfs_ag_block_count(mp, agno, mp->m_sb.sb_agcount,
 			mp->m_sb.sb_dblocks);
 }
 
 /* Calculate the first and last possible inode number in an AG. */
 static void
-__xfs_agino_range(
+__myxfs_agino_range(
 	struct myxfs_mount	*mp,
 	myxfs_agblock_t		eoag,
 	myxfs_agino_t		*first,
@@ -189,7 +189,7 @@ myxfs_agino_range(
 	myxfs_agino_t		*first,
 	myxfs_agino_t		*last)
 {
-	return __xfs_agino_range(mp, myxfs_ag_block_count(mp, agno), first, last);
+	return __myxfs_agino_range(mp, myxfs_ag_block_count(mp, agno), first, last);
 }
 
 /*
@@ -205,10 +205,10 @@ myxfs_update_last_ag_size(
 
 	if (!pag)
 		return -EFSCORRUPTED;
-	pag_group(pag)->xg_block_count = __xfs_ag_block_count(mp,
+	pag_group(pag)->xg_block_count = __myxfs_ag_block_count(mp,
 			prev_agcount - 1, mp->m_sb.sb_agcount,
 			mp->m_sb.sb_dblocks);
-	__xfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
+	__myxfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
 			&pag->agino_max);
 	myxfs_perag_rele(pag);
 	return 0;
@@ -242,10 +242,10 @@ myxfs_perag_alloc(
 	/*
 	 * Pre-calculated geometry
 	 */
-	pag_group(pag)->xg_block_count = __xfs_ag_block_count(mp, index, agcount,
+	pag_group(pag)->xg_block_count = __myxfs_ag_block_count(mp, index, agcount,
 				dblocks);
 	pag_group(pag)->xg_min_gbno = MYXFS_AGFL_BLOCK(mp) + 1;
-	__xfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
+	__myxfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
 			&pag->agino_max);
 
 	error = myxfs_group_insert(mp, pag_group(pag), index, XG_TYPE_AG);
@@ -855,7 +855,7 @@ myxfs_ag_shrink_space(
 
 	/* Update perag geometry */
 	pag_group(pag)->xg_block_count -= delta;
-	__xfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
+	__myxfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
 			&pag->agino_max);
 
 	myxfs_ialloc_log_agi(*tpp, agibp, MYXFS_AGI_LENGTH);
@@ -927,7 +927,7 @@ myxfs_ag_extend_space(
 
 	/* Update perag geometry */
 	pag_group(pag)->xg_block_count = be32_to_cpu(agf->agf_length);
-	__xfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
+	__myxfs_agino_range(mp, pag_group(pag)->xg_block_count, &pag->agino_min,
 			&pag->agino_max);
 	return 0;
 }

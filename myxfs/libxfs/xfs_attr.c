@@ -122,7 +122,7 @@ myxfs_attr_fillstate(myxfs_da_state_t *state)
 	myxfs_da_state_blk_t *blk;
 	int level;
 
-	trace_xfs_attr_fillstate(state->args);
+	trace_myxfs_attr_fillstate(state->args);
 
 	/*
 	 * Roll down the "path" in the state structure, storing the on-disk
@@ -170,7 +170,7 @@ myxfs_attr_refillstate(myxfs_da_state_t *state)
 	myxfs_da_state_blk_t *blk;
 	int level, error;
 
-	trace_xfs_attr_refillstate(state->args);
+	trace_myxfs_attr_refillstate(state->args);
 
 	/*
 	 * Roll down the "path" in the state structure, storing the on-disk
@@ -405,7 +405,7 @@ myxfs_attr_sf_addname(
 
 	attr->xattri_dela_state = MYXFS_DAS_LEAF_ADD;
 out:
-	trace_xfs_attr_sf_addname_return(attr->xattri_dela_state, args->dp);
+	trace_myxfs_attr_sf_addname_return(attr->xattri_dela_state, args->dp);
 	return error;
 }
 
@@ -538,7 +538,7 @@ myxfs_attr_leaf_addname(
 		if (!(args->op_flags & MYXFS_DA_OP_REPLACE))
 			goto out_brelse;
 
-		trace_xfs_attr_leaf_replace(args);
+		trace_myxfs_attr_leaf_replace(args);
 		/*
 		 * Save the existing remote attr state so that the current
 		 * values reflect the state of the new attribute we are about to
@@ -570,7 +570,7 @@ myxfs_attr_leaf_addname(
 			myxfs_attr_complete_op(attr, MYXFS_DAS_LEAF_REPLACE);
 	}
 
-	trace_xfs_attr_leaf_addname_return(attr->xattri_dela_state, args->dp);
+	trace_myxfs_attr_leaf_addname_return(attr->xattri_dela_state, args->dp);
 	return 0;
 
 out_brelse:
@@ -616,7 +616,7 @@ myxfs_attr_node_addname(
 		attr->xattri_dela_state = myxfs_attr_complete_op(attr,
 							MYXFS_DAS_NODE_REPLACE);
 out:
-	trace_xfs_attr_node_addname_return(attr->xattri_dela_state, args->dp);
+	trace_myxfs_attr_node_addname_return(attr->xattri_dela_state, args->dp);
 	return error;
 }
 
@@ -656,7 +656,7 @@ myxfs_attr_rmtval_alloc(
 	if (attr->xattri_dela_state == MYXFS_DAS_DONE)
 		error = myxfs_attr3_leaf_clearflag(args);
 out:
-	trace_xfs_attr_rmtval_alloc(attr->xattri_dela_state, args->dp);
+	trace_myxfs_attr_rmtval_alloc(attr->xattri_dela_state, args->dp);
 	return error;
 }
 
@@ -947,7 +947,7 @@ next_state:
 		break;
 	}
 
-	trace_xfs_attr_set_iter_return(attr->xattri_dela_state, args->dp);
+	trace_myxfs_attr_set_iter_return(attr->xattri_dela_state, args->dp);
 	return error;
 }
 
@@ -1182,7 +1182,7 @@ myxfs_attr_shortform_addname(
 {
 	int			newsize, forkoff;
 
-	trace_xfs_attr_sf_addname(args);
+	trace_myxfs_attr_sf_addname(args);
 
 	if (myxfs_attr_sf_findname(args)) {
 		int		error;
@@ -1259,7 +1259,7 @@ myxfs_attr_leaf_removename(
 	struct myxfs_buf		*bp;
 	int			error, forkoff;
 
-	trace_xfs_attr_leaf_removename(args);
+	trace_myxfs_attr_leaf_removename(args);
 
 	/*
 	 * Remove the attribute.
@@ -1302,7 +1302,7 @@ myxfs_attr_leaf_get(myxfs_da_args_t *args)
 	struct myxfs_buf *bp;
 	int error;
 
-	trace_xfs_attr_leaf_get(args);
+	trace_myxfs_attr_leaf_get(args);
 
 	error = myxfs_attr_leaf_hasname(args, &bp);
 
@@ -1363,7 +1363,7 @@ myxfs_attr_node_addname_find_attr(
 			goto error;
 
 
-		trace_xfs_attr_node_replace(args);
+		trace_myxfs_attr_node_replace(args);
 		/*
 		 * Save the existing remote attr state so that the current
 		 * values reflect the state of the new attribute we are about to
@@ -1404,7 +1404,7 @@ myxfs_attr_node_try_addname(
 	struct myxfs_da_state_blk		*blk;
 	int				error = 0;
 
-	trace_xfs_attr_node_addname(state->args);
+	trace_myxfs_attr_node_addname(state->args);
 
 	blk = &state->path.blk[state->path.active-1];
 	ASSERT(blk->magic == MYXFS_ATTR_LEAF_MAGIC);
@@ -1517,7 +1517,7 @@ myxfs_attr_node_get(
 	int			i;
 	int			error;
 
-	trace_xfs_attr_node_get(args);
+	trace_myxfs_attr_node_get(args);
 
 	/*
 	 * Search to see if name exists, and get back a pointer to it.

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_QM_H__
-#define __XFS_QM_H__
+#ifndef __MYXFS_QM_H__
+#define __MYXFS_QM_H__
 
 #include "xfs_dquot_item.h"
 #include "xfs_dquot.h"
@@ -188,4 +188,4 @@ myxfs_get_defquota(struct myxfs_quotainfo *qi, myxfs_dqtype_t type)
 int myxfs_qm_qino_load(struct myxfs_mount *mp, myxfs_dqtype_t type,
 		struct myxfs_inode **ipp);
 
-#endif /* __XFS_QM_H__ */
+#endif /* __MYXFS_QM_H__ */

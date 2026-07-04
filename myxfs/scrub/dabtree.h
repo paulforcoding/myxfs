@@ -3,8 +3,8 @@
  * Copyright (C) 2017-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_DABTREE_H__
-#define __XFS_SCRUB_DABTREE_H__
+#ifndef __MYXFS_SCRUB_DABTREE_H__
+#define __MYXFS_SCRUB_DABTREE_H__
 
 /* dir/attr btree */
 
@@ -43,4 +43,4 @@ int xchk_da_btree_hash(struct xchk_da_btree *ds, int level, __be32 *hashp);
 int xchk_da_btree(struct myxfs_scrub *sc, int whichfork,
 		xchk_da_btree_rec_fn scrub_fn, void *private);
 
-#endif /* __XFS_SCRUB_DABTREE_H__ */
+#endif /* __MYXFS_SCRUB_DABTREE_H__ */

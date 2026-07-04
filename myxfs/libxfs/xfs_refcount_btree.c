@@ -256,7 +256,7 @@ myxfs_refcountbt_read_verify(
 	}
 
 	if (bp->b_error)
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 }
 
 STATIC void
@@ -267,7 +267,7 @@ myxfs_refcountbt_write_verify(
 
 	fa = myxfs_refcountbt_verify(bp);
 	if (fa) {
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 		myxfs_verifier_error(bp, -EFSCORRUPTED, fa);
 		return;
 	}

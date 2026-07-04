@@ -37,7 +37,7 @@ myxfs_readlink(
 	myxfs_fsize_t		pathlen;
 	int			error;
 
-	trace_xfs_readlink(ip);
+	trace_myxfs_readlink(ip);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;
@@ -112,7 +112,7 @@ myxfs_symlink(
 
 	*ipp = NULL;
 
-	trace_xfs_symlink(dp, link_name);
+	trace_myxfs_symlink(dp, link_name);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;
@@ -328,7 +328,7 @@ myxfs_inactive_symlink(
 	struct myxfs_mount	*mp = ip->i_mount;
 	int			pathlen;
 
-	trace_xfs_inactive_symlink(ip);
+	trace_myxfs_inactive_symlink(ip);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;

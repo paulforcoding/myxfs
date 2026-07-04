@@ -3,8 +3,8 @@
  * Copyright (c) 2023-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_BUF_MEM_H__
-#define __XFS_BUF_MEM_H__
+#ifndef __MYXFS_BUF_MEM_H__
+#define __MYXFS_BUF_MEM_H__
 
 #define XMBUF_BLOCKSIZE			(PAGE_SIZE)
 #define XMBUF_BLOCKSHIFT		(PAGE_SHIFT)
@@ -31,4 +31,4 @@ int xmbuf_finalize(struct myxfs_buf *bp);
 # define xmbuf_verify_daddr(...)	(false)
 #endif /* CONFIG_XFS_MEMORY_BUFS */
 
-#endif /* __XFS_BUF_MEM_H__ */
+#endif /* __MYXFS_BUF_MEM_H__ */

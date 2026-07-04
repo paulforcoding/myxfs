@@ -196,11 +196,11 @@ xlog_recover_buf_commit_pass1(
 	}
 
 	if (!(bf->blf_flags & MYXFS_BLF_CANCEL))
-		trace_xfs_log_recover_buf_not_cancel(log, bf);
+		trace_myxfs_log_recover_buf_not_cancel(log, bf);
 	else if (xlog_add_buffer_cancelled(log, bf->blf_blkno, bf->blf_len))
-		trace_xfs_log_recover_buf_cancel_add(log, bf);
+		trace_myxfs_log_recover_buf_cancel_add(log, bf);
 	else
-		trace_xfs_log_recover_buf_cancel_ref_inc(log, bf);
+		trace_myxfs_log_recover_buf_cancel_ref_inc(log, bf);
 	return 0;
 }
 
@@ -469,7 +469,7 @@ xlog_recover_do_reg_buffer(
 	myxfs_failaddr_t		fa;
 	const size_t		size_disk_dquot = sizeof(struct myxfs_disk_dquot);
 
-	trace_xfs_log_recover_buf_reg_buf(mp->m_log, buf_f);
+	trace_myxfs_log_recover_buf_reg_buf(mp->m_log, buf_f);
 
 	bit = 0;
 	i = 1;  /* 0 is the buf format structure */
@@ -507,12 +507,12 @@ xlog_recover_do_reg_buffer(
 		   (MYXFS_BLF_UDQUOT_BUF|MYXFS_BLF_PDQUOT_BUF|MYXFS_BLF_GDQUOT_BUF)) {
 			if (item->ri_buf[i].i_addr == NULL) {
 				myxfs_alert(mp,
-					"XFS: NULL dquot in %s.", __func__);
+					"MYXFS: NULL dquot in %s.", __func__);
 				goto next;
 			}
 			if (item->ri_buf[i].i_len < size_disk_dquot) {
 				myxfs_alert(mp,
-					"XFS: dquot too small (%d) in %s.",
+					"MYXFS: dquot too small (%d) in %s.",
 					item->ri_buf[i].i_len, __func__);
 				goto next;
 			}
@@ -559,7 +559,7 @@ xlog_recover_do_dquot_buffer(
 {
 	uint			type;
 
-	trace_xfs_log_recover_buf_dquot_buf(log, buf_f);
+	trace_myxfs_log_recover_buf_dquot_buf(log, buf_f);
 
 	/*
 	 * Filesystems are required to send in quota flags at mount time.
@@ -614,7 +614,7 @@ xlog_recover_do_inode_buffer(
 	myxfs_agino_t			*logged_nextp;
 	myxfs_agino_t			*buffer_nextp;
 
-	trace_xfs_log_recover_buf_inode_buf(mp->m_log, buf_f);
+	trace_myxfs_log_recover_buf_inode_buf(mp->m_log, buf_f);
 
 	/*
 	 * Post recovery validation only works properly on CRC enabled
@@ -1016,7 +1016,7 @@ xlog_recover_buf_commit_pass2(
 			goto cancelled;
 	}
 
-	trace_xfs_log_recover_buf_recover(log, buf_f);
+	trace_myxfs_log_recover_buf_recover(log, buf_f);
 
 	buf_flags = 0;
 	if (buf_f->blf_flags & MYXFS_BLF_INODE_BUF)
@@ -1048,7 +1048,7 @@ xlog_recover_buf_commit_pass2(
 	 */
 	lsn = xlog_recover_get_buf_lsn(mp, bp, buf_f);
 	if (lsn && lsn != -1 && MYXFS_LSN_CMP(lsn, current_lsn) >= 0) {
-		trace_xfs_log_recover_buf_skip(log, buf_f);
+		trace_myxfs_log_recover_buf_skip(log, buf_f);
 		xlog_recover_validate_buf_type(mp, bp, buf_f, NULLCOMMITLSN);
 
 		/*
@@ -1135,7 +1135,7 @@ out_release:
 	myxfs_buf_relse(bp);
 	return error;
 cancelled:
-	trace_xfs_log_recover_buf_cancel(log, buf_f);
+	trace_myxfs_log_recover_buf_cancel(log, buf_f);
 	return 0;
 }
 

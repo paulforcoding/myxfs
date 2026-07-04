@@ -138,7 +138,7 @@ myxfs_discard_extents(
 
 	blk_start_plug(&plug);
 	list_for_each_entry(busyp, &extents->extent_list, list) {
-		trace_xfs_discard_extent(busyp->group, busyp->bno,
+		trace_myxfs_discard_extent(busyp->group, busyp->bno,
 				busyp->length);
 
 		error = __blkdev_issue_discard(myxfs_group_bdev(busyp->group),
@@ -276,11 +276,11 @@ myxfs_trim_gather_extents(
 		 * overlapping ranges for now.
 		 */
 		if (fbno + flen < tcur->start) {
-			trace_xfs_discard_exclude(pag_group(pag), fbno, flen);
+			trace_myxfs_discard_exclude(pag_group(pag), fbno, flen);
 			goto next_extent;
 		}
 		if (fbno > tcur->end) {
-			trace_xfs_discard_exclude(pag_group(pag), fbno, flen);
+			trace_myxfs_discard_exclude(pag_group(pag), fbno, flen);
 			if (tcur->by_bno) {
 				tcur->count = 0;
 				break;
@@ -298,7 +298,7 @@ myxfs_trim_gather_extents(
 
 		/* Too small?  Give up. */
 		if (flen < tcur->minlen) {
-			trace_xfs_discard_toosmall(pag_group(pag), fbno, flen);
+			trace_myxfs_discard_toosmall(pag_group(pag), fbno, flen);
 			if (tcur->by_bno)
 				goto next_extent;
 			tcur->count = 0;
@@ -310,7 +310,7 @@ myxfs_trim_gather_extents(
 		 * discard and try again the next time.
 		 */
 		if (myxfs_extent_busy_search(pag_group(pag), fbno, flen)) {
-			trace_xfs_discard_busy(pag_group(pag), fbno, flen);
+			trace_myxfs_discard_busy(pag_group(pag), fbno, flen);
 			goto next_extent;
 		}
 
@@ -511,7 +511,7 @@ myxfs_discard_rtdev_extents(
 			start = busyp->bno;
 		length += busyp->length;
 
-		trace_xfs_discard_rtextent(mp, busyp->bno, busyp->length);
+		trace_myxfs_discard_rtextent(mp, busyp->bno, busyp->length);
 
 		error = __blkdev_issue_discard(bdev,
 				myxfs_rtb_to_daddr(mp, busyp->bno),
@@ -565,7 +565,7 @@ myxfs_trim_gather_rtextent(
 
 	/* Ignore too small. */
 	if (rlen < tr->minlen_fsb) {
-		trace_xfs_discard_rttoosmall(rtg_mount(rtg), rbno, rlen);
+		trace_myxfs_discard_rttoosmall(rtg_mount(rtg), rbno, rlen);
 		return 0;
 	}
 
@@ -680,7 +680,7 @@ myxfs_trim_gather_rtgroup_extent(
 
 	/* Ignore too small. */
 	if (len < tr->minlen_fsb) {
-		trace_xfs_discard_toosmall(rtg_group(rtg), rgbno, len);
+		trace_myxfs_discard_toosmall(rtg_group(rtg), rgbno, len);
 		return 0;
 	}
 
@@ -689,7 +689,7 @@ myxfs_trim_gather_rtgroup_extent(
 	 * again the next time.
 	 */
 	if (myxfs_extent_busy_search(rtg_group(rtg), rgbno, len)) {
-		trace_xfs_discard_busy(rtg_group(rtg), rgbno, len);
+		trace_myxfs_discard_busy(rtg_group(rtg), rgbno, len);
 		return 0;
 	}
 

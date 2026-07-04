@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2002,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ALLOC_H__
-#define	__XFS_ALLOC_H__
+#ifndef __MYXFS_ALLOC_H__
+#define	__MYXFS_ALLOC_H__
 
 struct myxfs_buf;
 struct myxfs_btree_cur;
@@ -141,7 +141,7 @@ int myxfs_alloc_vextent_first_ag(struct myxfs_alloc_arg *args,
  * Free an extent.
  */
 int				/* error */
-__xfs_free_extent(
+__myxfs_free_extent(
 	struct myxfs_trans	*tp,	/* transaction pointer */
 	struct myxfs_perag	*pag,
 	myxfs_agblock_t		agbno,
@@ -159,7 +159,7 @@ myxfs_free_extent(
 	const struct myxfs_owner_info	*oinfo,
 	enum myxfs_ag_resv_type	type)
 {
-	return __xfs_free_extent(tp, pag, agbno, len, oinfo, type, false);
+	return __myxfs_free_extent(tp, pag, agbno, len, oinfo, type, false);
 }
 
 int				/* error */
@@ -287,4 +287,4 @@ void myxfs_extfree_intent_destroy_cache(void);
 myxfs_failaddr_t myxfs_validate_ag_length(struct myxfs_buf *bp, uint32_t seqno,
 		uint32_t length);
 
-#endif	/* __XFS_ALLOC_H__ */
+#endif	/* __MYXFS_ALLOC_H__ */

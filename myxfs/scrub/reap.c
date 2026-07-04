@@ -398,7 +398,7 @@ xreap_agextent_iter(
 	 * we were the only owner of the block, so free the extent, which will
 	 * also remove the rmap.
 	 *
-	 * XXX: XFS doesn't support detecting the case where a single block
+	 * XXX: MYXFS doesn't support detecting the case where a single block
 	 * metadata structure is crosslinked with a multi-block structure
 	 * because the buffer cache doesn't detect aliasing problems, so we
 	 * can't fix 100% of crosslinking problems (yet).  The verifiers will
@@ -652,7 +652,7 @@ out_pag:
 int
 xrep_reap_fsblocks(
 	struct myxfs_scrub		*sc,
-	struct xfsb_bitmap		*bitmap,
+	struct myxfsb_bitmap		*bitmap,
 	const struct myxfs_owner_info	*oinfo)
 {
 	struct xreap_state		rs = {
@@ -665,7 +665,7 @@ xrep_reap_fsblocks(
 	ASSERT(myxfs_has_rmapbt(sc->mp));
 	ASSERT(sc->ip != NULL);
 
-	error = xfsb_bitmap_walk(bitmap, xreap_fsmeta_extent, &rs);
+	error = myxfsb_bitmap_walk(bitmap, xreap_fsmeta_extent, &rs);
 	if (error)
 		return error;
 

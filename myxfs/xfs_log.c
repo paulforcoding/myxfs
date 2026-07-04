@@ -233,7 +233,7 @@ xlog_grant_head_wake(
 			return false;
 
 		*free_bytes -= need_bytes;
-		trace_xfs_log_grant_wake_up(log, tic);
+		trace_myxfs_log_grant_wake_up(log, tic);
 		wake_up_process(tic->t_task);
 	}
 
@@ -262,9 +262,9 @@ xlog_grant_head_wait(
 		/* Push on the AIL to free up all the log space. */
 		myxfs_ail_push_all(log->l_ailp);
 
-		trace_xfs_log_grant_sleep(log, tic);
+		trace_myxfs_log_grant_sleep(log, tic);
 		schedule();
-		trace_xfs_log_grant_wake(log, tic);
+		trace_myxfs_log_grant_wake(log, tic);
 
 		spin_lock(&head->lock);
 		if (xlog_is_shutdown(log))
@@ -381,7 +381,7 @@ myxfs_log_regrant(
 	if (tic->t_cnt > 0)
 		return 0;
 
-	trace_xfs_log_regrant(log, tic);
+	trace_myxfs_log_regrant(log, tic);
 
 	error = xlog_grant_head_check(log, &log->l_write_head, tic,
 				      &need_bytes);
@@ -389,7 +389,7 @@ myxfs_log_regrant(
 		goto out_error;
 
 	xlog_grant_add_space(&log->l_write_head, need_bytes);
-	trace_xfs_log_regrant_exit(log, tic);
+	trace_myxfs_log_regrant_exit(log, tic);
 	return 0;
 
 out_error:
@@ -432,7 +432,7 @@ myxfs_log_reserve(
 	ASSERT(*ticp == NULL);
 	tic = xlog_ticket_alloc(log, unit_bytes, cnt, permanent);
 	*ticp = tic;
-	trace_xfs_log_reserve(log, tic);
+	trace_myxfs_log_reserve(log, tic);
 	error = xlog_grant_head_check(log, &log->l_reserve_head, tic,
 				      &need_bytes);
 	if (error)
@@ -440,7 +440,7 @@ myxfs_log_reserve(
 
 	xlog_grant_add_space(&log->l_reserve_head, need_bytes);
 	xlog_grant_add_space(&log->l_write_head, need_bytes);
-	trace_xfs_log_reserve_exit(log, tic);
+	trace_myxfs_log_reserve_exit(log, tic);
 	return 0;
 
 out_error:
@@ -572,7 +572,7 @@ xlog_state_release_iclog(
 /*
  * Mount a log filesystem
  *
- * mp		- ubiquitous xfs mount point structure
+ * mp		- ubiquitous myxfs mount point structure
  * log_target	- buftarg of on-disk log device
  * blk_offset	- Start block # where block size is 512 bytes (BBSIZE)
  * num_bblocks	- Number of BBSIZE blocks in on-disk log
@@ -924,7 +924,7 @@ out_err:
 	xlog_wait_on_iclog(iclog);
 
 	if (tic) {
-		trace_xfs_log_umount_write(log, tic);
+		trace_myxfs_log_umount_write(log, tic);
 		myxfs_log_ticket_ungrant(log, tic);
 	}
 }
@@ -2729,7 +2729,7 @@ myxfs_log_ticket_regrant(
 	struct xlog		*log,
 	struct xlog_ticket	*ticket)
 {
-	trace_xfs_log_ticket_regrant(log, ticket);
+	trace_myxfs_log_ticket_regrant(log, ticket);
 
 	if (ticket->t_cnt > 0)
 		ticket->t_cnt--;
@@ -2738,12 +2738,12 @@ myxfs_log_ticket_regrant(
 	xlog_grant_sub_space(&log->l_write_head, ticket->t_curr_res);
 	ticket->t_curr_res = ticket->t_unit_res;
 
-	trace_xfs_log_ticket_regrant_sub(log, ticket);
+	trace_myxfs_log_ticket_regrant_sub(log, ticket);
 
 	/* just return if we still have some of the pre-reserved space */
 	if (!ticket->t_cnt) {
 		xlog_grant_add_space(&log->l_reserve_head, ticket->t_unit_res);
-		trace_xfs_log_ticket_regrant_exit(log, ticket);
+		trace_myxfs_log_ticket_regrant_exit(log, ticket);
 
 		ticket->t_curr_res = ticket->t_unit_res;
 	}
@@ -2772,12 +2772,12 @@ myxfs_log_ticket_ungrant(
 {
 	int			bytes;
 
-	trace_xfs_log_ticket_ungrant(log, ticket);
+	trace_myxfs_log_ticket_ungrant(log, ticket);
 
 	if (ticket->t_cnt > 0)
 		ticket->t_cnt--;
 
-	trace_xfs_log_ticket_ungrant_sub(log, ticket);
+	trace_myxfs_log_ticket_ungrant_sub(log, ticket);
 
 	/*
 	 * If this is a permanent reservation ticket, we may be able to free
@@ -2792,7 +2792,7 @@ myxfs_log_ticket_ungrant(
 	xlog_grant_sub_space(&log->l_reserve_head, bytes);
 	xlog_grant_sub_space(&log->l_write_head, bytes);
 
-	trace_xfs_log_ticket_ungrant_exit(log, ticket);
+	trace_myxfs_log_ticket_ungrant_exit(log, ticket);
 
 	myxfs_log_space_wake(log->l_mp);
 	myxfs_log_ticket_put(ticket);
@@ -2912,7 +2912,7 @@ myxfs_log_force(
 	struct xlog_in_core	*iclog;
 
 	MYXFS_STATS_INC(mp, xs_log_force);
-	trace_xfs_log_force(mp, 0, _RET_IP_);
+	trace_myxfs_log_force(mp, 0, _RET_IP_);
 
 	xlog_cil_force(log);
 
@@ -3094,7 +3094,7 @@ myxfs_log_force_seq(
 	ASSERT(seq != 0);
 
 	MYXFS_STATS_INC(mp, xs_log_force);
-	trace_xfs_log_force(mp, seq, _RET_IP_);
+	trace_myxfs_log_force(mp, seq, _RET_IP_);
 
 	lsn = xlog_cil_force_seq(log, seq);
 	if (lsn == NULLCOMMITLSN)

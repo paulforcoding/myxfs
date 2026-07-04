@@ -308,7 +308,7 @@ myxfs_dir3_leaf_read(
 
 	fa = myxfs_dir3_leaf_header_check(*bpp, owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(*bpp, fa);
+		__myxfs_buf_mark_corrupt(*bpp, fa);
 		myxfs_trans_brelse(tp, *bpp);
 		*bpp = NULL;
 		myxfs_dirattr_mark_sick(dp, MYXFS_DATA_FORK);
@@ -338,7 +338,7 @@ myxfs_dir3_leafn_read(
 
 	fa = myxfs_dir3_leaf_header_check(*bpp, owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(*bpp, fa);
+		__myxfs_buf_mark_corrupt(*bpp, fa);
 		myxfs_trans_brelse(tp, *bpp);
 		*bpp = NULL;
 		myxfs_dirattr_mark_sick(dp, MYXFS_DATA_FORK);
@@ -452,7 +452,7 @@ myxfs_dir2_block_to_leaf(
 	struct myxfs_dir2_data_free *bf;
 	struct myxfs_dir3_icleaf_hdr leafhdr;
 
-	trace_xfs_dir2_block_to_leaf(args);
+	trace_myxfs_dir2_block_to_leaf(args);
 
 	dp = args->dp;
 	tp = args->trans;
@@ -695,7 +695,7 @@ myxfs_dir2_leaf_addname(
 	int			needscan;	/* need to rescan data free */
 	myxfs_dir2_db_t		use_block;	/* data block number */
 
-	trace_xfs_dir2_leaf_addname(args);
+	trace_myxfs_dir2_leaf_addname(args);
 
 	error = myxfs_dir3_leaf_read(tp, dp, args->owner, args->geo->leafblk,
 			&lbp);
@@ -1221,7 +1221,7 @@ myxfs_dir2_leaf_lookup(
 	myxfs_trans_t		*tp;		/* transaction pointer */
 	struct myxfs_dir3_icleaf_hdr leafhdr;
 
-	trace_xfs_dir2_leaf_lookup(args);
+	trace_myxfs_dir2_leaf_lookup(args);
 
 	/*
 	 * Look up name in the leaf block, returning both buffers and index.
@@ -1418,7 +1418,7 @@ myxfs_dir2_leaf_removename(
 	struct myxfs_dir2_data_free *bf;		/* bestfree table */
 	struct myxfs_dir3_icleaf_hdr leafhdr;
 
-	trace_xfs_dir2_leaf_removename(args);
+	trace_myxfs_dir2_leaf_removename(args);
 
 	/*
 	 * Lookup the leaf entry, get the leaf and data blocks read in.
@@ -1558,7 +1558,7 @@ myxfs_dir2_leaf_replace(
 	myxfs_trans_t		*tp;		/* transaction pointer */
 	struct myxfs_dir3_icleaf_hdr leafhdr;
 
-	trace_xfs_dir2_leaf_replace(args);
+	trace_myxfs_dir2_leaf_replace(args);
 
 	/*
 	 * Look up the entry.
@@ -1758,7 +1758,7 @@ myxfs_dir2_node_to_leaf(
 		return 0;
 	args = state->args;
 
-	trace_xfs_dir2_node_to_leaf(args);
+	trace_myxfs_dir2_node_to_leaf(args);
 
 	mp = state->mp;
 	dp = args->dp;

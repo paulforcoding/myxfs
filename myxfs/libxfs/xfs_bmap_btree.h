@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2002-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_BMAP_BTREE_H__
-#define __XFS_BMAP_BTREE_H__
+#ifndef __MYXFS_BMAP_BTREE_H__
+#define __MYXFS_BMAP_BTREE_H__
 
 struct myxfs_btree_cur;
 struct myxfs_btree_block;
@@ -198,4 +198,4 @@ myxfs_bmap_bmdr_space(struct myxfs_btree_block *bb)
 	return myxfs_bmdr_space_calc(be16_to_cpu(bb->bb_numrecs));
 }
 
-#endif	/* __XFS_BMAP_BTREE_H__ */
+#endif	/* __MYXFS_BMAP_BTREE_H__ */

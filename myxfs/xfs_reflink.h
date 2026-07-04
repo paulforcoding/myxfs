@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef __XFS_REFLINK_H
-#define __XFS_REFLINK_H 1
+#ifndef __MYXFS_REFLINK_H
+#define __MYXFS_REFLINK_H 1
 
 /*
  * Check whether it is safe to free COW fork blocks from an inode. It is unsafe
@@ -62,4 +62,4 @@ extern int myxfs_reflink_remap_blocks(struct myxfs_inode *src, loff_t pos_in,
 extern int myxfs_reflink_update_dest(struct myxfs_inode *dest, myxfs_off_t newlen,
 		myxfs_extlen_t cowextsize, unsigned int remap_flags);
 
-#endif /* __XFS_REFLINK_H */
+#endif /* __MYXFS_REFLINK_H */

@@ -35,8 +35,8 @@ struct workqueue_struct *myxfs_alloc_wq;
 
 #define MYXFS_ABSDIFF(a,b)	(((a) <= (b)) ? ((b) - (a)) : ((a) - (b)))
 
-#define	XFSA_FIXUP_BNO_OK	1
-#define	XFSA_FIXUP_CNT_OK	2
+#define	MYXFSA_FIXUP_BNO_OK	1
+#define	MYXFSA_FIXUP_CNT_OK	2
 
 /*
  * Size of the AGFL.  For CRC-enabled filesystes we steal a couple of slots in
@@ -573,7 +573,7 @@ myxfs_alloc_fixup_trees(
 	myxfs_extlen_t	flen,		/* length of free extent */
 	myxfs_agblock_t	rbno,		/* starting block of returned extent */
 	myxfs_extlen_t	rlen,		/* length of returned extent */
-	int		flags)		/* flags, XFSA_FIXUP_... */
+	int		flags)		/* flags, MYXFSA_FIXUP_... */
 {
 	int		error;		/* error code */
 	int		i;		/* operation results */
@@ -589,7 +589,7 @@ myxfs_alloc_fixup_trees(
 	/*
 	 * Look up the record in the by-size tree if necessary.
 	 */
-	if (flags & XFSA_FIXUP_CNT_OK) {
+	if (flags & MYXFSA_FIXUP_CNT_OK) {
 #ifdef DEBUG
 		if ((error = myxfs_alloc_get_rec(cnt_cur, &nfbno1, &nflen1, &i)))
 			return error;
@@ -612,7 +612,7 @@ myxfs_alloc_fixup_trees(
 	/*
 	 * Look up the record in the by-block tree if necessary.
 	 */
-	if (flags & XFSA_FIXUP_BNO_OK) {
+	if (flags & MYXFSA_FIXUP_BNO_OK) {
 #ifdef DEBUG
 		if ((error = myxfs_alloc_get_rec(bno_cur, &nfbno1, &nflen1, &i)))
 			return error;
@@ -1096,7 +1096,7 @@ myxfs_alloc_cur_check(
 out:
 	if (deactivate)
 		cur->bc_flags &= ~MYXFS_BTREE_ALLOCBT_ACTIVE;
-	trace_xfs_alloc_cur_check(cur, bno, len, diff, *new);
+	trace_myxfs_alloc_cur_check(cur, bno, len, diff, *new);
 	return 0;
 }
 
@@ -1125,7 +1125,7 @@ myxfs_alloc_cur_finish(
 	args->len = acur->len;
 	args->wasfromfl = 0;
 
-	trace_xfs_alloc_cur(args);
+	trace_myxfs_alloc_cur(args);
 	return 0;
 }
 
@@ -1273,7 +1273,7 @@ myxfs_alloc_ag_vextent_small(
 		goto error;
 	}
 	args->wasfromfl = 1;
-	trace_xfs_alloc_small_freelist(args);
+	trace_myxfs_alloc_small_freelist(args);
 
 	/*
 	 * If we're feeding an AGFL block to something that doesn't live in the
@@ -1293,17 +1293,17 @@ out:
 	 */
 	if (flen < args->minlen) {
 		args->agbno = NULLAGBLOCK;
-		trace_xfs_alloc_small_notenough(args);
+		trace_myxfs_alloc_small_notenough(args);
 		flen = 0;
 	}
 	*fbnop = fbno;
 	*flenp = flen;
 	*stat = 1;
-	trace_xfs_alloc_small_done(args);
+	trace_myxfs_alloc_small_done(args);
 	return 0;
 
 error:
-	trace_xfs_alloc_small_error(args);
+	trace_myxfs_alloc_small_error(args);
 	return error;
 }
 
@@ -1399,7 +1399,7 @@ myxfs_alloc_ag_vextent_exact(
 					args->pag);
 	ASSERT(myxfs_verify_agbext(args->pag, args->agbno, args->len));
 	error = myxfs_alloc_fixup_trees(cnt_cur, bno_cur, fbno, flen, args->agbno,
-				      args->len, XFSA_FIXUP_BNO_OK);
+				      args->len, MYXFSA_FIXUP_BNO_OK);
 	if (error) {
 		myxfs_btree_del_cursor(cnt_cur, MYXFS_BTREE_ERROR);
 		goto error0;
@@ -1409,19 +1409,19 @@ myxfs_alloc_ag_vextent_exact(
 	myxfs_btree_del_cursor(cnt_cur, MYXFS_BTREE_NOERROR);
 
 	args->wasfromfl = 0;
-	trace_xfs_alloc_exact_done(args);
+	trace_myxfs_alloc_exact_done(args);
 	return 0;
 
 not_found:
 	/* Didn't find it, return null. */
 	myxfs_btree_del_cursor(bno_cur, MYXFS_BTREE_NOERROR);
 	args->agbno = NULLAGBLOCK;
-	trace_xfs_alloc_exact_notfound(args);
+	trace_myxfs_alloc_exact_notfound(args);
 	return 0;
 
 error0:
 	myxfs_btree_del_cursor(bno_cur, MYXFS_BTREE_ERROR);
-	trace_xfs_alloc_exact_error(args);
+	trace_myxfs_alloc_exact_error(args);
 	return error;
 }
 
@@ -1532,7 +1532,7 @@ myxfs_alloc_ag_vextent_locality(
 	       myxfs_alloc_cur_active(acur->bnogt) ||
 	       myxfs_alloc_cur_active(acur->cnt)) {
 
-		trace_xfs_alloc_cur_lookup(args);
+		trace_myxfs_alloc_cur_lookup(args);
 
 		/*
 		 * Search the bnobt left and right. In the case of a hit, finish
@@ -1543,7 +1543,7 @@ myxfs_alloc_ag_vextent_locality(
 		if (error)
 			return error;
 		if (i == 1) {
-			trace_xfs_alloc_cur_left(args);
+			trace_myxfs_alloc_cur_left(args);
 			fbcur = acur->bnogt;
 			fbinc = true;
 			break;
@@ -1553,7 +1553,7 @@ myxfs_alloc_ag_vextent_locality(
 		if (error)
 			return error;
 		if (i == 1) {
-			trace_xfs_alloc_cur_right(args);
+			trace_myxfs_alloc_cur_right(args);
 			fbcur = acur->bnolt;
 			fbinc = false;
 			break;
@@ -1567,7 +1567,7 @@ myxfs_alloc_ag_vextent_locality(
 		if (error)
 			return error;
 		if (!myxfs_alloc_cur_active(acur->cnt)) {
-			trace_xfs_alloc_cur_lookup_done(args);
+			trace_myxfs_alloc_cur_lookup_done(args);
 			break;
 		}
 	}
@@ -1661,7 +1661,7 @@ myxfs_alloc_ag_vextent_lastblock(
 	if (acur->len == 0)
 		return 0;
 
-	trace_xfs_alloc_near_first(args);
+	trace_myxfs_alloc_near_first(args);
 	*allocated = true;
 	return 0;
 }
@@ -1711,7 +1711,7 @@ restart:
 		if (error)
 			goto out;
 		if (i == 0 || len == 0) {
-			trace_xfs_alloc_near_noentry(args);
+			trace_myxfs_alloc_near_noentry(args);
 			goto out;
 		}
 		ASSERT(i == 1);
@@ -1758,7 +1758,7 @@ restart:
 			 * and the current transaction needs committing before
 			 * the allocation can be retried.
 			 */
-			trace_xfs_alloc_near_busy(args);
+			trace_myxfs_alloc_near_busy(args);
 			error = myxfs_extent_busy_flush(args->tp,
 					pag_group(args->pag), acur.busy_gen,
 					alloc_flags);
@@ -1768,7 +1768,7 @@ restart:
 			alloc_flags &= ~MYXFS_ALLOC_FLAG_TRYFLUSH;
 			goto restart;
 		}
-		trace_xfs_alloc_size_neither(args);
+		trace_myxfs_alloc_size_neither(args);
 		args->agbno = NULLAGBLOCK;
 		goto out;
 	}
@@ -1836,7 +1836,7 @@ restart:
 			goto error0;
 		if (i == 0 || flen == 0) {
 			myxfs_btree_del_cursor(cnt_cur, MYXFS_BTREE_NOERROR);
-			trace_xfs_alloc_size_noentry(args);
+			trace_myxfs_alloc_size_noentry(args);
 			return 0;
 		}
 		ASSERT(i == 1);
@@ -1875,7 +1875,7 @@ restart:
 			 * and the current transaction needs committing before
 			 * the allocation can be retried.
 			 */
-			trace_xfs_alloc_size_busy(args);
+			trace_myxfs_alloc_size_busy(args);
 			error = myxfs_extent_busy_flush(args->tp,
 					pag_group(args->pag), busy_gen,
 					alloc_flags);
@@ -1975,7 +1975,7 @@ restart:
 			 * and the current transaction needs committing before
 			 * the allocation can be retried.
 			 */
-			trace_xfs_alloc_size_busy(args);
+			trace_myxfs_alloc_size_busy(args);
 			error = myxfs_extent_busy_flush(args->tp,
 					pag_group(args->pag), busy_gen,
 					alloc_flags);
@@ -2002,7 +2002,7 @@ restart:
 	bno_cur = myxfs_bnobt_init_cursor(args->mp, args->tp, args->agbp,
 					args->pag);
 	if ((error = myxfs_alloc_fixup_trees(cnt_cur, bno_cur, fbno, flen,
-			rbno, rlen, XFSA_FIXUP_CNT_OK)))
+			rbno, rlen, MYXFSA_FIXUP_CNT_OK)))
 		goto error0;
 	myxfs_btree_del_cursor(cnt_cur, MYXFS_BTREE_NOERROR);
 	myxfs_btree_del_cursor(bno_cur, MYXFS_BTREE_NOERROR);
@@ -2016,11 +2016,11 @@ restart:
 		error = -EFSCORRUPTED;
 		goto error0;
 	}
-	trace_xfs_alloc_size_done(args);
+	trace_myxfs_alloc_size_done(args);
 	return 0;
 
 error0:
-	trace_xfs_alloc_size_error(args);
+	trace_myxfs_alloc_size_error(args);
 	if (cnt_cur)
 		myxfs_btree_del_cursor(cnt_cur, MYXFS_BTREE_ERROR);
 	if (bno_cur)
@@ -2029,7 +2029,7 @@ error0:
 
 out_nominleft:
 	myxfs_btree_del_cursor(cnt_cur, MYXFS_BTREE_NOERROR);
-	trace_xfs_alloc_size_nominleft(args);
+	trace_myxfs_alloc_size_nominleft(args);
 	args->agbno = NULLAGBLOCK;
 	return 0;
 }
@@ -2368,12 +2368,12 @@ myxfs_free_ag_extent(
 	MYXFS_STATS_INC(mp, xs_freex);
 	MYXFS_STATS_ADD(mp, xs_freeb, len);
 
-	trace_xfs_free_extent(pag, bno, len, type, haveleft, haveright);
+	trace_myxfs_free_extent(pag, bno, len, type, haveleft, haveright);
 
 	return 0;
 
  error0:
-	trace_xfs_free_extent(pag, bno, len, type, -1, -1);
+	trace_myxfs_free_extent(pag, bno, len, type, -1, -1);
 	if (bno_cur)
 		myxfs_btree_del_cursor(bno_cur, MYXFS_BTREE_ERROR);
 	if (cnt_cur)
@@ -2610,7 +2610,7 @@ myxfs_agfl_reset(
 	struct myxfs_agf		*agf = agbp->b_addr;
 
 	ASSERT(myxfs_perag_agfl_needs_reset(pag));
-	trace_xfs_agfl_reset(mp, agf, 0, _RET_IP_);
+	trace_myxfs_agfl_reset(mp, agf, 0, _RET_IP_);
 
 	myxfs_warn(mp,
 	       "WARNING: Reset corrupted AGFL on AG %u. %d blocks leaked. "
@@ -2922,7 +2922,7 @@ myxfs_alloc_fix_freelist(
 	 * rebuilding the rmapbt, and neither are used by the kernel.  They're
 	 * both required to ensure that rmaps are correctly recorded for the
 	 * regenerated AGFL, bnobt, and cntbt.  See repair/phase5.c and
-	 * repair/rmap.c in xfsprogs for details.
+	 * repair/rmap.c in myxfsprogs for details.
 	 */
 	memset(&targs, 0, sizeof(targs));
 	/* struct copy below */
@@ -3120,7 +3120,7 @@ myxfs_alloc_log_agf(
 		sizeof(myxfs_agf_t)
 	};
 
-	trace_xfs_agf(tp->t_mountp, bp->b_addr, fields, _RET_IP_);
+	trace_myxfs_agf(tp->t_mountp, bp->b_addr, fields, _RET_IP_);
 
 	myxfs_trans_buf_set_type(tp, bp, MYXFS_BLFT_AGF_BUF);
 
@@ -3373,7 +3373,7 @@ myxfs_read_agf(
 	struct myxfs_mount	*mp = pag_mount(pag);
 	int			error;
 
-	trace_xfs_read_agf(pag);
+	trace_myxfs_read_agf(pag);
 
 	error = myxfs_trans_read_buf(mp, tp, mp->m_ddev_targp,
 			MYXFS_AG_DADDR(mp, pag_agno(pag), MYXFS_AGF_DADDR(mp)),
@@ -3405,7 +3405,7 @@ myxfs_alloc_read_agf(
 	int			error;
 	int			allocbt_blks;
 
-	trace_xfs_alloc_read_agf(pag);
+	trace_myxfs_alloc_read_agf(pag);
 
 	/* We don't support trylock when freeing. */
 	ASSERT((flags & (MYXFS_ALLOC_FLAG_FREEING | MYXFS_ALLOC_FLAG_TRYLOCK)) !=
@@ -3534,12 +3534,12 @@ myxfs_alloc_vextent_check_args(
 	    MYXFS_FSB_TO_AGBNO(mp, target) >= agsize ||
 	    args->minlen > args->maxlen || args->minlen > agsize ||
 	    args->mod >= args->prod) {
-		trace_xfs_alloc_vextent_badargs(args);
+		trace_myxfs_alloc_vextent_badargs(args);
 		return -ENOSPC;
 	}
 
 	if (args->agno != NULLAGNUMBER && *minimum_agno > args->agno) {
-		trace_xfs_alloc_vextent_skip_deadlock(args);
+		trace_myxfs_alloc_vextent_skip_deadlock(args);
 		return -ENOSPC;
 	}
 	return 0;
@@ -3567,7 +3567,7 @@ myxfs_alloc_vextent_prepare_ag(
 	args->agbp = NULL;
 	error = myxfs_alloc_fix_freelist(args, alloc_flags);
 	if (error) {
-		trace_xfs_alloc_vextent_nofix(args);
+		trace_myxfs_alloc_vextent_nofix(args);
 		if (need_pag)
 			myxfs_perag_put(args->pag);
 		args->agbno = NULLAGBLOCK;
@@ -3575,7 +3575,7 @@ myxfs_alloc_vextent_prepare_ag(
 	}
 	if (!args->agbp) {
 		/* cannot allocate in this AG at all */
-		trace_xfs_alloc_vextent_noagbp(args);
+		trace_myxfs_alloc_vextent_noagbp(args);
 		args->agbno = NULLAGBLOCK;
 		return 0;
 	}
@@ -3663,7 +3663,7 @@ myxfs_alloc_vextent_finish(
 	MYXFS_STATS_INC(mp, xs_allocx);
 	MYXFS_STATS_ADD(mp, xs_allocb, args->len);
 
-	trace_xfs_alloc_vextent_finish(args);
+	trace_myxfs_alloc_vextent_finish(args);
 
 out_drop_perag:
 	if (drop_perag && args->pag) {
@@ -3695,7 +3695,7 @@ myxfs_alloc_vextent_this_ag(
 	args->agno = agno;
 	args->agbno = 0;
 
-	trace_xfs_alloc_vextent_this_ag(args);
+	trace_myxfs_alloc_vextent_this_ag(args);
 
 	error = myxfs_alloc_vextent_check_args(args,
 			myxfs_agbno_to_fsb(args->pag, 0), &minimum_agno);
@@ -3753,7 +3753,7 @@ restart:
 		if (error)
 			break;
 		if (!args->agbp) {
-			trace_xfs_alloc_vextent_loopfailed(args);
+			trace_myxfs_alloc_vextent_loopfailed(args);
 			continue;
 		}
 
@@ -3790,7 +3790,7 @@ restart:
 	}
 
 	ASSERT(args->pag == NULL);
-	trace_xfs_alloc_vextent_allfailed(args);
+	trace_myxfs_alloc_vextent_allfailed(args);
 	return 0;
 }
 
@@ -3820,7 +3820,7 @@ myxfs_alloc_vextent_start_ag(
 	args->agno = NULLAGNUMBER;
 	args->agbno = NULLAGBLOCK;
 
-	trace_xfs_alloc_vextent_start_ag(args);
+	trace_myxfs_alloc_vextent_start_ag(args);
 
 	error = myxfs_alloc_vextent_check_args(args, target, &minimum_agno);
 	if (error) {
@@ -3874,7 +3874,7 @@ myxfs_alloc_vextent_first_ag(
 	args->agno = NULLAGNUMBER;
 	args->agbno = NULLAGBLOCK;
 
-	trace_xfs_alloc_vextent_first_ag(args);
+	trace_myxfs_alloc_vextent_first_ag(args);
 
 	error = myxfs_alloc_vextent_check_args(args, target, &minimum_agno);
 	if (error) {
@@ -3908,7 +3908,7 @@ myxfs_alloc_vextent_exact_bno(
 	args->agno = MYXFS_FSB_TO_AGNO(mp, target);
 	args->agbno = MYXFS_FSB_TO_AGBNO(mp, target);
 
-	trace_xfs_alloc_vextent_exact_bno(args);
+	trace_myxfs_alloc_vextent_exact_bno(args);
 
 	error = myxfs_alloc_vextent_check_args(args, target, &minimum_agno);
 	if (error) {
@@ -3947,7 +3947,7 @@ myxfs_alloc_vextent_near_bno(
 	args->agno = MYXFS_FSB_TO_AGNO(mp, target);
 	args->agbno = MYXFS_FSB_TO_AGBNO(mp, target);
 
-	trace_xfs_alloc_vextent_near_bno(args);
+	trace_myxfs_alloc_vextent_near_bno(args);
 
 	error = myxfs_alloc_vextent_check_args(args, target, &minimum_agno);
 	if (error) {
@@ -4003,7 +4003,7 @@ myxfs_free_extent_fix_freelist(
  * after fixing up the freelist.
  */
 int
-__xfs_free_extent(
+__myxfs_free_extent(
 	struct myxfs_trans		*tp,
 	struct myxfs_perag		*pag,
 	myxfs_agblock_t			agbno,

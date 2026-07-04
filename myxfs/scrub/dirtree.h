@@ -3,8 +3,8 @@
  * Copyright (c) 2023-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_DIRTREE_H__
-#define __XFS_SCRUB_DIRTREE_H__
+#ifndef __MYXFS_SCRUB_DIRTREE_H__
+#define __MYXFS_SCRUB_DIRTREE_H__
 
 /*
  * Each of these represents one parent pointer path step in a chain going
@@ -165,4 +165,4 @@ int xchk_dirpath_append(struct xchk_dirtree *dl, struct myxfs_inode *ip,
 void xchk_dirtree_evaluate(struct xchk_dirtree *dl,
 		struct xchk_dirtree_outcomes *oc);
 
-#endif /* __XFS_SCRUB_DIRTREE_H__ */
+#endif /* __MYXFS_SCRUB_DIRTREE_H__ */

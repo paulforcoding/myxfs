@@ -3,8 +3,8 @@
  * Copyright (c) 2000,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ALLOC_BTREE_H__
-#define	__XFS_ALLOC_BTREE_H__
+#ifndef __MYXFS_ALLOC_BTREE_H__
+#define	__MYXFS_ALLOC_BTREE_H__
 
 /*
  * Freespace on-disk structures
@@ -66,4 +66,4 @@ unsigned int myxfs_allocbt_maxlevels_ondisk(void);
 int __init myxfs_allocbt_init_cur_cache(void);
 void myxfs_allocbt_destroy_cur_cache(void);
 
-#endif	/* __XFS_ALLOC_BTREE_H__ */
+#endif	/* __MYXFS_ALLOC_BTREE_H__ */

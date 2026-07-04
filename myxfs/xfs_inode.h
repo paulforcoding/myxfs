@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2003,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef	__XFS_INODE_H__
-#define	__XFS_INODE_H__
+#ifndef	__MYXFS_INODE_H__
+#define	__MYXFS_INODE_H__
 
 #include "xfs_inode_buf.h"
 #include "xfs_inode_fork.h"
@@ -161,19 +161,19 @@ myxfs_inode_fork_size(
 	}
 }
 
-/* Convert from vfs inode to xfs inode */
+/* Convert from vfs inode to myxfs inode */
 static inline struct myxfs_inode *MYXFS_I(struct inode *inode)
 {
 	return container_of(inode, struct myxfs_inode, i_vnode);
 }
 
-/* convert from xfs inode to vfs inode */
+/* convert from myxfs inode to vfs inode */
 static inline struct inode *VFS_I(struct myxfs_inode *ip)
 {
 	return &ip->i_vnode;
 }
 
-/* convert from const xfs inode to const vfs inode */
+/* convert from const myxfs inode to const vfs inode */
 static inline const struct inode *VFS_IC(const struct myxfs_inode *ip)
 {
 	return &ip->i_vnode;
@@ -209,7 +209,7 @@ myxfs_new_eof(struct myxfs_inode *ip, myxfs_fsize_t new_size)
  * i_flags helper functions
  */
 static inline void
-__xfs_iflags_set(myxfs_inode_t *ip, unsigned long flags)
+__myxfs_iflags_set(myxfs_inode_t *ip, unsigned long flags)
 {
 	ip->i_flags |= flags;
 }
@@ -218,7 +218,7 @@ static inline void
 myxfs_iflags_set(myxfs_inode_t *ip, unsigned long flags)
 {
 	spin_lock(&ip->i_flags_lock);
-	__xfs_iflags_set(ip, flags);
+	__myxfs_iflags_set(ip, flags);
 	spin_unlock(&ip->i_flags_lock);
 }
 
@@ -231,7 +231,7 @@ myxfs_iflags_clear(myxfs_inode_t *ip, unsigned long flags)
 }
 
 static inline int
-__xfs_iflags_test(const struct myxfs_inode *ip, unsigned long flags)
+__myxfs_iflags_test(const struct myxfs_inode *ip, unsigned long flags)
 {
 	return (ip->i_flags & flags);
 }
@@ -241,7 +241,7 @@ myxfs_iflags_test(myxfs_inode_t *ip, unsigned long flags)
 {
 	int ret;
 	spin_lock(&ip->i_flags_lock);
-	ret = __xfs_iflags_test(ip, flags);
+	ret = __myxfs_iflags_test(ip, flags);
 	spin_unlock(&ip->i_flags_lock);
 	return ret;
 }
@@ -357,8 +357,8 @@ static inline bool myxfs_inode_has_bigrtalloc(const struct myxfs_inode *ip)
 #define MYXFS_ITRUNCATED		(1 << 5) /* truncated down so flush-on-close */
 #define MYXFS_EOFBLOCKS_RELEASED	(1 << 6) /* eofblocks were freed in ->release */
 #define MYXFS_IFLUSHING		(1 << 7) /* inode is being flushed */
-#define __XFS_IPINNED_BIT	8	 /* wakeup key for zero pin count */
-#define MYXFS_IPINNED		(1 << __XFS_IPINNED_BIT)
+#define __MYXFS_IPINNED_BIT	8	 /* wakeup key for zero pin count */
+#define MYXFS_IPINNED		(1 << __MYXFS_IPINNED_BIT)
 #define MYXFS_IEOFBLOCKS		(1 << 9) /* has the preallocblocks tag set */
 #define MYXFS_NEED_INACTIVE	(1 << 10) /* see MYXFS_INACTIVATING below */
 /*
@@ -650,4 +650,4 @@ int myxfs_icreate_dqalloc(const struct myxfs_icreate_args *args,
 		struct myxfs_dquot **udqpp, struct myxfs_dquot **gdqpp,
 		struct myxfs_dquot **pdqpp);
 
-#endif	/* __XFS_INODE_H__ */
+#endif	/* __MYXFS_INODE_H__ */

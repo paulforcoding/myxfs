@@ -32,7 +32,7 @@
  *
  * Remote extended attribute values are conceptually simple -- they're written
  * to data blocks mapped by an inode's attribute fork, and they have an upper
- * size limit of 64k.  Setting a value does not involve the XFS log.
+ * size limit of 64k.  Setting a value does not involve the MYXFS log.
  *
  * However, on a v5 filesystem, maximally sized remote attr values require one
  * block more than 64k worth of space to hold both the remote attribute value
@@ -127,7 +127,7 @@ myxfs_attr3_rmt_verify(
 }
 
 static int
-__xfs_attr3_rmt_read_verify(
+__myxfs_attr3_rmt_read_verify(
 	struct myxfs_buf	*bp,
 	bool		check_crc,
 	myxfs_failaddr_t	*failaddr)
@@ -176,7 +176,7 @@ myxfs_attr3_rmt_read_verify(
 	myxfs_failaddr_t	fa;
 	int		error;
 
-	error = __xfs_attr3_rmt_read_verify(bp, true, &fa);
+	error = __myxfs_attr3_rmt_read_verify(bp, true, &fa);
 	if (error)
 		myxfs_verifier_error(bp, error, fa);
 }
@@ -188,7 +188,7 @@ myxfs_attr3_rmt_verify_struct(
 	myxfs_failaddr_t	fa;
 	int		error;
 
-	error = __xfs_attr3_rmt_read_verify(bp, false, &fa);
+	error = __myxfs_attr3_rmt_read_verify(bp, false, &fa);
 	return error ? fa : NULL;
 }
 
@@ -408,7 +408,7 @@ myxfs_attr_rmtval_get(
 	int			i;
 	unsigned int		offset = 0;
 
-	trace_xfs_attr_rmtval_get(args);
+	trace_myxfs_attr_rmtval_get(args);
 
 	ASSERT(args->valuelen != 0);
 	ASSERT(args->rmtvaluelen == args->valuelen);
@@ -727,7 +727,7 @@ myxfs_attr_rmtval_remove(
 	 * the parent
 	 */
 	if (!done) {
-		trace_xfs_attr_rmtval_remove_return(attr->xattri_dela_state,
+		trace_myxfs_attr_rmtval_remove_return(attr->xattri_dela_state,
 						    args->dp);
 		return -EAGAIN;
 	}

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2001,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_DIR2_PRIV_H__
-#define __XFS_DIR2_PRIV_H__
+#ifndef __MYXFS_DIR2_PRIV_H__
+#define __MYXFS_DIR2_PRIV_H__
 
 struct dir_context;
 
@@ -75,7 +75,7 @@ extern void myxfs_dir3_data_check(struct myxfs_inode *dp, struct myxfs_buf *bp);
 #define	myxfs_dir3_data_check(dp,bp)
 #endif
 
-extern myxfs_failaddr_t __xfs_dir3_data_check(struct myxfs_inode *dp,
+extern myxfs_failaddr_t __myxfs_dir3_data_check(struct myxfs_inode *dp,
 		struct myxfs_buf *bp);
 int myxfs_dir3_data_read(struct myxfs_trans *tp, struct myxfs_inode *dp,
 		myxfs_ino_t owner, myxfs_dablk_t bno, unsigned int flags,
@@ -215,4 +215,4 @@ myxfs_dahash_t myxfs_dir2_hashname(struct myxfs_mount *mp,
 enum myxfs_dacmp myxfs_dir2_compname(struct myxfs_da_args *args,
 		const unsigned char *name, int len);
 
-#endif /* __XFS_DIR2_PRIV_H__ */
+#endif /* __MYXFS_DIR2_PRIV_H__ */

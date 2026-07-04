@@ -246,7 +246,7 @@ xchk_inode_extsize(
 		xchk_ino_set_corrupt(sc, ino);
 
 	/*
-	 * XFS allows a sysadmin to change the rt extent size when adding a rt
+	 * MYXFS allows a sysadmin to change the rt extent size when adding a rt
 	 * section to a filesystem after formatting.  If there are any
 	 * directories with extszinherit and rtinherit set, the hint could
 	 * become misaligned with the new rextsize.  The verifier doesn't check

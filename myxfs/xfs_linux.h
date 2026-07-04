@@ -3,14 +3,14 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_LINUX__
-#define __XFS_LINUX__
+#ifndef __MYXFS_LINUX__
+#define __MYXFS_LINUX__
 
 #include <linux/types.h>
 #include <linux/uuid.h>
 
 /*
- * Kernel specific type declarations for XFS
+ * Kernel specific type declarations for MYXFS
  */
 
 typedef __s64			myxfs_off_t;	/* <file offset> type */
@@ -143,9 +143,9 @@ static inline void delay(long ticks)
 }
 
 /*
- * XFS wrapper structure for sysfs support. It depends on external data
+ * MYXFS wrapper structure for sysfs support. It depends on external data
  * structures and is embedded in various internal data structures to implement
- * the XFS sysfs object heirarchy. Define it here for broad access throughout
+ * the MYXFS sysfs object heirarchy. Define it here for broad access throughout
  * the codebase.
  */
 struct myxfs_kobj {
@@ -154,18 +154,18 @@ struct myxfs_kobj {
 };
 
 struct xstats {
-	struct xfsstats __percpu	*xs_stats;
+	struct myxfsstats __percpu	*xs_stats;
 	struct myxfs_kobj			xs_kobj;
 };
 
-extern struct xstats xfsstats;
+extern struct xstats myxfsstats;
 
 static inline dev_t myxfs_to_linux_dev_t(myxfs_dev_t dev)
 {
 	return MKDEV(sysv_major(dev) & 0x1ff, sysv_minor(dev));
 }
 
-static inline myxfs_dev_t linux_to_xfs_dev_t(dev_t dev)
+static inline myxfs_dev_t linux_to_myxfs_dev_t(dev_t dev)
 {
 	return sysv_encode_dev(dev);
 }
@@ -283,4 +283,4 @@ kmem_to_page(void *addr)
 	return virt_to_page(addr);
 }
 
-#endif /* __XFS_LINUX__ */
+#endif /* __MYXFS_LINUX__ */

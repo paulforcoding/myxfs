@@ -328,7 +328,7 @@ myxfs_refcount_defer_add(
 {
 	struct myxfs_mount		*mp = tp->t_mountp;
 
-	trace_xfs_refcount_defer(mp, ri);
+	trace_myxfs_refcount_defer(mp, ri);
 
 	ri->ri_group = myxfs_group_intent_get(mp, ri->ri_startblock, XG_TYPE_AG);
 	myxfs_defer_add(tp, &ri->ri_list, &myxfs_refcount_update_defer_type);

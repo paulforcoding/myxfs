@@ -3,8 +3,8 @@
  * Copyright (c) 2018-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_AGINO_BITMAP_H__
-#define __XFS_SCRUB_AGINO_BITMAP_H__
+#ifndef __MYXFS_SCRUB_AGINO_BITMAP_H__
+#define __MYXFS_SCRUB_AGINO_BITMAP_H__
 
 /* Bitmaps, but for type-checked for myxfs_agino_t */
 
@@ -46,4 +46,4 @@ static inline int xagino_bitmap_walk(struct xagino_bitmap *bitmap,
 	return xbitmap32_walk(&bitmap->aginobitmap, fn, priv);
 }
 
-#endif	/* __XFS_SCRUB_AGINO_BITMAP_H__ */
+#endif	/* __MYXFS_SCRUB_AGINO_BITMAP_H__ */

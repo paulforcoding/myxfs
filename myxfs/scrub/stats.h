@@ -3,8 +3,8 @@
  * Copyright (C) 2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_STATS_H__
-#define __XFS_SCRUB_STATS_H__
+#ifndef __MYXFS_SCRUB_STATS_H__
+#define __MYXFS_SCRUB_STATS_H__
 
 struct xchk_stats_run {
 	u64			scrub_ns;
@@ -56,4 +56,4 @@ static inline u64 xchk_stats_elapsed_ns(u64 since)
 # define xchk_stats_merge(mp, sm, run)		((void)0)
 #endif /* CONFIG_XFS_ONLINE_SCRUB_STATS */
 
-#endif /* __XFS_SCRUB_STATS_H__ */
+#endif /* __MYXFS_SCRUB_STATS_H__ */

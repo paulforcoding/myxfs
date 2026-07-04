@@ -4,8 +4,8 @@
  * Copyright (c) 2022-2024 Oracle.
  * All rights reserved.
  */
-#ifndef	__XFS_HANDLE_H__
-#define	__XFS_HANDLE_H__
+#ifndef	__MYXFS_HANDLE_H__
+#define	__MYXFS_HANDLE_H__
 
 int myxfs_attrlist_by_handle(struct file *parfilp,
 		struct myxfs_fsop_attrlist_handlereq __user *p);
@@ -30,4 +30,4 @@ int myxfs_ioc_getparents(struct file *file, struct myxfs_getparents __user *arg)
 int myxfs_ioc_getparents_by_handle(struct file *file,
 		struct myxfs_getparents_by_handle __user *arg);
 
-#endif	/* __XFS_HANDLE_H__ */
+#endif	/* __MYXFS_HANDLE_H__ */

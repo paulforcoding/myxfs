@@ -3,8 +3,8 @@
  * Copyright (c) 2003-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_IOMAP_H__
-#define __XFS_IOMAP_H__
+#ifndef __MYXFS_IOMAP_H__
+#define __MYXFS_IOMAP_H__
 
 #include <linux/iomap.h>
 
@@ -54,4 +54,4 @@ extern const struct iomap_ops myxfs_seek_iomap_ops;
 extern const struct iomap_ops myxfs_xattr_iomap_ops;
 extern const struct iomap_ops myxfs_dax_write_iomap_ops;
 
-#endif /* __XFS_IOMAP_H__*/
+#endif /* __MYXFS_IOMAP_H__*/

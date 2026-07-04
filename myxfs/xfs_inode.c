@@ -107,7 +107,7 @@ myxfs_lock_flags_assert(
 }
 
 /*
- * In addition to i_rwsem in the VFS inode, the xfs inode contains 2
+ * In addition to i_rwsem in the VFS inode, the myxfs inode contains 2
  * multi-reader locks: invalidate_lock and the i_lock.  This routine allows
  * various combinations of the locks to be obtained.
  *
@@ -141,7 +141,7 @@ myxfs_ilock(
 	myxfs_inode_t		*ip,
 	uint			lock_flags)
 {
-	trace_xfs_ilock(ip, lock_flags, _RET_IP_);
+	trace_myxfs_ilock(ip, lock_flags, _RET_IP_);
 
 	myxfs_lock_flags_assert(lock_flags);
 
@@ -184,7 +184,7 @@ myxfs_ilock_nowait(
 	myxfs_inode_t		*ip,
 	uint			lock_flags)
 {
-	trace_xfs_ilock_nowait(ip, lock_flags, _RET_IP_);
+	trace_myxfs_ilock_nowait(ip, lock_flags, _RET_IP_);
 
 	myxfs_lock_flags_assert(lock_flags);
 
@@ -261,7 +261,7 @@ myxfs_iunlock(
 	else if (lock_flags & MYXFS_ILOCK_SHARED)
 		up_read(&ip->i_lock);
 
-	trace_xfs_iunlock(ip, lock_flags, _RET_IP_);
+	trace_myxfs_iunlock(ip, lock_flags, _RET_IP_);
 }
 
 /*
@@ -284,7 +284,7 @@ myxfs_ilock_demote(
 	if (lock_flags & MYXFS_IOLOCK_EXCL)
 		downgrade_write(&VFS_I(ip)->i_rwsem);
 
-	trace_xfs_ilock_demote(ip, lock_flags, _RET_IP_);
+	trace_myxfs_ilock_demote(ip, lock_flags, _RET_IP_);
 }
 
 void
@@ -539,7 +539,7 @@ myxfs_lookup(
 	myxfs_ino_t		inum;
 	int			error;
 
-	trace_xfs_lookup(dp, name);
+	trace_myxfs_lookup(dp, name);
 
 	if (myxfs_is_shutdown(dp->i_mount))
 		return -EIO;
@@ -667,7 +667,7 @@ myxfs_create(
 	uint			resblks;
 	int			error;
 
-	trace_xfs_create(dp, name);
+	trace_myxfs_create(dp, name);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;
@@ -893,7 +893,7 @@ myxfs_link(
 	int			error, nospace_error = 0;
 	int			resblks;
 
-	trace_xfs_link(tdp, target_name);
+	trace_myxfs_link(tdp, target_name);
 
 	ASSERT(!S_ISDIR(VFS_I(sip)->i_mode));
 
@@ -1043,7 +1043,7 @@ myxfs_itruncate_extents_flags(
 	ASSERT(ip->i_itemp->ili_lock_flags == 0);
 	ASSERT(!MYXFS_NOT_DQATTACHED(mp, ip));
 
-	trace_xfs_itruncate_extents_start(ip, new_size);
+	trace_myxfs_itruncate_extents_start(ip, new_size);
 
 	flags |= myxfs_bmapi_aflag(whichfork);
 
@@ -1084,7 +1084,7 @@ myxfs_itruncate_extents_flags(
 	 */
 	myxfs_trans_log_inode(tp, ip, MYXFS_ILOG_CORE);
 
-	trace_xfs_itruncate_extents_end(ip, new_size);
+	trace_myxfs_itruncate_extents_end(ip, new_size);
 
 out:
 	*tpp = tp;
@@ -1114,7 +1114,7 @@ myxfs_inactive_dir(
 	 * offsets.  We hold the only reference to this inode, so we must wait
 	 * for the buffer locks.
 	 */
-	for_each_xfs_iext(ifp, &icur, &got) {
+	for_each_myxfs_iext(ifp, &icur, &got) {
 		for (off = round_up(got.br_startoff, geo->fsbcount);
 		     off < got.br_startoff + got.br_blockcount;
 		     off += geo->fsbcount) {
@@ -1346,7 +1346,7 @@ myxfs_inactive_health(
 	if (!sick)
 		return;
 
-	trace_xfs_inode_unfixed_corruption(ip, sick);
+	trace_myxfs_inode_unfixed_corruption(ip, sick);
 
 	if (sick & MYXFS_SICK_INO_FORGET)
 		return;
@@ -1567,7 +1567,7 @@ myxfs_iunlink_reload_next(
 	}
 
 	next_ip->i_prev_unlinked = prev_agino;
-	trace_xfs_iunlink_reload_next(next_ip);
+	trace_myxfs_iunlink_reload_next(next_ip);
 rele:
 	ASSERT(!(VFS_I(next_ip)->i_state & I_DONTCACHE));
 	if (myxfs_is_quotacheck_running(mp) && next_ip)
@@ -1608,7 +1608,7 @@ retry:
 	 * valid, the wrong inode or stale.
 	 */
 	spin_lock(&ip->i_flags_lock);
-	if (ip->i_ino != inum || __xfs_iflags_test(ip, MYXFS_ISTALE))
+	if (ip->i_ino != inum || __myxfs_iflags_test(ip, MYXFS_ISTALE))
 		goto out_iflags_unlock;
 
 	/*
@@ -1633,7 +1633,7 @@ retry:
 	 * will remove it from the AIL.
 	 */
 	iip = ip->i_itemp;
-	if (__xfs_iflags_test(ip, MYXFS_IFLUSHING)) {
+	if (__myxfs_iflags_test(ip, MYXFS_IFLUSHING)) {
 		ASSERT(!list_empty(&iip->ili_item.li_bio_list));
 		ASSERT(iip->ili_last_fields || xlog_is_shutdown(mp->m_log));
 		goto out_iunlock;
@@ -1648,7 +1648,7 @@ retry:
 	if (!iip || list_empty(&iip->ili_item.li_bio_list))
 		goto out_iunlock;
 
-	__xfs_iflags_set(ip, MYXFS_IFLUSHING);
+	__myxfs_iflags_set(ip, MYXFS_IFLUSHING);
 	spin_unlock(&ip->i_flags_lock);
 	rcu_read_unlock();
 
@@ -1824,7 +1824,7 @@ myxfs_iunpin(
 	struct myxfs_inode_log_item *iip = ip->i_itemp;
 	myxfs_csn_t		seq = 0;
 
-	trace_xfs_inode_unpin_nowait(ip, _RET_IP_);
+	trace_myxfs_inode_unpin_nowait(ip, _RET_IP_);
 	myxfs_assert_ilocked(ip, MYXFS_ILOCK_EXCL | MYXFS_ILOCK_SHARED);
 
 	spin_lock(&iip->ili_lock);
@@ -1839,11 +1839,11 @@ myxfs_iunpin(
 }
 
 static void
-__xfs_iunpin_wait(
+__myxfs_iunpin_wait(
 	struct myxfs_inode	*ip)
 {
-	wait_queue_head_t *wq = bit_waitqueue(&ip->i_flags, __XFS_IPINNED_BIT);
-	DEFINE_WAIT_BIT(wait, &ip->i_flags, __XFS_IPINNED_BIT);
+	wait_queue_head_t *wq = bit_waitqueue(&ip->i_flags, __MYXFS_IPINNED_BIT);
+	DEFINE_WAIT_BIT(wait, &ip->i_flags, __MYXFS_IPINNED_BIT);
 
 	myxfs_iunpin(ip);
 
@@ -1860,7 +1860,7 @@ myxfs_iunpin_wait(
 	struct myxfs_inode	*ip)
 {
 	if (myxfs_ipincount(ip))
-		__xfs_iunpin_wait(ip);
+		__myxfs_iunpin_wait(ip);
 }
 
 /*
@@ -1908,7 +1908,7 @@ myxfs_remove(
 	int                     error = 0;
 	uint			resblks;
 
-	trace_xfs_remove(dp, name);
+	trace_myxfs_remove(dp, name);
 
 	if (myxfs_is_shutdown(mp))
 		return -EIO;
@@ -1999,7 +1999,7 @@ myxfs_iunlock_rename(
 /*
  * Enter all inodes for a rename transaction into a sorted array.
  */
-#define __XFS_SORT_INODES	5
+#define __MYXFS_SORT_INODES	5
 STATIC void
 myxfs_sort_for_rename(
 	struct myxfs_inode	*dp1,	/* in: old (source) directory inode */
@@ -2012,7 +2012,7 @@ myxfs_sort_for_rename(
 {
 	int			i;
 
-	ASSERT(*num_inodes == __XFS_SORT_INODES);
+	ASSERT(*num_inodes == __MYXFS_SORT_INODES);
 	memset(i_tab, 0, *num_inodes * sizeof(struct myxfs_inode *));
 
 	/*
@@ -2042,7 +2042,7 @@ myxfs_sort_inodes(
 {
 	int			i, j;
 
-	ASSERT(num_inodes <= __XFS_SORT_INODES);
+	ASSERT(num_inodes <= __MYXFS_SORT_INODES);
 
 	/*
 	 * Sort the elements via bubble sort.  (Remember, there are at
@@ -2134,16 +2134,16 @@ myxfs_rename(
 	struct myxfs_dir_update	du_wip = { };
 	struct myxfs_mount	*mp = src_dp->i_mount;
 	struct myxfs_trans	*tp;
-	struct myxfs_inode	*inodes[__XFS_SORT_INODES];
+	struct myxfs_inode	*inodes[__MYXFS_SORT_INODES];
 	int			i;
-	int			num_inodes = __XFS_SORT_INODES;
+	int			num_inodes = __MYXFS_SORT_INODES;
 	bool			new_parent = (src_dp != target_dp);
 	bool			src_is_directory = S_ISDIR(VFS_I(src_ip)->i_mode);
 	int			spaceres;
 	bool			retried = false;
 	int			error, nospace_error = 0;
 
-	trace_xfs_rename(src_dp, target_dp, src_name, target_name);
+	trace_myxfs_rename(src_dp, target_dp, src_name, target_name);
 
 	if ((flags & RENAME_EXCHANGE) && !target_ip)
 		return -EINVAL;
@@ -2545,7 +2545,7 @@ myxfs_iflush_cluster(
 		/*
 		 * Quick and dirty check to avoid locks if possible.
 		 */
-		if (__xfs_iflags_test(ip, MYXFS_IRECLAIM | MYXFS_IFLUSHING))
+		if (__myxfs_iflags_test(ip, MYXFS_IRECLAIM | MYXFS_IFLUSHING))
 			continue;
 		if (myxfs_ipincount(ip))
 			continue;
@@ -2558,8 +2558,8 @@ myxfs_iflush_cluster(
 		 * once we drop the i_flags_lock.
 		 */
 		spin_lock(&ip->i_flags_lock);
-		ASSERT(!__xfs_iflags_test(ip, MYXFS_ISTALE));
-		if (__xfs_iflags_test(ip, MYXFS_IRECLAIM | MYXFS_IFLUSHING)) {
+		ASSERT(!__myxfs_iflags_test(ip, MYXFS_ISTALE));
+		if (__myxfs_iflags_test(ip, MYXFS_IRECLAIM | MYXFS_IFLUSHING)) {
 			spin_unlock(&ip->i_flags_lock);
 			continue;
 		}
@@ -2574,7 +2574,7 @@ myxfs_iflush_cluster(
 			spin_unlock(&ip->i_flags_lock);
 			continue;
 		}
-		__xfs_iflags_set(ip, MYXFS_IFLUSHING);
+		__myxfs_iflags_set(ip, MYXFS_IFLUSHING);
 		spin_unlock(&ip->i_flags_lock);
 
 		/*
@@ -2640,7 +2640,7 @@ void
 myxfs_irele(
 	struct myxfs_inode	*ip)
 {
-	trace_xfs_irele(ip, _RET_IP_);
+	trace_myxfs_irele(ip, _RET_IP_);
 	iput(VFS_I(ip));
 }
 
@@ -2872,7 +2872,7 @@ myxfs_inode_reload_unlinked_bucket(
 	bucket = agino % MYXFS_AGI_UNLINKED_BUCKETS;
 	agi = agibp->b_addr;
 
-	trace_xfs_inode_reload_unlinked_bucket(ip);
+	trace_myxfs_inode_reload_unlinked_bucket(ip);
 
 	myxfs_info_ratelimited(mp,
  "Found unrecovered unlinked inode 0x%x in AG 0x%x.  Initiating list recovery.",

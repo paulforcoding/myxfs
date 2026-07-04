@@ -3,8 +3,8 @@
  * Copyright (c) 2021-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_XFBLOB_H__
-#define __XFS_SCRUB_XFBLOB_H__
+#ifndef __MYXFS_SCRUB_XFBLOB_H__
+#define __MYXFS_SCRUB_XFBLOB_H__
 
 struct xfblob {
 	struct xfile	*xfile;
@@ -47,4 +47,4 @@ xfblob_loadname(
 	return 0;
 }
 
-#endif /* __XFS_SCRUB_XFBLOB_H__ */
+#endif /* __MYXFS_SCRUB_XFBLOB_H__ */

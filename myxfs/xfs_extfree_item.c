@@ -401,7 +401,7 @@ myxfs_extent_free_log_item(
 }
 
 static struct myxfs_log_item *
-__xfs_extent_free_create_intent(
+__myxfs_extent_free_create_intent(
 	struct myxfs_trans		*tp,
 	struct list_head		*items,
 	unsigned int			count,
@@ -429,7 +429,7 @@ myxfs_extent_free_create_intent(
 	unsigned int			count,
 	bool				sort)
 {
-	return __xfs_extent_free_create_intent(tp, items, count, sort,
+	return __myxfs_extent_free_create_intent(tp, items, count, sort,
 			MYXFS_LI_EFI);
 }
 
@@ -491,7 +491,7 @@ myxfs_extent_free_defer_add(
 	xefi->xefi_group = myxfs_group_intent_get(mp, xefi->xefi_startblock,
 			myxfs_efi_is_realtime(xefi) ? XG_TYPE_RTG : XG_TYPE_AG);
 
-	trace_xfs_extent_free_defer(mp, xefi);
+	trace_myxfs_extent_free_defer(mp, xefi);
 	*dfpp = myxfs_defer_add(tp, &xefi->xefi_list, xefi_ops(xefi));
 }
 
@@ -529,7 +529,7 @@ myxfs_extent_free_finish_item(
 	if (xefi->xefi_flags & MYXFS_EFI_BMBT_BLOCK)
 		oinfo.oi_flags |= MYXFS_OWNER_INFO_BMBT_BLOCK;
 
-	trace_xfs_extent_free_deferred(mp, xefi);
+	trace_myxfs_extent_free_deferred(mp, xefi);
 
 	/*
 	 * If we need a new transaction to make progress, the caller will log a
@@ -538,7 +538,7 @@ myxfs_extent_free_finish_item(
 	 * in this EFI to the EFD so this works correctly.
 	 */
 	if (!(xefi->xefi_flags & MYXFS_EFI_CANCELLED))
-		error = __xfs_free_extent(tp, to_perag(xefi->xefi_group), agbno,
+		error = __myxfs_free_extent(tp, to_perag(xefi->xefi_group), agbno,
 				xefi->xefi_blockcount, &oinfo, xefi->xefi_agresv,
 				xefi->xefi_flags & MYXFS_EFI_SKIP_DISCARD);
 	if (error == -EAGAIN) {
@@ -582,7 +582,7 @@ myxfs_agfl_free_finish_item(
 	agbno = MYXFS_FSB_TO_AGBNO(mp, xefi->xefi_startblock);
 	oinfo.oi_owner = xefi->xefi_owner;
 
-	trace_xfs_agfl_free_deferred(mp, xefi);
+	trace_myxfs_agfl_free_deferred(mp, xefi);
 
 	error = myxfs_alloc_read_agf(to_perag(xefi->xefi_group), tp, 0, &agbp);
 	if (!error)
@@ -747,7 +747,7 @@ myxfs_rtextent_free_create_intent(
 	unsigned int			count,
 	bool				sort)
 {
-	return __xfs_extent_free_create_intent(tp, items, count, sort,
+	return __myxfs_extent_free_create_intent(tp, items, count, sort,
 			MYXFS_LI_EFI_RT);
 }
 
@@ -765,7 +765,7 @@ myxfs_rtextent_free_finish_item(
 	struct myxfs_rtgroup		**rtgp = (struct myxfs_rtgroup **)state;
 	int				error = 0;
 
-	trace_xfs_extent_free_deferred(mp, xefi);
+	trace_myxfs_extent_free_deferred(mp, xefi);
 
 	if (!(xefi->xefi_flags & MYXFS_EFI_CANCELLED)) {
 		if (*rtgp != to_rtg(xefi->xefi_group)) {

@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_QUOTA_H__
-#define __XFS_QUOTA_H__
+#ifndef __MYXFS_QUOTA_H__
+#define __MYXFS_QUOTA_H__
 
 #include "xfs_quota_defs.h"
 
@@ -232,4 +232,4 @@ myxfs_quota_unreserve_blkres(struct myxfs_inode *ip, uint64_t blocks)
 
 extern int myxfs_mount_reset_sbqflags(struct myxfs_mount *);
 
-#endif	/* __XFS_QUOTA_H__ */
+#endif	/* __MYXFS_QUOTA_H__ */

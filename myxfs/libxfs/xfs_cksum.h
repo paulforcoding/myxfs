@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-#ifndef _XFS_CKSUM_H
-#define _XFS_CKSUM_H 1
+#ifndef _MYXFS_CKSUM_H
+#define _MYXFS_CKSUM_H 1
 
 #define MYXFS_CRC_SEED	(~(uint32_t)0)
 
@@ -79,4 +79,4 @@ myxfs_verify_cksum(char *buffer, size_t length, unsigned long cksum_offset)
 	return *(__le32 *)(buffer + cksum_offset) == myxfs_end_cksum(crc);
 }
 
-#endif /* _XFS_CKSUM_H */
+#endif /* _MYXFS_CKSUM_H */

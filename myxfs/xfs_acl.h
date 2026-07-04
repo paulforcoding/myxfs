@@ -3,8 +3,8 @@
  * Copyright (c) 2001-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ACL_H__
-#define __XFS_ACL_H__
+#ifndef __MYXFS_ACL_H__
+#define __MYXFS_ACL_H__
 
 struct inode;
 struct posix_acl;
@@ -13,12 +13,12 @@ struct posix_acl;
 extern struct posix_acl *myxfs_get_acl(struct inode *inode, int type, bool rcu);
 extern int myxfs_set_acl(struct mnt_idmap *idmap, struct dentry *dentry,
 		       struct posix_acl *acl, int type);
-extern int __xfs_set_acl(struct inode *inode, struct posix_acl *acl, int type);
+extern int __myxfs_set_acl(struct inode *inode, struct posix_acl *acl, int type);
 void myxfs_forget_acl(struct inode *inode, const char *name);
 #else
 #define myxfs_get_acl NULL
 #define myxfs_set_acl NULL
-static inline int __xfs_set_acl(struct inode *inode, struct posix_acl *acl,
+static inline int __myxfs_set_acl(struct inode *inode, struct posix_acl *acl,
 				int type)
 {
 	return 0;
@@ -28,4 +28,4 @@ static inline void myxfs_forget_acl(struct inode *inode, const char *name)
 }
 #endif /* CONFIG_XFS_POSIX_ACL */
 
-#endif	/* __XFS_ACL_H__ */
+#endif	/* __MYXFS_ACL_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2006-2007 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_FILESTREAM_H__
-#define __XFS_FILESTREAM_H__
+#ifndef __MYXFS_FILESTREAM_H__
+#define __MYXFS_FILESTREAM_H__
 
 struct myxfs_mount;
 struct myxfs_inode;
@@ -25,4 +25,4 @@ myxfs_inode_is_filestream(
 		(ip->i_diflags & MYXFS_DIFLAG_FILESTREAM);
 }
 
-#endif /* __XFS_FILESTREAM_H__ */
+#endif /* __MYXFS_FILESTREAM_H__ */

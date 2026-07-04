@@ -57,7 +57,7 @@
  * - Each inode btree record can describe a single 'inode chunk'.  The chunk
  *   size is defined to be 64 inodes.  If sparse inodes are enabled, every
  *   inobt record must be aligned to the chunk size; if not, every record must
- *   be aligned to the start of a cluster.  It is possible to construct an XFS
+ *   be aligned to the start of a cluster.  It is possible to construct an MYXFS
  *   geometry where one inobt record maps to multiple inode clusters; it is
  *   also possible to construct a geometry where multiple inobt records map to
  *   different parts of one inode cluster.

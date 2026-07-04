@@ -319,7 +319,7 @@ myxfs_allocbt_read_verify(
 	}
 
 	if (bp->b_error)
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 }
 
 static void
@@ -330,7 +330,7 @@ myxfs_allocbt_write_verify(
 
 	fa = myxfs_allocbt_verify(bp);
 	if (fa) {
-		trace_xfs_btree_corrupt(bp, _RET_IP_);
+		trace_myxfs_btree_corrupt(bp, _RET_IP_);
 		myxfs_verifier_error(bp, -EFSCORRUPTED, fa);
 		return;
 	}

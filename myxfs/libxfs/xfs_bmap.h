@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2006 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_BMAP_H__
-#define	__XFS_BMAP_H__
+#ifndef __MYXFS_BMAP_H__
+#define	__MYXFS_BMAP_H__
 
 struct getbmap;
 struct myxfs_bmbt_irec;
@@ -299,4 +299,4 @@ int myxfs_bmap_query_all(struct myxfs_btree_cur *cur, myxfs_bmap_query_range_fn 
 myxfs_extlen_t	myxfs_get_extsz_hint(struct myxfs_inode *ip);
 myxfs_extlen_t	myxfs_get_cowextsz_hint(struct myxfs_inode *ip);
 
-#endif	/* __XFS_BMAP_H__ */
+#endif	/* __MYXFS_BMAP_H__ */

@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_DAB_BITMAP_H__
-#define __XFS_SCRUB_DAB_BITMAP_H__
+#ifndef __MYXFS_SCRUB_DAB_BITMAP_H__
+#define __MYXFS_SCRUB_DAB_BITMAP_H__
 
 /* Bitmaps, but for type-checked for myxfs_dablk_t */
 
@@ -34,4 +34,4 @@ static inline bool xdab_bitmap_test(struct xdab_bitmap *bitmap,
 	return xbitmap32_test(&bitmap->dabitmap, dabno, len);
 }
 
-#endif	/* __XFS_SCRUB_DAB_BITMAP_H__ */
+#endif	/* __MYXFS_SCRUB_DAB_BITMAP_H__ */

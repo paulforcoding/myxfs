@@ -3,8 +3,8 @@
  * Copyright (c) 2022-2024 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_RCBAG_BTREE_H__
-#define __XFS_SCRUB_RCBAG_BTREE_H__
+#ifndef __MYXFS_SCRUB_RCBAG_BTREE_H__
+#define __MYXFS_SCRUB_RCBAG_BTREE_H__
 
 #ifdef CONFIG_XFS_BTREE_IN_MEM
 
@@ -78,4 +78,4 @@ int rcbagbt_insert(struct myxfs_btree_cur *cur, const struct rcbag_rec *rec,
 # define rcbagbt_destroy_cur_cache()		((void)0)
 #endif /* CONFIG_XFS_BTREE_IN_MEM */
 
-#endif /* __XFS_SCRUB_RCBAG_BTREE_H__ */
+#endif /* __MYXFS_SCRUB_RCBAG_BTREE_H__ */

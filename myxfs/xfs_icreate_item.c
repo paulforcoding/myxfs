@@ -246,11 +246,11 @@ xlog_recover_icreate_commit_pass2(
 		if (cancel_count != nbufs)
 			myxfs_warn(mp,
 	"WARNING: partial inode chunk cancellation, skipped icreate.");
-		trace_xfs_log_recover_icreate_cancel(log, icl);
+		trace_myxfs_log_recover_icreate_cancel(log, icl);
 		return 0;
 	}
 
-	trace_xfs_log_recover_icreate_recover(log, icl);
+	trace_myxfs_log_recover_icreate_recover(log, icl);
 	return myxfs_ialloc_inode_init(mp, NULL, buffer_list, count, agno, agbno,
 				     length, be32_to_cpu(icl->icl_gen));
 }

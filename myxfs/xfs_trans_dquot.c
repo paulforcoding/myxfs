@@ -130,10 +130,10 @@ myxfs_trans_dup_dqinfo(
  *
  * Note: Patching the kernel code requires taking the cpu hotplug lock.  Other
  * parts of the kernel allocate memory with that lock held, which means that
- * XFS callers cannot hold any locks that might be used by memory reclaim or
+ * MYXFS callers cannot hold any locks that might be used by memory reclaim or
  * writeback when calling the static_branch_{inc,dec} functions.
  */
-DEFINE_STATIC_XFS_HOOK_SWITCH(myxfs_dqtrx_hooks_switch);
+DEFINE_STATIC_MYXFS_HOOK_SWITCH(myxfs_dqtrx_hooks_switch);
 
 void
 myxfs_dqtrx_hook_disable(void)
@@ -323,8 +323,8 @@ myxfs_trans_mod_dquot(
 	if (qtrx->qt_dquot == NULL)
 		qtrx->qt_dquot = dqp;
 
-	trace_xfs_trans_mod_dquot_before(qtrx);
-	trace_xfs_trans_mod_dquot(tp, dqp, field, delta);
+	trace_myxfs_trans_mod_dquot_before(qtrx);
+	trace_myxfs_trans_mod_dquot(tp, dqp, field, delta);
 
 	switch (field) {
 	/* regular disk blk reservation */
@@ -377,7 +377,7 @@ myxfs_trans_mod_dquot(
 		ASSERT(0);
 	}
 
-	trace_xfs_trans_mod_dquot_after(qtrx);
+	trace_myxfs_trans_mod_dquot_after(qtrx);
 }
 
 
@@ -535,8 +535,8 @@ myxfs_trans_apply_dquot_deltas(
 
 			if (totalbdelta != 0 || totalrtbdelta != 0 ||
 			    qtrx->qt_icount_delta != 0) {
-				trace_xfs_trans_apply_dquot_deltas_before(dqp);
-				trace_xfs_trans_apply_dquot_deltas(qtrx);
+				trace_myxfs_trans_apply_dquot_deltas_before(dqp);
+				trace_myxfs_trans_apply_dquot_deltas(qtrx);
 			}
 
 #ifdef DEBUG
@@ -560,7 +560,7 @@ myxfs_trans_apply_dquot_deltas(
 
 			if (totalbdelta != 0 || totalrtbdelta != 0 ||
 			    qtrx->qt_icount_delta != 0)
-				trace_xfs_trans_apply_dquot_deltas_after(dqp);
+				trace_myxfs_trans_apply_dquot_deltas_after(dqp);
 
 			/*
 			 * Get any default limits in use.

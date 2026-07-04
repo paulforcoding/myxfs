@@ -4,8 +4,8 @@
  * Copyright (c) 2013 Red Hat, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_ATTR_LEAF_H__
-#define	__XFS_ATTR_LEAF_H__
+#ifndef __MYXFS_ATTR_LEAF_H__
+#define	__MYXFS_ATTR_LEAF_H__
 
 struct attrlist;
 struct myxfs_attr_list_context;
@@ -108,4 +108,4 @@ void	myxfs_attr3_leaf_hdr_to_disk(struct myxfs_da_geometry *geo,
 myxfs_failaddr_t myxfs_attr3_leaf_header_check(struct myxfs_buf *bp,
 		myxfs_ino_t owner);
 
-#endif	/* __XFS_ATTR_LEAF_H__ */
+#endif	/* __MYXFS_ATTR_LEAF_H__ */

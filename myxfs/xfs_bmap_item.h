@@ -3,8 +3,8 @@
  * Copyright (C) 2016 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <darrick.wong@oracle.com>
  */
-#ifndef	__XFS_BMAP_ITEM_H__
-#define	__XFS_BMAP_ITEM_H__
+#ifndef	__MYXFS_BMAP_ITEM_H__
+#define	__MYXFS_BMAP_ITEM_H__
 
 /*
  * There are (currently) two pairs of bmap btree redo item types: map & unmap.
@@ -72,4 +72,4 @@ struct myxfs_bmap_intent;
 
 void myxfs_bmap_defer_add(struct myxfs_trans *tp, struct myxfs_bmap_intent *bi);
 
-#endif	/* __XFS_BMAP_ITEM_H__ */
+#endif	/* __MYXFS_BMAP_ITEM_H__ */

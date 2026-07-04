@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_SB_H__
-#define	__XFS_SB_H__
+#ifndef __MYXFS_SB_H__
+#define	__MYXFS_SB_H__
 
 struct myxfs_mount;
 struct myxfs_sb;
@@ -46,4 +46,4 @@ bool	myxfs_validate_rt_geometry(struct myxfs_sb *sbp);
 uint8_t myxfs_compute_rextslog(myxfs_rtbxlen_t rtextents);
 int myxfs_compute_rgblklog(myxfs_rtxlen_t rgextents, myxfs_rgblock_t rextsize);
 
-#endif	/* __XFS_SB_H__ */
+#endif	/* __MYXFS_SB_H__ */

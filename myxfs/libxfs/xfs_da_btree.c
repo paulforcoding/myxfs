@@ -515,7 +515,7 @@ myxfs_da3_node_create(
 	int			error;
 	struct myxfs_inode	*dp = args->dp;
 
-	trace_xfs_da_node_create(args);
+	trace_myxfs_da_node_create(args);
 	ASSERT(level <= MYXFS_DA_NODE_MAXDEPTH);
 
 	error = myxfs_da_get_buf(tp, dp, blkno, &bp, whichfork);
@@ -563,7 +563,7 @@ myxfs_da3_split(
 	int			error;
 	int			i;
 
-	trace_xfs_da_split(state->args);
+	trace_myxfs_da_split(state->args);
 
 	if (MYXFS_TEST_ERROR(false, state->mp, MYXFS_ERRTAG_DA_LEAF_SPLIT))
 		return -EIO;
@@ -607,12 +607,12 @@ myxfs_da3_split(
 			state->extravalid = 1;
 			if (state->inleaf) {
 				state->extraafter = 0;	/* before newblk */
-				trace_xfs_attr_leaf_split_before(state->args);
+				trace_myxfs_attr_leaf_split_before(state->args);
 				error = myxfs_attr3_leaf_split(state, oldblk,
 							    &state->extrablk);
 			} else {
 				state->extraafter = 1;	/* after newblk */
-				trace_xfs_attr_leaf_split_after(state->args);
+				trace_myxfs_attr_leaf_split_after(state->args);
 				error = myxfs_attr3_leaf_split(state, newblk,
 							    &state->extrablk);
 			}
@@ -738,7 +738,7 @@ myxfs_da3_root_split(
 	int			error;
 	int			size;
 
-	trace_xfs_da_root_split(state->args);
+	trace_myxfs_da_root_split(state->args);
 
 	/*
 	 * Copy the existing (incorrect) block from the root node position
@@ -845,7 +845,7 @@ myxfs_da3_node_split(
 	int			useextra;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_node_split(state->args);
+	trace_myxfs_da_node_split(state->args);
 
 	node = oldblk->bp->b_addr;
 	myxfs_da3_node_hdr_from_disk(dp->i_mount, &nodehdr, node);
@@ -945,7 +945,7 @@ myxfs_da3_node_rebalance(
 	int			swap = 0;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_node_rebalance(state->args);
+	trace_myxfs_da_node_rebalance(state->args);
 
 	node1 = blk1->bp->b_addr;
 	node2 = blk2->bp->b_addr;
@@ -1078,7 +1078,7 @@ myxfs_da3_node_add(
 	int			tmp;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_node_add(state->args);
+	trace_myxfs_da_node_add(state->args);
 
 	node = oldblk->bp->b_addr;
 	myxfs_da3_node_hdr_from_disk(dp->i_mount, &nodehdr, node);
@@ -1133,7 +1133,7 @@ myxfs_da3_join(
 	int			action = 0;
 	int			error;
 
-	trace_xfs_da_join(state->args);
+	trace_myxfs_da_join(state->args);
 
 	drop_blk = &state->path.blk[ state->path.active-1 ];
 	save_blk = &state->altpath.blk[ state->path.active-1 ];
@@ -1247,7 +1247,7 @@ myxfs_da3_root_join(
 	struct myxfs_inode	*dp = state->args->dp;
 	myxfs_failaddr_t		fa;
 
-	trace_xfs_da_root_join(state->args);
+	trace_myxfs_da_root_join(state->args);
 
 	ASSERT(root_blk->magic == MYXFS_DA_NODE_MAGIC);
 
@@ -1274,7 +1274,7 @@ myxfs_da3_root_join(
 		return error;
 	fa = myxfs_da3_header_check(bp, args->owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(bp, fa);
+		__myxfs_buf_mark_corrupt(bp, fa);
 		myxfs_trans_brelse(args->trans, bp);
 		myxfs_da_mark_sick(args);
 		return -EFSCORRUPTED;
@@ -1322,7 +1322,7 @@ myxfs_da3_node_toosmall(
 	int			i;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_node_toosmall(state->args);
+	trace_myxfs_da_node_toosmall(state->args);
 
 	/*
 	 * Check for the degenerate case of the block being over 50% full.
@@ -1390,7 +1390,7 @@ myxfs_da3_node_toosmall(
 			return error;
 		fa = myxfs_da3_node_header_check(bp, state->args->owner);
 		if (fa) {
-			__xfs_buf_mark_corrupt(bp, fa);
+			__myxfs_buf_mark_corrupt(bp, fa);
 			myxfs_trans_brelse(state->args->trans, bp);
 			myxfs_da_mark_sick(state->args);
 			return -EFSCORRUPTED;
@@ -1466,7 +1466,7 @@ myxfs_da3_fixhashpath(
 	int			count;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_fixhashpath(state->args);
+	trace_myxfs_da_fixhashpath(state->args);
 
 	level = path->active-1;
 	blk = &path->blk[ level ];
@@ -1520,7 +1520,7 @@ myxfs_da3_node_remove(
 	int			tmp;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_node_remove(state->args);
+	trace_myxfs_da_node_remove(state->args);
 
 	node = drop_blk->bp->b_addr;
 	myxfs_da3_node_hdr_from_disk(dp->i_mount, &nodehdr, node);
@@ -1575,7 +1575,7 @@ myxfs_da3_node_unbalance(
 	int			tmp;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_node_unbalance(state->args);
+	trace_myxfs_da_node_unbalance(state->args);
 
 	drop_node = drop_blk->bp->b_addr;
 	save_node = save_blk->bp->b_addr;
@@ -1694,7 +1694,7 @@ myxfs_da3_node_lookup_int(
 		    magic == MYXFS_ATTR3_LEAF_MAGIC) {
 			fa = myxfs_attr3_leaf_header_check(blk->bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(blk->bp, fa);
+				__myxfs_buf_mark_corrupt(blk->bp, fa);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
 			}
@@ -1707,7 +1707,7 @@ myxfs_da3_node_lookup_int(
 		    magic == MYXFS_DIR3_LEAFN_MAGIC) {
 			fa = myxfs_dir3_leaf_header_check(blk->bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(blk->bp, fa);
+				__myxfs_buf_mark_corrupt(blk->bp, fa);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
 			}
@@ -1725,7 +1725,7 @@ myxfs_da3_node_lookup_int(
 
 		fa = myxfs_da3_node_header_check(blk->bp, args->owner);
 		if (fa) {
-			__xfs_buf_mark_corrupt(blk->bp, fa);
+			__myxfs_buf_mark_corrupt(blk->bp, fa);
 			myxfs_da_mark_sick(args);
 			return -EFSCORRUPTED;
 		}
@@ -1937,7 +1937,7 @@ myxfs_da3_blk_link(
 		/*
 		 * Link new block in before existing block.
 		 */
-		trace_xfs_da_link_before(args);
+		trace_myxfs_da_link_before(args);
 		new_info->forw = cpu_to_be32(old_blk->blkno);
 		new_info->back = old_info->back;
 		if (old_info->back) {
@@ -1948,7 +1948,7 @@ myxfs_da3_blk_link(
 				return error;
 			fa = myxfs_da3_header_check(bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(bp, fa);
+				__myxfs_buf_mark_corrupt(bp, fa);
 				myxfs_trans_brelse(args->trans, bp);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
@@ -1965,7 +1965,7 @@ myxfs_da3_blk_link(
 		/*
 		 * Link new block in after existing block.
 		 */
-		trace_xfs_da_link_after(args);
+		trace_myxfs_da_link_after(args);
 		new_info->forw = old_info->forw;
 		new_info->back = cpu_to_be32(old_blk->blkno);
 		if (old_info->forw) {
@@ -1976,7 +1976,7 @@ myxfs_da3_blk_link(
 				return error;
 			fa = myxfs_da3_header_check(bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(bp, fa);
+				__myxfs_buf_mark_corrupt(bp, fa);
 				myxfs_trans_brelse(args->trans, bp);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
@@ -2033,7 +2033,7 @@ myxfs_da3_blk_unlink(
 	 * Unlink the leaf block from the doubly linked chain of leaves.
 	 */
 	if (be32_to_cpu(save_info->back) == drop_blk->blkno) {
-		trace_xfs_da_unlink_back(args);
+		trace_myxfs_da_unlink_back(args);
 		save_info->back = drop_info->back;
 		if (drop_info->back) {
 			error = myxfs_da3_node_read(args->trans, args->dp,
@@ -2043,7 +2043,7 @@ myxfs_da3_blk_unlink(
 				return error;
 			fa = myxfs_da3_header_check(bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(bp, fa);
+				__myxfs_buf_mark_corrupt(bp, fa);
 				myxfs_trans_brelse(args->trans, bp);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
@@ -2057,7 +2057,7 @@ myxfs_da3_blk_unlink(
 						    sizeof(*tmp_info) - 1);
 		}
 	} else {
-		trace_xfs_da_unlink_forward(args);
+		trace_myxfs_da_unlink_forward(args);
 		save_info->forw = drop_info->forw;
 		if (drop_info->forw) {
 			error = myxfs_da3_node_read(args->trans, args->dp,
@@ -2067,7 +2067,7 @@ myxfs_da3_blk_unlink(
 				return error;
 			fa = myxfs_da3_header_check(bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(bp, fa);
+				__myxfs_buf_mark_corrupt(bp, fa);
 				myxfs_trans_brelse(args->trans, bp);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
@@ -2114,7 +2114,7 @@ myxfs_da3_path_shift(
 	int			error;
 	struct myxfs_inode	*dp = state->args->dp;
 
-	trace_xfs_da_path_shift(state->args);
+	trace_myxfs_da_path_shift(state->args);
 
 	/*
 	 * Roll up the Btree looking for the first block where our
@@ -2189,7 +2189,7 @@ myxfs_da3_path_shift(
 		case MYXFS_DA3_NODE_MAGIC:
 			fa = myxfs_da3_node_header_check(blk->bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(blk->bp, fa);
+				__myxfs_buf_mark_corrupt(blk->bp, fa);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
 			}
@@ -2208,7 +2208,7 @@ myxfs_da3_path_shift(
 		case MYXFS_ATTR3_LEAF_MAGIC:
 			fa = myxfs_attr3_leaf_header_check(blk->bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(blk->bp, fa);
+				__myxfs_buf_mark_corrupt(blk->bp, fa);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
 			}
@@ -2221,7 +2221,7 @@ myxfs_da3_path_shift(
 		case MYXFS_DIR3_LEAFN_MAGIC:
 			fa = myxfs_dir3_leaf_header_check(blk->bp, args->owner);
 			if (fa) {
-				__xfs_buf_mark_corrupt(blk->bp, fa);
+				__myxfs_buf_mark_corrupt(blk->bp, fa);
 				myxfs_da_mark_sick(args);
 				return -EFSCORRUPTED;
 			}
@@ -2374,7 +2374,7 @@ myxfs_da_grow_inode(
 	myxfs_fileoff_t		bno;
 	int			error;
 
-	trace_xfs_da_grow_inode(args);
+	trace_myxfs_da_grow_inode(args);
 
 	bno = args->geo->leafblk;
 	error = myxfs_da_grow_inode_int(args, &bno, args->geo->fsbcount);
@@ -2424,7 +2424,7 @@ myxfs_da3_swap_lastblock(
 	int			level;
 	int			dead_level;
 
-	trace_xfs_da_swap_lastblock(args);
+	trace_myxfs_da_swap_lastblock(args);
 
 	dead_buf = *dead_bufp;
 	dead_blkno = *dead_blknop;
@@ -2450,7 +2450,7 @@ myxfs_da3_swap_lastblock(
 		return error;
 	fa = myxfs_da3_header_check(last_buf, args->owner);
 	if (fa) {
-		__xfs_buf_mark_corrupt(last_buf, fa);
+		__myxfs_buf_mark_corrupt(last_buf, fa);
 		myxfs_trans_brelse(tp, last_buf);
 		myxfs_da_mark_sick(args);
 		return -EFSCORRUPTED;
@@ -2496,7 +2496,7 @@ myxfs_da3_swap_lastblock(
 			goto done;
 		fa = myxfs_da3_header_check(sib_buf, args->owner);
 		if (fa) {
-			__xfs_buf_mark_corrupt(sib_buf, fa);
+			__myxfs_buf_mark_corrupt(sib_buf, fa);
 			myxfs_da_mark_sick(args);
 			error = -EFSCORRUPTED;
 			goto done;
@@ -2524,7 +2524,7 @@ myxfs_da3_swap_lastblock(
 			goto done;
 		fa = myxfs_da3_header_check(sib_buf, args->owner);
 		if (fa) {
-			__xfs_buf_mark_corrupt(sib_buf, fa);
+			__myxfs_buf_mark_corrupt(sib_buf, fa);
 			myxfs_da_mark_sick(args);
 			error = -EFSCORRUPTED;
 			goto done;
@@ -2554,7 +2554,7 @@ myxfs_da3_swap_lastblock(
 			goto done;
 		fa = myxfs_da3_node_header_check(par_buf, args->owner);
 		if (fa) {
-			__xfs_buf_mark_corrupt(par_buf, fa);
+			__myxfs_buf_mark_corrupt(par_buf, fa);
 			myxfs_da_mark_sick(args);
 			error = -EFSCORRUPTED;
 			goto done;
@@ -2610,7 +2610,7 @@ myxfs_da3_swap_lastblock(
 			goto done;
 		fa = myxfs_da3_node_header_check(par_buf, args->owner);
 		if (fa) {
-			__xfs_buf_mark_corrupt(par_buf, fa);
+			__myxfs_buf_mark_corrupt(par_buf, fa);
 			myxfs_da_mark_sick(args);
 			error = -EFSCORRUPTED;
 			goto done;
@@ -2657,7 +2657,7 @@ myxfs_da_shrink_inode(
 	int			done, error, w, count;
 	struct myxfs_trans	*tp;
 
-	trace_xfs_da_shrink_inode(args);
+	trace_myxfs_da_shrink_inode(args);
 
 	dp = args->dp;
 	w = args->whichfork;

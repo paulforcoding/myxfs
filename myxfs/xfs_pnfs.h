@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-#ifndef _XFS_PNFS_H
-#define _XFS_PNFS_H 1
+#ifndef _MYXFS_PNFS_H
+#define _MYXFS_PNFS_H 1
 
 #ifdef CONFIG_EXPORTFS_BLOCK_OPS
 int myxfs_fs_get_uuid(struct super_block *sb, u8 *buf, u32 *len, u64 *offset);
@@ -18,4 +18,4 @@ myxfs_break_leased_layouts(struct inode *inode, uint *iolock, bool *did_unlock)
 	return 0;
 }
 #endif /* CONFIG_EXPORTFS_BLOCK_OPS */
-#endif /* _XFS_PNFS_H */
+#endif /* _MYXFS_PNFS_H */

@@ -3,8 +3,8 @@
  * Copyright (C) 2021-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_XFARRAY_H__
-#define __XFS_SCRUB_XFARRAY_H__
+#ifndef __MYXFS_SCRUB_XFARRAY_H__
+#define __MYXFS_SCRUB_XFARRAY_H__
 
 /* xfile array index type, along with cursor initialization */
 typedef uint64_t		xfarray_idx_t;
@@ -190,4 +190,4 @@ struct xfarray_sortinfo {
 int xfarray_sort(struct xfarray *array, xfarray_cmp_fn cmp_fn,
 		unsigned int flags);
 
-#endif /* __XFS_SCRUB_XFARRAY_H__ */
+#endif /* __MYXFS_SCRUB_XFARRAY_H__ */

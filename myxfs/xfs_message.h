@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-#ifndef __XFS_MESSAGE_H
-#define __XFS_MESSAGE_H 1
+#ifndef __MYXFS_MESSAGE_H
+#define __MYXFS_MESSAGE_H 1
 
 #include <linux/once_lite.h>
 
@@ -12,7 +12,7 @@ void myxfs_printk_level(const char *kern_level, const struct myxfs_mount *mp,
 
 #define myxfs_printk_index_wrap(kern_level, mp, fmt, ...)		\
 ({								\
-	printk_index_subsys_emit("%sXFS%s: ", kern_level, fmt);	\
+	printk_index_subsys_emit("%sMYXFS%s: ", kern_level, fmt);	\
 	myxfs_printk_level(kern_level, mp, fmt, ##__VA_ARGS__);	\
 })
 #define myxfs_emerg(mp, fmt, ...) \
@@ -38,12 +38,12 @@ void myxfs_printk_level(const char *kern_level, const struct myxfs_mount *mp,
 
 #define myxfs_alert_tag(mp, tag, fmt, ...)			\
 ({								\
-	printk_index_subsys_emit("%sXFS%s: ", KERN_ALERT, fmt);	\
-	_xfs_alert_tag(mp, tag, fmt, ##__VA_ARGS__);		\
+	printk_index_subsys_emit("%sMYXFS%s: ", KERN_ALERT, fmt);	\
+	_myxfs_alert_tag(mp, tag, fmt, ##__VA_ARGS__);		\
 })
 
 extern __printf(3, 4)
-void _xfs_alert_tag(const struct myxfs_mount *mp, uint32_t tag,
+void _myxfs_alert_tag(const struct myxfs_mount *mp, uint32_t tag,
 		    const char *fmt, ...);
 
 #define myxfs_printk_ratelimited(func, dev, fmt, ...)			\
@@ -103,4 +103,4 @@ enum myxfs_experimental_feat {
 };
 void myxfs_warn_experimental(struct myxfs_mount *mp, enum myxfs_experimental_feat f);
 
-#endif	/* __XFS_MESSAGE_H */
+#endif	/* __MYXFS_MESSAGE_H */

@@ -3,8 +3,8 @@
  * Copyright (C) 2019-2023 Oracle.  All Rights Reserved.
  * Author: Darrick J. Wong <djwong@kernel.org>
  */
-#ifndef __XFS_SCRUB_ATTR_H__
-#define __XFS_SCRUB_ATTR_H__
+#ifndef __MYXFS_SCRUB_ATTR_H__
+#define __MYXFS_SCRUB_ATTR_H__
 
 /*
  * Temporary storage for online scrub and repair of extended attributes.
@@ -28,4 +28,4 @@ bool xchk_xattr_set_map(struct myxfs_scrub *sc, unsigned long *map,
 		unsigned int start, unsigned int len);
 int xchk_setup_xattr_buf(struct myxfs_scrub *sc, size_t value_size);
 
-#endif	/* __XFS_SCRUB_ATTR_H__ */
+#endif	/* __MYXFS_SCRUB_ATTR_H__ */

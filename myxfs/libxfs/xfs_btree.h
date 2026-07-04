@@ -3,8 +3,8 @@
  * Copyright (c) 2000-2001,2005 Silicon Graphics, Inc.
  * All Rights Reserved.
  */
-#ifndef __XFS_BTREE_H__
-#define	__XFS_BTREE_H__
+#ifndef __MYXFS_BTREE_H__
+#define	__MYXFS_BTREE_H__
 
 struct myxfs_buf;
 struct myxfs_inode;
@@ -324,9 +324,9 @@ myxfs_btree_cur_sizeof(unsigned int nlevels)
  */
 #define	MYXFS_BUF_TO_BLOCK(bp)	((struct myxfs_btree_block *)((bp)->b_addr))
 
-myxfs_failaddr_t __xfs_btree_check_block(struct myxfs_btree_cur *cur,
+myxfs_failaddr_t __myxfs_btree_check_block(struct myxfs_btree_cur *cur,
 		struct myxfs_btree_block *block, int level, struct myxfs_buf *bp);
-int __xfs_btree_check_ptr(struct myxfs_btree_cur *cur,
+int __myxfs_btree_check_ptr(struct myxfs_btree_cur *cur,
 		const union myxfs_btree_ptr *ptr, int index, int level);
 
 /*
@@ -687,4 +687,4 @@ myxfs_btree_at_iroot(
 	       level == cur->bc_nlevels - 1;
 }
 
-#endif	/* __XFS_BTREE_H__ */
+#endif	/* __MYXFS_BTREE_H__ */

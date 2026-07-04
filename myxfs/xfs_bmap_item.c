@@ -359,7 +359,7 @@ myxfs_bmap_defer_add(
 	if (bi->bi_type == MYXFS_BMAP_MAP)
 		bi->bi_owner->i_delayed_blks += bi->bi_bmap.br_blockcount;
 
-	trace_xfs_bmap_defer(bi);
+	trace_myxfs_bmap_defer(bi);
 	myxfs_defer_add(tp, &bi->bi_list, &myxfs_bmap_update_defer_type);
 }
 

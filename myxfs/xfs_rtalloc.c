@@ -1749,7 +1749,7 @@ again:
 		 * the extent is busy.  Flush the log and wait for the busy
 		 * situation to resolve.
 		 */
-		trace_xfs_rtalloc_extent_busy(args->rtg, start, minlen, maxlen,
+		trace_myxfs_rtalloc_extent_busy(args->rtg, start, minlen, maxlen,
 				*len, prod, *rtx, busy_gen);
 
 		error = myxfs_extent_busy_flush(args->tp, rtg_group(args->rtg),
@@ -1761,7 +1761,7 @@ again:
 	}
 
 	/* Some of the free space wasn't busy, hand that back to the caller. */
-	trace_xfs_rtalloc_extent_busy_trim(args->rtg, *rtx, *len, resrtx,
+	trace_myxfs_rtalloc_extent_busy_trim(args->rtg, *rtx, *len, resrtx,
 			reslen);
 	*len = reslen;
 	*rtx = resrtx;
