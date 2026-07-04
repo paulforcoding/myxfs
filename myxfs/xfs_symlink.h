@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2012 Red Hat, Inc. All rights reserved.
+ */
+#ifndef __XFS_SYMLINK_H
+#define __XFS_SYMLINK_H 1
+
+/* Kernel only symlink definitions */
+
+int myxfs_symlink(struct mnt_idmap *idmap, struct myxfs_inode *dp,
+		struct myxfs_name *link_name, const char *target_path,
+		umode_t mode, struct myxfs_inode **ipp);
+int myxfs_readlink(struct myxfs_inode *ip, char *link);
+int myxfs_inactive_symlink(struct myxfs_inode *ip);
+
+#endif /* __XFS_SYMLINK_H */
